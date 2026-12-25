@@ -46,6 +46,15 @@
           <button type="button" class="btn nero">Iscrivi</button>
         </div>
       </div>
+      <div class="cam-ruolo" id="grandezze">
+        <strong>Tre grandezze</strong>
+        <span class="cam-nota"><code>piccolo</code> per un comando dentro una riga, <code>ampio</code> per quello principale della schermata. Si distinguono con «Compatta»: senza, sono uguali.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn nero piccolo">Iscrivi</button>
+          <button type="button" class="btn">Avanti<svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></button>
+          <button type="button" class="btn pri ampio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg>Salva la scheda</button>
+        </div>
+      </div>
       <div class="cam-ruolo">
         <strong>Pericolo</strong>
         <span class="cam-nota">Toglie qualcosa. Il rosso pieno si vede mentre lo si preme.</span>
@@ -146,7 +155,9 @@
         <div><dt>nero</dt><dd>il comando nella riga di un elenco</dd></div>
         <div><dt>pericolo</dt><dd>il comando che toglie qualcosa</dd></div>
         <div><dt>ib</dt><dd>solo icona: tondo, col nome in <code>aria-label</code></dd></div>
-        <div><dt>ic</dt><dd>l’icona, prima della parola</dd></div>
+        <div><dt>ic</dt><dd>l’icona, prima o dopo la parola</dd></div>
+        <div id="parte-piccolo"><dt>piccolo</dt><dd>un comando dentro una riga</dd></div>
+        <div id="parte-ampio"><dt>ampio</dt><dd>il comando principale della schermata, uno solo, non nella barra</dd></div>
         <div><dt>data-conferma</dt><dd>le parole della conferma a due tocchi</dd></div>
         <div><dt>disabled, aria-disabled</dt><dd>spento</dd></div>
         <div><dt>aria-pressed</dt><dd>acceso (<code>true</code>) o spento (<code>false</code>): lo cambia l’app</dd></div>

@@ -1,4 +1,10 @@
-2026.12.4
+2026.12.5
+
+2026.12.5
+- Cambiato: con compatta pulsanti, scelte, interruttore, ⋯ e passi hanno misure loro e i pesi sono più leggeri; col dito le altezze restano da dito. Togli le regole dell'app che li rimpicciolivano o alleggerivano.
+- Aggiunto: piccolo e ampio, le grandezze del pulsante. Metti piccolo sui comandi dentro le righe e ampio sul principale della schermata.
+- Aggiunto: in compatta l'icona di un pulsante, prima o dopo la parola, sta più vicina al bordo. Togli i ritocchi dell'app.
+- Corretto: il tondo del passo è concentrico alla pillola, anche senza compatta: al telefono in una barra fitta il passo è 4 px più largo. Togli le regole che lo spostavano.
 
 2026.12.4
 - Corretto: ricaricando una pagina d'errore il testo torna anche se il suo indirizzo non è l'action del modulo, e non torna più dopo l'errore di un altro gesto.

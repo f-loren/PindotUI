@@ -225,7 +225,7 @@ test("dopo un tocco nessun anello, da tastiera sì", async () => {
   await contesto.close();
 });
 
-test("«testo grande» ingrandisce corpi e interlinee, non le altezze", async () => {
+test("«testo grande» ingrandisce corpi e interlinee, non le altezze; «compatta» alleggerisce i pesi e col dito non tocca le altezze", async () => {
   const leggiMisure = async (hash) => {
     const { page, contesto } = await inBase(390, hash);
     const m = await page.evaluate((ruoli) => ({
@@ -233,6 +233,7 @@ test("«testo grande» ingrandisce corpi e interlinee, non le altezze", async ()
         const s = getComputedStyle(document.querySelector(`[data-ruolo="${r}"]`));
         return [parseFloat(s.fontSize), parseFloat(s.lineHeight)];
       }),
+      pesi: ruoli.map((r) => +getComputedStyle(document.querySelector(`[data-ruolo="${r}"]`)).fontWeight),
       altezze: ["--campo-altezza", "--pulsante-altezza"].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v))
         .concat([...document.querySelectorAll("#fuoco button, #fuoco input[type=text]")].map((e) => e.getBoundingClientRect().height)),
     }), RUOLI);
@@ -246,7 +247,10 @@ test("«testo grande» ingrandisce corpi e interlinee, non le altezze", async ()
   assert.deepEqual(grande.ruoli, [[17, 24], [19, 28], [21, 32], [23, 32], [29, 32], [35, 40], [42, 48]]);
   assert.deepEqual(grande.altezze, normale.altezze);
   assert.deepEqual(compatta.ruoli, [[14, 20], [15, 20], [16, 24], [18, 24], [20, 28], [30, 36], [36, 40]]);
-  assert.deepEqual(compatta.altezze, normale.altezze);
+  assert.deepEqual(compatta.altezze, normale.altezze); // col dito: le altezze compatte sono in compatta.test.js
+  assert.deepEqual(normale.pesi, [400, 400, 400, 600, 600, 600, 500]);
+  assert.deepEqual(grande.pesi, normale.pesi);
+  assert.deepEqual(compatta.pesi, [360, 360, 360, 500, 500, 500, 500]);
 });
 
 test("«compatta»: campi a 16, e con «testo grande» vince il grande", async () => {

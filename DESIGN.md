@@ -125,13 +125,13 @@ Fondo chiaro per lavorare; fondo scuro (`buio`, puntini `#2c2c2e`) solo quando u
 - Oggetti bianchi con ombra morbida, mai bordi spessi.
 - Comandi a pillola che galleggiano: in alto a sinistra il nome o Indietro, al centro i comandi della schermata; sotto i 760 px scendono in una pillola in basso.
 - Un solo giallo, solo per il comando principale.
-- Jost in tre pesi: 400 per il testo, 500 per pulsanti, nomi in risalto e cifre, 600 solo per i titoli.
+- Jost in tre pesi: 400 per il testo, 500 per pulsanti, nomi in risalto e cifre, 600 solo per i titoli. `compatta` ha pesi suoi (vedi Typography e Layout).
 
 ## Misure
 Una fonte sola: `tokens.json` (formato DTCG). Da lì `strumenti/genera.py` scrive `pindot/tema.css` e i valori del front matter qui sopra. Numeri di partenza: unità 4, corpo 18, tratto delle icone 1,5.
 
 - **Distanze**: `var(--spazio-1|2|3|4|5|6|8|12)`. **Corpi**: `var(--corpo-<ruolo>)`. **Angoli**: `var(--<classe>-angolo)`. **Altezze**: `var(--<classe>-altezza)`. **Larghezze**: `var(--larghezza-pannello|scheda|modulo|pagina|ampia)`. **Durate**: `var(--durata-rapida|normale|ampia|foglio)`. **Livelli**: `var(--livello-fisso|barra|menu|foglio|avviso|visore)`. **Ombre**: `var(--ombra-bassa|alta|foglio|scelta|interruttore)`. **Icone**: 16, 20, 24, 40 px, col tratto che resta 1,5 px visibile a 24 e si ispessisce alle taglie piccole.
-- **Classi**: etichetta 28 · avatar 28 (il tondo dell'interruttore; quello delle iniziali è `interlinea-didascalia` + `spazio-3`: 32, col testo grande 36) · pulsante 36 · campo 44 · riga 56 · scheda (spazio 20, angolo 20) · pannello (angolo 26) · miniatura (larghezza 160, angolo 10) · segno (angolo 4) · tile (angolo 18) · barra 4 · pallino 8 · casella 20 · interruttore 52×32 · anteprima 72 · area 96. Una classe nuova è una riga nuova di `tokens.json` con il suo perché, scritta prima di usarla.
+- **Classi**: etichetta 28 · avatar 28 (il tondo dei giorni nel calendario; quello delle iniziali è `interlinea-didascalia` + `spazio-3`: 32, col testo grande 36) · pulsante 36 · campo 44 · riga 56 · scheda (spazio 20, angolo 20) · pannello (angolo 26) · miniatura (larghezza 160, angolo 10) · segno (angolo 4) · tile (angolo 18) · barra 4 · pallino 8 · casella 20 · interruttore 52×32 (il tondo è 4 meno dell'altezza) · anteprima 72 · area 96. Con `compatta` alcune hanno un valore loro (gruppo `compatta`, vedi Layout). Una classe nuova è una riga nuova di `tokens.json` con il suo perché, scritta prima di usarla.
 - **Punti di rottura**: 520, 760, 1000, 1360. In una `@media` non entrano variabili: si scrive `max-width:759.98px` e `min-width:760px`: non si sovrappongono e a 760 esatti non resta un buco: lì i comandi della barra stanno in alto. La finestra sale dal basso sotto i 520 px.
 - Il mezzo gradino 2 px e il filetto 1 px si scrivono a mano.
 
@@ -178,11 +178,12 @@ Regole di lettura:
 - Secondario e Didascalia non stanno mai direttamente sui puntini: vanno su `superficie` (una scheda) o su un altro fondo liscio. Sui puntini stanno solo titoli e testo. Eccezione voluta: la scritta dentro una tinta in vetro (etichette, filtri), scura e almeno 6,5:1.
 - Righe lunghe al massimo 66 caratteri.
 
-Con «testo grande» (gruppo `grande` di `tokens.json`) corpi e interlinee crescono di un sesto, le misure no. Le app che si usano al computer mettono la classe `compatta` su `<html>` (gruppo `compatta`): corpi da 14 a 20 invece che da 15 a 24, titolo 1, cifra e misure uguali, e i campi a 16, così al dito iOS non ingrandisce; con tutte e due vince «testo grande». Il titolo della schermata sta nella barra e non si ripete nella pagina. Con la compatta il titolo 2 è 1,33 volte il secondario, meno della regola: lo stacco lo dà il peso 600.
+Con «testo grande» (gruppo `grande` di `tokens.json`) corpi e interlinee crescono di un sesto, le misure no. Le app che si usano al computer mettono la classe `compatta` su `<html>` (gruppo `compatta`): corpi da 14 a 20 invece che da 15 a 24, titolo 1 e cifra uguali, i campi a 16, così al dito iOS non ingrandisce, e pesi più leggeri: testo, secondario e didascalia 360, risalto 490, titoli 500, cifra invariata. I comandi hanno pesi e misure loro (vedi Layout). Con tutte e due vince «testo grande», pesi e misure compresi. Il titolo della schermata sta nella barra e non si ripete nella pagina. Con la compatta il titolo 2 è 1,33 volte il secondario, meno della regola: lo stacco lo dà il peso, 500 contro 360.
 
 ## Layout
 - Larghezza massima del contenuto 1040px. Margini: 32px sopra, 24px ai lati; 20px e 16px sotto i 520 px. Spazio in fondo per la pillola dei comandi.
 - Comandi alti 36px, 44px dove si usa il dito (`pointer:coarse`), a ogni larghezza.
+- Con `compatta`, col mouse: pulsante 36, `piccolo` 35 (dentro una riga), `ampio` 44 (il principale della schermata, uno solo, non nella barra); voce di scelta e linguette 28, di chips 35; interruttore 36×21; ⋯ 34. Col dito queste misure restano quelle da dito. Sempre: ai lati del pulsante 14 (piccolo 10, ampio 18) e delle chips 10; corpo 15 (scelte con interlinea 20); l'icona di un pulsante 4 px più vicina al bordo, prima o dopo la parola; ⋯ su `tasto` col segno `inchiostro`; tondo dei passi 26. Pesi: pulsante 410, `pri` 550, `piccolo` 440, voci 370, voce scelta o linguetta aperta 500 (le chips restano 370). Fuori da `compatta`, `piccolo` e `ampio` sono come gli altri pulsanti.
 - Navigazione a pila: ‹ torna alla schermata madre. Mese e filtri cambiano la schermata sul posto e non aggiungono voci alla cronologia; le linguette sì: Indietro torna a quella di prima, tranne dentro una finestra, dove non cambiano né indirizzo né cronologia.
 - Le righe di pulsanti, filtri e pillole vanno a capo, non scorrono di lato.
 
