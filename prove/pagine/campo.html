@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<script src="../../pindot/pindot.js" defer></script>
+<title>Prova: modulo tornato dal server con gli errori</title>
+</head>
+<body>
+<div id="barra" style="position:sticky;top:0;z-index:var(--livello-fisso);height:var(--riga-altezza);background:var(--superficie)">Barra</div>
+<main class="modulo">
+  <form method="post">
+    <div class="err blocco" tabindex="-1" role="group" aria-labelledby="titolo-errori" autofocus>
+      <strong id="titolo-errori">Il modulo non è stato inviato</strong>
+      <ul>
+        <li><a href="#nome">Scrivi il nome.</a></li>
+        <li><a href="#turno-mattina">Scegli un turno.</a></li>
+        <li><a href="#giorni">Scegli un giorno.</a></li>
+      </ul>
+    </div>
+    <div style="height:100vh"></div>
+    <div class="fld">
+      <label class="fld-l" for="nome">Nome</label>
+      <input class="inp" id="nome" name="nome" aria-invalid="true" aria-describedby="nome-errore">
+      <span class="err" id="nome-errore"><span class="sr">Errore: </span>Scrivi il nome.</span>
+    </div>
+    <div style="height:100vh"></div>
+    <fieldset class="fld">
+      <legend class="fld-l">Turno</legend>
+      <div class="choice">
+        <label><input type="radio" name="turno" id="turno-mattina" aria-describedby="turno-errore"><span>Mattina</span></label>
+        <label><input type="radio" name="turno" aria-describedby="turno-errore"><span>Pomeriggio</span></label>
+      </div>
+      <span class="err" id="turno-errore"><span class="sr">Errore: </span>Scegli un turno.</span>
+    </fieldset>
+    <div style="height:100vh"></div>
+    <fieldset class="fld" id="giorni" aria-describedby="giorni-errore">
+      <legend class="fld-l">Giorni</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="giorni"><span>Lunedì</span></label>
+        <label><input type="checkbox" name="giorni"><span>Martedì</span></label>
+      </div>
+      <span class="err" id="giorni-errore"><span class="sr">Errore: </span>Scegli un giorno.</span>
+    </fieldset>
+    <div style="height:100vh"></div>
+  </form>
+</main>
+</body>
+</html>

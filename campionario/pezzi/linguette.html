@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Linguette · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Linguette</h1>
+    <p>Voci per passare da una pagina, o da un pannello, all’altro.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">La linguetta aperta è bianca, con un’ombra.</p>
+      <div class="cam-ruolo">
+        <strong>Pannelli</strong>
+        <span class="cam-nota">Un pannello alla volta. La linguetta aperta resta nell’indirizzo.</span>
+        <div class="viste" data-viste aria-label="Sezioni dell’anno">
+          <a href="#soci">Soci</a>
+          <a href="#quote">Quote</a>
+          <a href="#uscite">Uscite</a>
+        </div>
+        <section id="soci" class="cam-esempio"><p>Gli iscritti dell’anno.</p></section>
+        <section id="quote" class="cam-esempio"><p>Le quote pagate e da pagare.</p></section>
+        <section id="uscite" class="cam-esempio"><p>Le uscite in programma.</p></section>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con icona e con conto</strong>
+        <div class="viste" data-viste aria-label="Riepilogo">
+          <a href="#iscritti"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg>Iscritti <small>128</small></a>
+          <a href="#date"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg>Date <small>0</small></a>
+          <a href="#ricevute">Ricevute <small>1.284.567</small></a>
+        </div>
+        <section id="iscritti" class="cam-esempio"><p>128 iscritti.</p></section>
+        <section id="date" class="cam-esempio"><p>Nessuna data.</p></section>
+        <section id="ricevute" class="cam-esempio"><p>1.284.567 ricevute.</p></section>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Tante linguette</strong>
+        <span class="cam-nota">Vanno a capo, senza scorrere di lato.</span>
+        <div class="viste" data-viste aria-label="Parti dell’archivio">
+          <a href="#a-1">Riepilogo</a>
+          <a href="#a-2">Verbali</a>
+          <a href="#a-3">Bilanci</a>
+          <a href="#a-4">Contratti</a>
+          <a href="#a-5">Materiali</a>
+          <a href="#a-6">Documenti</a>
+          <a href="#a-7">Assemblee</a>
+          <a href="#a-8">Fornitori</a>
+          <a href="#a-9">Assicurazioni</a>
+          <a href="#a-10">Impostazioni</a>
+        </div>
+        <section id="a-1" class="cam-esempio"><p>Riepilogo.</p></section>
+        <section id="a-2" class="cam-esempio"><p>Verbali.</p></section>
+        <section id="a-3" class="cam-esempio"><p>Bilanci.</p></section>
+        <section id="a-4" class="cam-esempio"><p>Contratti.</p></section>
+        <section id="a-5" class="cam-esempio"><p>Materiali.</p></section>
+        <section id="a-6" class="cam-esempio"><p>Documenti.</p></section>
+        <section id="a-7" class="cam-esempio"><p>Assemblee.</p></section>
+        <section id="a-8" class="cam-esempio"><p>Fornitori.</p></section>
+        <section id="a-9" class="cam-esempio"><p>Assicurazioni.</p></section>
+        <section id="a-10" class="cam-esempio"><p>Impostazioni.</p></section>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Spente</strong>
+        <span class="cam-nota">Si saltano, anche con le frecce.</span>
+        <div class="viste" data-viste aria-label="Iscrizioni">
+          <a href="#aperte">Aperte</a>
+          <a>Bozze</a>
+          <a href="#chiuse" aria-disabled="true">Chiuse</a>
+          <a href="#tutte">Tutte</a>
+        </div>
+        <section id="aperte" class="cam-esempio"><p>Le iscrizioni aperte.</p></section>
+        <section id="chiuse" class="cam-esempio"><p>Le iscrizioni chiuse.</p></section>
+        <section id="tutte" class="cam-esempio"><p>Tutte le iscrizioni.</p></section>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi</strong>
+        <span class="cam-nota">Una voce lunga va a capo dentro di sé.</span>
+        <div class="viste" data-viste aria-label="Testi lunghi">
+          <a href="#l-1">Rinnovo dell’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato</a>
+          <a href="#l-2">Precipitevolissimevolmenteprecipitevolissimevolmente</a>
+          <a href="#l-3">A</a>
+          <a href="#l-4">Totale <small>1.284.567.890.123</small></a>
+        </div>
+        <section id="l-1" class="cam-esempio"><p>Voce lunga.</p></section>
+        <section id="l-2" class="cam-esempio"><p>Parola che non si spezza.</p></section>
+        <section id="l-3" class="cam-esempio"><p>Una lettera.</p></section>
+        <section id="l-4" class="cam-esempio"><p>Un numero enorme.</p></section>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Pannello vuoto</strong>
+        <span class="cam-nota">Se nel pannello non c’è niente da toccare, col tasto Tab si arriva al pannello.</span>
+        <div class="viste" data-viste aria-label="Documenti">
+          <a href="#allegati">Allegati <small>2</small></a>
+          <a href="#ricevute-nuove" aria-current="true">Nuovi <small>0</small></a>
+        </div>
+        <section id="allegati" class="cam-esempio"><p><a class="link" href="#allegati">Statuto</a> e <a class="link" href="#allegati">regolamento</a>.</p></section>
+        <section id="ricevute-nuove" class="cam-esempio"><p>Nessun documento nuovo.</p></section>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Modulo diviso in pannelli</strong>
+        <span class="cam-nota">Se manca un dato nel pannello chiuso, «Invia» lo apre.</span>
+        <form class="modulo" method="dialog" data-errori="Mancano dei dati">
+          <div class="viste" data-viste aria-label="Parti della richiesta">
+            <a href="#dati">Dati</a>
+            <a href="#contatto">Contatto</a>
+          </div>
+          <section id="dati">
+            <div class="fld"><label class="fld-l" for="sede">Sede</label><input class="inp" id="sede" required value="Centro"></div>
+          </section>
+          <section id="contatto">
+            <div class="fld"><label class="fld-l" for="posta">Email</label><input class="inp" id="posta" type="email" required></div>
+          </section>
+          <button type="submit" class="btn">Invia</button>
+        </form>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Collegamenti fra pagine</strong>
+        <span class="cam-nota">Ogni voce è una pagina. Funziona senza JavaScript.</span>
+        <nav class="viste" aria-label="Pagine del calendario">
+          <a href="#pagina-elenco" aria-current="page">Elenco</a>
+          <a href="#pagina-mese">Mese</a>
+          <a href="#pagina-anno">Anno <small>2027</small></a>
+          <a role="link" aria-disabled="true">Archivio</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Collegamenti: pagine sorelle, per esempio elenco e calendario.</li>
+        <li>Pannelli: parti della stessa schermata, lette una alla volta.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per scegliere un valore in un modulo: la scelta.</li>
+        <li>Per filtrare un elenco: le chips.</li>
+        <li>Per passi da fare in ordine: una pagina dopo l’altra.</li>
+        <li>Per contenuti da confrontare: uno sotto l’altro.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>viste</dt><dd>il gruppo di linguette, con il nome in <code>aria-label</code></dd></div>
+        <div><dt>a con aria-current</dt><dd>la pagina aperta, nei collegamenti fra pagine</dd></div>
+        <div><dt>data-viste</dt><dd>le voci aprono pannelli della stessa pagina</dd></div>
+        <div><dt>section con id</dt><dd>un pannello, chiamato dal suo <code>href="#…"</code>. Finestre e menu che si aprono da fuori stanno fuori dai pannelli</dd></div>
+        <div><dt>small</dt><dd>il conto, dopo il nome</dd></div>
+        <div><dt>aria-disabled o niente href</dt><dd>una linguetta spenta</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;nav class="viste" aria-label="Pagine del calendario"&gt;
+  &lt;a href="?vista=elenco" aria-current="page"&gt;Elenco&lt;/a&gt;
+  &lt;a href="?vista=mese"&gt;Mese&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;div class="viste" data-viste aria-label="Sezioni dell’anno"&gt;
+  &lt;a href="#soci"&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#users"/&gt;&lt;/svg&gt;Soci &lt;small&gt;128&lt;/small&gt;&lt;/a&gt;
+  &lt;a href="#quote"&gt;Quote&lt;/a&gt;
+&lt;/div&gt;
+&lt;section id="soci"&gt;Gli iscritti dell’anno.&lt;/section&gt;
+&lt;section id="quote"&gt;Le quote pagate.&lt;/section&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Collegamenti: Tab li passa uno per uno, Invio li apre.</li>
+        <li>Pannelli: Tab arriva alla linguetta aperta, poi al pannello.</li>
+        <li>Frecce sinistra e destra cambiano linguetta; Inizio e Fine vanno alla prima e all’ultima.</li>
+        <li>Spazio e Invio aprono.</li>
+        <li>Indietro torna alla linguetta di prima. Una serie di frecce vale un passo solo. Dentro una finestra le linguette non cambiano indirizzo né cronologia.</li>
+        <li>Il lettore di schermo dice il nome del gruppo, la linguetta e se è aperta.</li>
+        <li>Senza JavaScript i pannelli si vedono tutti e le linguette portano al loro.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

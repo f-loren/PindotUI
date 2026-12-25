@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<title>Base · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Base</h1>
+    <p>Caratteri, colori, misure e icone: le parti comuni a tutti i pezzi.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Testo</h2>
+    <div class="cam-scheda cam-ruoli">
+      <div class="cam-ruolo">
+        <strong>Titolo 1</strong>
+        <span class="cam-nota">i titoli più grandi</span>
+        <div class="cam-esempio"><p class="cam-titolo-1" data-ruolo="titolo-1">Città, perché è così</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Titolo 2</strong>
+        <span class="cam-nota">titolo di una finestra e nome di una scheda</span>
+        <div class="cam-esempio"><p class="cam-titolo-2" data-ruolo="titolo-2">Più righe, già lì</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Titolo 3</strong>
+        <span class="cam-nota">nome nella barra in alto e titolo di un gruppo</span>
+        <div class="cam-esempio"><p class="cam-titolo-3" data-ruolo="titolo-3">Quota d’iscrizione</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testo</strong>
+        <span class="cam-nota">il testo normale</span>
+        <div class="cam-esempio"><p class="cam-testo" data-ruolo="testo">Però il caffè è già pronto: 0123456789, 12,50&nbsp;€. Łódź, Škoda, Čapek.</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Secondario</strong>
+        <span class="cam-nota">righe di stato e nomi dei campi</span>
+        <div class="cam-esempio"><p class="cam-secondario" data-ruolo="secondario">Ultima modifica ieri alle 18:40</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Didascalia</strong>
+        <span class="cam-nota">conteggi</span>
+        <div class="cam-esempio"><p class="cam-didascalia" data-ruolo="didascalia">24 elementi, 3 già archiviati</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Cifra</strong>
+        <span class="cam-nota">un totale</span>
+        <div class="cam-esempio"><p class="cam-cifra" data-ruolo="cifra">1.284,50&nbsp;€</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Colori</h2>
+    <div class="cam-scheda">
+      <ul class="cam-colori">
+        <li><strong>tela</strong><span class="cam-nota">fondo della pagina</span><span class="cam-campione" style="--cam-c:var(--tela)"></span></li>
+        <li><strong>puntini</strong><span class="cam-nota">i punti sul fondo</span><span class="cam-campione" style="--cam-c:var(--puntini)"></span></li>
+        <li><strong>superficie</strong><span class="cam-nota">schede e finestre</span><span class="cam-campione" style="--cam-c:var(--superficie)"></span></li>
+        <li><strong>velo</strong><span class="cam-nota">fondo di campi e scelte</span><span class="cam-campione" style="--cam-c:var(--velo)"></span></li>
+        <li><strong>tasto</strong><span class="cam-nota">comando secondario</span><span class="cam-campione" style="--cam-c:var(--tasto)"></span></li>
+        <li><strong>linea</strong><span class="cam-nota">separatore fra le righe</span><span class="cam-campione" style="--cam-c:var(--linea)"></span></li>
+        <li><strong>inchiostro</strong><span class="cam-nota">testo e comando in riga</span><span class="cam-campione" style="--cam-c:var(--inchiostro)"></span></li>
+        <li><strong>grigio</strong><span class="cam-nota">testo secondario</span><span class="cam-campione" style="--cam-c:var(--grigio)"></span></li>
+        <li><strong>bordo-controllo</strong><span class="cam-nota">contorno di campi e pulsanti</span><span class="cam-campione" style="--cam-c:var(--bordo-controllo)"></span></li>
+        <li><strong>giallo</strong><span class="cam-nota">il comando principale</span><span class="cam-campione" style="--cam-c:var(--giallo)"></span></li>
+        <li><strong>avviso</strong><span class="cam-nota">da sistemare, ma non blocca</span><span class="cam-campione" style="--cam-c:var(--avviso)"></span></li>
+        <li><strong>errore</strong><span class="cam-nota">campo sbagliato o azione che elimina</span><span class="cam-campione" style="--cam-c:var(--errore)"></span></li>
+        <li><strong>data</strong><span class="cam-nota">segno sui giorni con una data</span><span class="cam-campione" style="--cam-c:var(--data)"></span></li>
+        <li><strong>sw-off</strong><span class="cam-nota">interruttore spento</span><span class="cam-campione" style="--cam-c:var(--sw-off)"></span></li>
+        <li><strong>focus</strong><span class="cam-nota">bordo di chi usa la tastiera</span><span class="cam-campione" style="--cam-c:var(--focus)"></span></li>
+      </ul>
+      <h3 class="cam-titolo-3">Al passaggio del mouse</h3>
+      <ul class="cam-colori">
+        <li><strong>giallo-sopra</strong><span class="cam-nota">comando principale</span><span class="cam-campione" style="--cam-c:var(--giallo-sopra)"></span></li>
+        <li><strong>tasto-sopra</strong><span class="cam-nota">comando secondario</span><span class="cam-campione" style="--cam-c:var(--tasto-sopra)"></span></li>
+        <li><strong>indietro-sopra</strong><span class="cam-nota">comando «Indietro»</span><span class="cam-campione" style="--cam-c:var(--indietro-sopra)"></span></li>
+        <li><strong>riga-sopra</strong><span class="cam-nota">riga che si può toccare</span><span class="cam-campione" style="--cam-c:var(--riga-sopra)"></span></li>
+        <li><strong>inchiostro-sopra</strong><span class="cam-nota">comando nero in una riga</span><span class="cam-campione" style="--cam-c:var(--inchiostro-sopra)"></span></li>
+      </ul>
+      <h3 class="cam-titolo-3">Veli</h3>
+      <ul class="cam-colori">
+        <li><strong>velo-barra</strong><span class="cam-nota">barre dei comandi</span><span class="cam-campione" style="--cam-c:var(--velo-barra)"></span></li>
+        <li><strong>velo-barra-tel</strong><span class="cam-nota">barra in basso, sul telefono</span><span class="cam-campione" style="--cam-c:var(--velo-barra-tel)"></span></li>
+        <li><strong>velo-avviso</strong><span class="cam-nota">avviso breve</span><span class="cam-campione" style="--cam-c:var(--velo-avviso)"></span></li>
+        <li><strong>velo-area</strong><span class="cam-nota">dove si trascina un file</span><span class="cam-campione" style="--cam-c:var(--velo-area)"></span></li>
+        <li><strong>velo-foto</strong><span class="cam-nota">dietro un segno su una foto</span><span class="cam-campione" style="--cam-c:var(--velo-foto)"></span></li>
+        <li><strong>velo-foglio</strong><span class="cam-nota">dietro una finestra</span><span class="cam-campione" style="--cam-c:var(--velo-foglio)"></span></li>
+        <li><strong>velo-sopra</strong><span class="cam-nota">ombra leggera al passaggio del mouse</span><span class="cam-campione" style="--cam-c:var(--velo-sopra)"></span></li>
+        <li><strong>su-scuro-tenue</strong><span class="cam-nota">testo tenue sullo scuro</span><span class="cam-campione" style="--cam-c:var(--su-scuro-tenue)"></span></li>
+      </ul>
+      <h3 class="cam-titolo-3">Fondo scuro</h3>
+      <ul class="cam-colori cam-su-buio">
+        <li><strong>buio</strong><span class="cam-nota">fondo</span><span class="cam-campione" style="--cam-c:var(--buio)"></span></li>
+        <li><strong>puntini-buio</strong><span class="cam-nota">i punti sul fondo</span><span class="cam-campione" style="--cam-c:var(--puntini-buio)"></span></li>
+        <li><strong>buio-pannello</strong><span class="cam-nota">riquadri</span><span class="cam-campione" style="--cam-c:var(--buio-pannello)"></span></li>
+        <li><strong>buio-testo</strong><span class="cam-nota">testo</span><span class="cam-campione" style="--cam-c:var(--buio-testo)"></span></li>
+        <li><strong>buio-grigio</strong><span class="cam-nota">testo secondario</span><span class="cam-campione" style="--cam-c:var(--buio-grigio)"></span></li>
+        <li><strong>buio-tenue</strong><span class="cam-nota">testo tenue</span><span class="cam-campione" style="--cam-c:var(--buio-tenue)"></span></li>
+        <li><strong>buio-pericolo</strong><span class="cam-nota">azione che elimina</span><span class="cam-campione" style="--cam-c:var(--buio-pericolo)"></span></li>
+        <li><strong>buio-tasto</strong><span class="cam-nota">comando</span><span class="cam-campione" style="--cam-c:var(--buio-tasto)"></span></li>
+        <li><strong>buio-tasto-lieve</strong><span class="cam-nota">comando meno marcato</span><span class="cam-campione" style="--cam-c:var(--buio-tasto-lieve)"></span></li>
+        <li><strong>buio-bordo</strong><span class="cam-nota">contorno</span><span class="cam-campione" style="--cam-c:var(--buio-bordo)"></span></li>
+        <li><strong>buio-tratto</strong><span class="cam-nota">sottolineatura</span><span class="cam-campione" style="--cam-c:var(--buio-tratto)"></span></li>
+        <li><strong>buio-pillola</strong><span class="cam-nota">barra dei comandi</span><span class="cam-campione" style="--cam-c:var(--buio-pillola)"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez" id="tinte">
+    <h2 class="cam-titolo-2">Tinte</h2>
+    <div class="cam-scheda">
+      <p class="cam-nota">Sette colori in quattro forme. Il vetro lascia vedere il fondo; con «trasparenza ridotta» diventa il pastello.</p>
+      <table class="cam-tinte">
+        <thead>
+          <tr><th scope="col">Pastello</th><th scope="col">Vetro</th><th scope="col">Pieno</th><th scope="col">Scritta</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Rosa</th></tr>
+          <tr class="tinta-rosa"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Arancio</th></tr>
+          <tr class="tinta-arancio"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Giallo</th></tr>
+          <tr class="tinta-giallo"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Verde</th></tr>
+          <tr class="tinta-verde"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Acqua</th></tr>
+          <tr class="tinta-acqua"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Azzurro</th></tr>
+          <tr class="tinta-azzurro"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Viola</th></tr>
+          <tr class="tinta-viola"><td><span class="cam-cella cam-cella-pastello"></span></td><td class="cam-puntini"><span class="cam-cella cam-cella-vetro"></span></td><td><span class="cam-cella cam-cella-pieno"></span></td><td><span class="cam-cella cam-cella-scritta">Testo</span></td></tr>
+        </tbody>
+      </table>
+      <h3 class="cam-titolo-3">Vetro colorato</h3>
+      <div class="cam-fondo cam-vetrina">
+        <p class="cam-fila"><span class="pill tinta-verde">Aperto</span> <span class="pill tinta-viola">In corso</span></p>
+        <p class="cam-fila"><span class="trow-ic tinta-azzurro"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg></span> Ritrovo di gennaio</p>
+        <div class="messaggio tinta-arancio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#lightbulb"/></svg><div class="messaggio-t"><p>Mancano tre conferme per giovedì</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Fondo a puntini</h2>
+    <div class="cam-fondi">
+      <div class="cam-fondo">
+        <p><strong>Chiaro</strong></p>
+        <p>Il tavolo su cui si lavora.</p>
+      </div>
+      <div class="cam-fondo cam-scuro">
+        <p><strong>Scuro</strong></p>
+        <p>Solo quando una foto si apre in grande.</p>
+        <p class="cam-scuro-grigio">Testo secondario</p>
+        <p class="cam-scuro-tenue">Testo tenue</p>
+        <div class="cam-scuro-pannello">
+          <span class="cam-scuro-pillola">Comando</span>
+          <span class="cam-scuro-pericolo">Elimina</span>
+          <span class="cam-scuro-tratto">Sottolineato</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Ombre</h2>
+    <ul class="cam-forme">
+      <li class="cam-forma" style="box-shadow:var(--ombra-bassa)"><strong>bassa</strong><span class="cam-nota">schede e foto</span></li>
+      <li class="cam-forma" style="box-shadow:var(--ombra-alta)"><strong>alta</strong><span class="cam-nota">pillole e menu</span></li>
+      <li class="cam-forma" style="box-shadow:var(--ombra-scelta)"><strong>scelta</strong><span class="cam-nota">voce scelta</span></li>
+      <li class="cam-forma" style="box-shadow:var(--ombra-interruttore)"><strong>interruttore</strong><span class="cam-nota">pomello</span></li>
+      <li class="cam-forma cam-forma-foglio" style="box-shadow:var(--ombra-foglio)"><strong>foglio</strong><span class="cam-nota">finestre</span></li>
+    </ul>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Angoli</h2>
+    <div class="cam-scheda">
+      <p class="cam-nota">Quanto sono arrotondati gli oggetti.</p>
+      <ul class="cam-forme">
+        <li class="cam-forma" style="border-radius:var(--segno-angolo)"><strong>segno</strong></li>
+        <li class="cam-forma" style="border-radius:var(--miniatura-angolo)"><strong>miniatura</strong></li>
+        <li class="cam-forma" style="border-radius:var(--campo-angolo)"><strong>campo e riga</strong></li>
+        <li class="cam-forma" style="border-radius:var(--tile-angolo)"><strong>tile</strong></li>
+        <li class="cam-forma" style="border-radius:var(--scheda-angolo)"><strong>scheda</strong></li>
+        <li class="cam-forma" style="border-radius:var(--pannello-angolo)"><strong>finestra</strong></li>
+        <li class="cam-forma" style="border-radius:var(--pillola-angolo)"><strong>pillola</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Distanze</h2>
+    <div class="cam-scheda">
+      <p class="cam-nota">Gli spazi fra gli oggetti, dal più stretto al più largo.</p>
+      <ul class="cam-distanze">
+        <li><strong>spazio-1</strong><span class="cam-misura" style="width:var(--spazio-1)"></span></li>
+        <li><strong>spazio-2</strong><span class="cam-misura" style="width:var(--spazio-2)"></span></li>
+        <li><strong>spazio-3</strong><span class="cam-misura" style="width:var(--spazio-3)"></span></li>
+        <li><strong>spazio-4</strong><span class="cam-misura" style="width:var(--spazio-4)"></span></li>
+        <li><strong>spazio-5</strong><span class="cam-misura" style="width:var(--spazio-5)"></span></li>
+        <li><strong>spazio-6</strong><span class="cam-misura" style="width:var(--spazio-6)"></span></li>
+        <li><strong>spazio-8</strong><span class="cam-misura" style="width:var(--spazio-8)"></span></li>
+        <li><strong>spazio-12</strong><span class="cam-misura" style="width:var(--spazio-12)"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Icone</h2>
+    <div class="cam-scheda">
+      <ul class="cam-taglie">
+        <li data-taglia="piccola"><strong>piccola</strong><span class="cam-fila"><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></span></li>
+        <li data-taglia="media"><strong>media</strong><span class="cam-fila"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></span></li>
+        <li data-taglia="grande"><strong>grande</strong><span class="cam-fila"><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></span></li>
+        <li data-taglia="ampia"><strong>ampia</strong><span class="cam-fila"><svg class="ic ic-ampia" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg><svg class="ic ic-ampia" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><svg class="ic ic-ampia" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg><svg class="ic ic-ampia" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></span></li>
+      </ul>
+      <h3 class="cam-titolo-3">Tutte</h3>
+      <ul class="cam-icone">
+        <li><strong>archive</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#archive"/></svg></li>
+        <li><strong>arrow-left-right</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#arrow-left-right"/></svg></li>
+        <li><strong>arrow-right</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#arrow-right"/></svg></li>
+        <li><strong>bell</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#bell"/></svg></li>
+        <li><strong>calendar</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg></li>
+        <li><strong>check</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></li>
+        <li><strong>check-square</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#check-square"/></svg></li>
+        <li><strong>chevron-down</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></li>
+        <li><strong>chevron-left</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg></li>
+        <li><strong>chevron-right</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></li>
+        <li><strong>chevron-up</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-up"/></svg></li>
+        <li><strong>circle</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#circle"/></svg></li>
+        <li><strong>circle-check</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#circle-check"/></svg></li>
+        <li><strong>crop</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#crop"/></svg></li>
+        <li><strong>download</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#download"/></svg></li>
+        <li><strong>ellipsis</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#ellipsis"/></svg></li>
+        <li><strong>file</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#file"/></svg></li>
+        <li><strong>file-spreadsheet</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#file-spreadsheet"/></svg></li>
+        <li><strong>file-text</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg></li>
+        <li><strong>flask</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#flask"/></svg></li>
+        <li><strong>folder</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#folder"/></svg></li>
+        <li><strong>folder-input</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#folder-input"/></svg></li>
+        <li><strong>globe</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#globe"/></svg></li>
+        <li><strong>home</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg></li>
+        <li><strong>image</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#image"/></svg></li>
+        <li><strong>images</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#images"/></svg></li>
+        <li><strong>info</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#info"/></svg></li>
+        <li><strong>key-round</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#key-round"/></svg></li>
+        <li><strong>layout-grid</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#layout-grid"/></svg></li>
+        <li><strong>layout-template</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#layout-template"/></svg></li>
+        <li><strong>lightbulb</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#lightbulb"/></svg></li>
+        <li><strong>link</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#link"/></svg></li>
+        <li><strong>lock</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#lock"/></svg></li>
+        <li><strong>notebook-pen</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#notebook-pen"/></svg></li>
+        <li><strong>pause</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#pause"/></svg></li>
+        <li><strong>pencil</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg></li>
+        <li><strong>pen-tool</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#pen-tool"/></svg></li>
+        <li><strong>play</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#play"/></svg></li>
+        <li><strong>plus</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#plus"/></svg></li>
+        <li><strong>redo-2</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#redo-2"/></svg></li>
+        <li><strong>search</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></li>
+        <li><strong>thumbs-up</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#thumbs-up"/></svg></li>
+        <li><strong>trash</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></li>
+        <li><strong>triangle-alert</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#triangle-alert"/></svg></li>
+        <li><strong>undo-2</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg></li>
+        <li><strong>user-round</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#user-round"/></svg></li>
+        <li><strong>users</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg></li>
+        <li><strong>wallet</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#wallet"/></svg></li>
+        <li><strong>x</strong><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez" id="fuoco">
+    <h2 class="cam-titolo-2">Fuoco</h2>
+    <div class="cam-scheda">
+      <p class="cam-nota">Con il tasto Tab compare un anello attorno al comando scelto. Dopo un tocco no.</p>
+      <div class="cam-prova">
+        <p><a class="link cam-azione" href="#fuoco">Un collegamento</a></p>
+        <button type="button" class="cam-pulsante">Un pulsante del browser</button>
+        <p class="cam-campo"><label for="cam-nome">Nome</label><input id="cam-nome" type="text" autocomplete="off"></p>
+        <label class="cam-scelta"><input type="checkbox"> Una spunta</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Selezione e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <p class="cam-selezionabile">Questo testo si seleziona e si copia: <strong>via Garibaldi 12, Torino</strong>. Sui comandi la pressione lunga non seleziona nulla.</p>
+      <p>Dopo questa frase ce n’è un’altra che non si vede: la legge solo il lettore di schermo.<span class="sr"> Eccola: è la frase nascosta.</span></p>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Dati difficili</h2>
+    <div class="cam-scheda">
+      <p>Precipitevolissimevolmenteprecipitevolissimevolmenteprecipitevolissimevolmente</p>
+      <p class="cam-secondario">nome.cognomelunghissimodavverolunghissimo@associazionefotograficainterprovinciale.example</p>
+      <p class="cam-cifra">−1.<wbr>284.<wbr>567.<wbr>890,45&nbsp;€</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

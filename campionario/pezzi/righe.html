@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Scheda a righe · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Scheda a righe</h1>
+    <p>Un elenco in una scheda bianca: ogni voce è una riga.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>La riga che si tocca si scurisce quando la si preme; col mouse sopra si scurisce appena.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Riga che si tocca</strong>
+        <p>Apre una pagina o un riquadro: ha la freccia a destra.</p>
+        <div class="card">
+          <a class="trow" href="#elenco">
+            <span class="trow-ic tinta-azzurro"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Iscrizioni</span><span class="trow-s">128 iscritti, 6 in attesa</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+          <a class="trow" href="#elenco">
+            <span class="trow-ic tinta-verde"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Attività</span><span class="trow-s">La prossima: sabato 10 gennaio</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+          <button class="trow" type="button">
+            <span class="trow-ic tinta-viola"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#wallet"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Quote</span><span class="trow-s">14 da incassare</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Riga che è un comando</strong>
+        <p>Manda un modulo senza cambiare aspetto: non ha la freccia. Qui nell’esempio non manda niente.</p>
+        <div class="card">
+          <form method="dialog">
+            <input type="hidden" name="iscrizione" value="128">
+            <button class="trow">
+              <span class="trow-ic tinta-verde"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></span>
+              <span class="trow-tx"><span class="trow-t">Segna la quota come pagata</span><span class="trow-s">Iscrizione n. 128</span></span>
+            </button>
+          </form>
+          <form method="dialog">
+            <input type="hidden" name="attivita" value="12">
+            <button class="trow">
+              <span class="trow-ic tinta-viola"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#bell"/></svg></span>
+              <span class="trow-tx"><span class="trow-t">Manda il promemoria</span><span class="trow-s">A 14 iscritti</span></span>
+            </button>
+          </form>
+          <a class="trow" href="#elenco">
+            <span class="trow-ic tinta-azzurro"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Promemoria già mandati</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con data e importo</strong>
+        <p>Le entrate senza segno, le uscite col segno meno.</p>
+        <div class="card">
+          <div class="srow"><span class="srow-d">12 dic</span><span class="srow-tx"><span class="srow-t">Quota annuale</span><span class="srow-s">Iscrizione n. 128</span></span><span class="srow-a">40,00&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">10 dic</span><span class="srow-tx"><span class="srow-t">Affitto della sala</span></span><span class="srow-a">−150,00&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">3 dic</span><span class="srow-tx"><span class="srow-t">Contributo del Comune</span><span class="srow-s">Bando per le attività</span></span><span class="srow-a">1.250,00&nbsp;€</span></div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Date con e senza l’anno</strong>
+        <p>Con <code>srighe</code> i testi partono tutti dallo stesso punto.</p>
+        <div class="card">
+        <div class="srighe">
+          <div class="srow"><span class="srow-d">12 dic</span><span class="srow-tx"><span class="srow-t">Quota annuale</span></span><span class="srow-a">40,00&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">28 nov 2025</span><span class="srow-tx"><span class="srow-t">Stampa dei volantini</span></span><span class="srow-a">−86,50&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">3 mag 2025</span><span class="srow-tx"><span class="srow-t">Raccolta di primavera</span></span><span class="srow-a">312,00&nbsp;€</span></div>
+        </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con comandi</strong>
+        <p>La riga non si tocca: si toccano i suoi pulsanti.</p>
+        <div class="card">
+          <div class="drow">
+            <div class="drow-t"><strong>Sala grande</strong><br>Richiesta per sabato 10 gennaio</div>
+            <div class="drow-b"><button type="button" class="btn nero">Conferma</button><button type="button" class="btn pericolo ib" aria-label="Elimina la richiesta"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></button></div>
+          </div>
+          <div class="drow">
+            <div class="drow-t"><strong>Proiettore</strong><br>Prestito fino a venerdì</div>
+            <div class="drow-b"><button type="button" class="btn">Rinnova</button><button type="button" class="btn pericolo ib" aria-label="Elimina il prestito"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Che si apre, con il ⋯</strong>
+        <p>Con <code>riga-link</code> tutta la riga apre; il ⋯ resta un comando a sé. Vale anche il tasto destro e la pressione lunga.</p>
+        <div class="card">
+          <div class="drow" data-menu="mr-1"><span class="trow-tx"><a class="trow-t riga-link" href="#elenco">Verbale di gennaio</a><span class="trow-s">Assemblea dei soci</span></span><span class="pill">Bozza</span><button type="button" class="riga-menu" popovertarget="mr-1" aria-haspopup="menu" aria-label="Azioni: Verbale di gennaio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#ellipsis"/></svg></button></div>
+          <div class="srow" data-menu="mr-2"><span class="srow-d">22 dic</span><span class="srow-tx"><a class="srow-t riga-link" href="#elenco">Stampa dei volantini</a><span class="srow-s">Uscite</span></span><span class="srow-a">−86,50&nbsp;€</span><button type="button" class="riga-menu" popovertarget="mr-2" aria-haspopup="menu" aria-label="Azioni: Stampa dei volantini"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#ellipsis"/></svg></button></div>
+        </div>
+        <dialog class="menu" id="mr-1" popover aria-label="Azioni: Verbale di gennaio"><button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg>Modifica</button><button type="button" class="menu-v pericolo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Elimina</button></dialog>
+        <dialog class="menu" id="mr-2" popover aria-label="Azioni: Stampa dei volantini"><button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg>Modifica</button><button type="button" class="menu-v pericolo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Elimina</button></dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Solo date corte</strong>
+        <p>Con <code>srighe brevi</code> la colonna è stretta quanto basta per «30 mag». Mai con date con l’anno.</p>
+        <div class="card srighe brevi">
+          <div class="srow"><span class="srow-d">22 dic</span><span class="srow-tx"><span class="srow-t">Quota annuale</span></span><span class="srow-a">40,00&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">30 mag</span><span class="srow-tx"><span class="srow-t">Raccolta di primavera</span></span><span class="srow-a">312,00&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">3 mag</span><span class="srow-tx"><span class="srow-t">Stampa dei volantini</span></span><span class="srow-a">−86,50&nbsp;€</span></div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Una sola riga</strong>
+        <p>La scheda resta la stessa, senza separatori.</p>
+        <div class="card">
+          <a class="trow" href="#elenco">
+            <span class="trow-ic tinta-arancio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Statuto</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi e cifre molto lunghi</strong>
+        <p>Il testo va a capo; l’importo che non ci sta scende sotto, intero.</p>
+        <div class="card">
+          <a class="trow" href="#elenco">
+            <span class="trow-ic tinta-rosa"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Coordinamento interprovinciale delle associazioni di volontariato per il sostegno alle famiglie</span><span class="trow-s">Precipitevolissimevolmenteprecipitevolissimevolmente</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+          <div class="srow"><span class="srow-d">31 dic</span><span class="srow-tx"><span class="srow-t">Contributo straordinario per la ristrutturazione della sede</span><span class="srow-s">Precipitevolissimevolmenteprecipitevolissimevolmente</span></span><span class="srow-a">1.284.567.890,45&nbsp;€</span></div>
+          <div class="srow"><span class="srow-d">31 dic</span><span class="srow-tx"><span class="srow-t">Restituzione</span></span><span class="srow-a">−1.284.567.890,45&nbsp;€</span></div>
+          <div class="drow">
+            <div class="drow-t"><strong>Precipitevolissimevolmenteprecipitevolissimevolmente</strong></div>
+            <div class="drow-b"><button type="button" class="btn">Modifica</button><button type="button" class="btn pericolo ib" aria-label="Elimina"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Scheda con campi</strong>
+        <p>Titolo e campi invece delle righe: ha lo spazio interno.</p>
+        <div class="card pieno">
+          <h2 class="scheda-t">Recapiti</h2>
+          <div class="fld"><label class="fld-l" for="p-nome">Nome</label><input class="inp" id="p-nome" type="text" autocomplete="off"></div>
+          <div class="fld"><label class="fld-l" for="p-citta">Città</label><input class="inp" id="p-citta" type="text" autocomplete="off"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per un elenco di voci tutte dello stesso tipo: iscritti, attività, movimenti.</li>
+        <li>Per le impostazioni e i rimandi ad altre pagine.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Se ogni voce ha più informazioni da confrontare: le schede affiancate.</li>
+        <li>Per molte colonne di cifre: la tabella.</li>
+        <li>Se l’elenco è vuoto: il vuoto (pagina «Schede e vuoto»).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>card</dt><dd>la scheda bianca che tiene le righe; una riga può stare in un <code>form</code></dd></div>
+        <div><dt>pieno</dt><dd>con <code>card</code>, quando dentro non ci sono righe ma un titolo e dei campi</dd></div>
+        <div><dt>trow</dt><dd>la riga che si tocca: <code>a</code> o <code>button</code>, senza altri comandi dentro</dd></div>
+        <div><dt>trow-ic</dt><dd>il tondo con l’icona, con una tinta</dd></div>
+        <div><dt>trow-tx, trow-t, trow-s</dt><dd>il testo, il nome, la seconda riga</dd></div>
+        <div><dt>chev</dt><dd>la freccia</dd></div>
+        <div><dt>srow</dt><dd>la riga con data e importo</dd></div>
+        <div><dt>srow-d, srow-tx, srow-t, srow-s, srow-a</dt><dd>la data, il testo, il nome, la seconda riga, l’importo (col segno meno vero, −)</dd></div>
+        <div><dt>srighe</dt><dd>attorno alle righe con date di lunghezza diversa: allinea i testi</dd></div>
+        <div><dt>drow, drow-t, drow-b</dt><dd>la riga con comandi: il testo e i pulsanti</dd></div>
+        <div><dt>riga-link</dt><dd>il collegamento dentro <code>drow</code> o <code>srow</code> che copre tutta la riga</dd></div>
+        <div><dt>brevi</dt><dd>con <code>srighe</code>, per le date senza anno</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="card"&gt;
+  &lt;a class="trow" href="iscrizioni.html"&gt;
+    &lt;span class="trow-ic tinta-azzurro"&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#users"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;span class="trow-tx"&gt;
+      &lt;span class="trow-t"&gt;Iscrizioni&lt;/span&gt;
+      &lt;span class="trow-s"&gt;128 iscritti&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="chev" aria-hidden="true"&gt;&lt;svg class="ic ic-media"&gt;&lt;use href="pindot/icone.svg#chevron-right"/&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card"&gt;
+  &lt;form method="post" action="promemoria"&gt;
+    &lt;input type="hidden" name="attivita" value="12"&gt;
+    &lt;button class="trow"&gt;
+      &lt;span class="trow-tx"&gt;
+        &lt;span class="trow-t"&gt;Manda il promemoria&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+
+&lt;div class="card"&gt;
+  &lt;div class="srighe"&gt;
+    &lt;div class="srow"&gt;
+      &lt;span class="srow-d"&gt;10 dic&lt;/span&gt;
+      &lt;span class="srow-tx"&gt;
+        &lt;span class="srow-t"&gt;Affitto della sala&lt;/span&gt;
+        &lt;span class="srow-s"&gt;Dicembre&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="srow-a"&gt;−150,00 €&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="card"&gt;
+  &lt;div class="drow"&gt;
+    &lt;div class="drow-t"&gt;Sala grande&lt;/div&gt;
+    &lt;div class="drow-b"&gt;&lt;button type="button" class="btn nero"&gt;Conferma&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="card pieno"&gt;
+  &lt;h2 class="scheda-t"&gt;Recapiti&lt;/h2&gt;
+  &lt;div class="fld"&gt;&lt;label class="fld-l" for="citta"&gt;Città&lt;/label&gt;&lt;input class="inp" id="citta" name="citta" type="text"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab arriva a ogni riga che si tocca, con un anello dentro la scheda; Invio la apre (un <code>button</code> anche con Spazio).</li>
+        <li>Il lettore di schermo legge tutta la riga come nome del collegamento o del pulsante; la freccia e l’icona non le legge.</li>
+        <li>Nelle righe con comandi un pulsante solo icona dice il nome scritto in <code>aria-label</code>: meglio se dice che cosa tocca («Elimina la richiesta»).</li>
+        <li>Il meno si scrive col segno vero (−), che il lettore di schermo legge «meno».</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

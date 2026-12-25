@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Scelta e chips · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Scelta e chips</h1>
+    <p>Voci da toccare: una fra due o tre, oppure quante se ne vogliono.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Premuta, una voce si stringe un poco; arrivandoci con il tasto Tab ha un anello attorno.</p>
+      <div class="cam-ruolo">
+        <strong>Scelta: due e tre voci</strong>
+        <span class="cam-nota">Una sola voce alla volta. La scelta è bianca, con un’ombra.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Turno</legend>
+            <div class="choice">
+              <label><input type="radio" name="c2" checked><span>Mattina</span></label>
+              <label><input type="radio" name="c2"><span>Pomeriggio</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fld">
+            <legend class="fld-l">Quota</legend>
+            <div class="choice">
+              <label><input type="radio" name="c3"><span>Ordinaria</span></label>
+              <label><input type="radio" name="c3" checked><span>Ridotta</span></label>
+              <label><input type="radio" name="c3"><span>Sostenitrice</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Scelta: con icona e con conto</strong>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Vista</legend>
+            <div class="choice">
+              <label><input type="radio" name="ci" checked><span><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg>Soci</span></label>
+              <label><input type="radio" name="ci"><span><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg>Date</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fld">
+            <legend class="fld-l">Iscrizioni</legend>
+            <div class="choice">
+              <label><input type="radio" name="cc" checked><span>Aperte <small>12</small></span></label>
+              <label><input type="radio" name="cc"><span>Chiuse <small>1.284.567</small></span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Scelta: spenta</strong>
+        <span class="cam-nota">Una voce, o tutto il gruppo. Sotto si scrive il perché.</span>
+        <div class="modulo">
+          <fieldset class="fld" aria-describedby="cs-perche">
+            <legend class="fld-l">Pagamento</legend>
+            <div class="choice">
+              <label><input type="radio" name="cs" checked><span>Contanti</span></label>
+              <label><input type="radio" name="cs"><span>Bonifico</span></label>
+              <label><input type="radio" name="cs" disabled><span>Carta</span></label>
+            </div>
+            <span class="hint" id="cs-perche">La carta non è ancora attiva.</span>
+          </fieldset>
+          <fieldset class="fld" disabled aria-describedby="cg-perche">
+            <legend class="fld-l">Anno</legend>
+            <div class="choice">
+              <label><input type="radio" name="cg" checked><span>2026</span></label>
+              <label><input type="radio" name="cg"><span>2027</span></label>
+            </div>
+            <span class="hint" id="cg-perche">Si cambia dopo la chiusura dei conti.</span>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Scelta: che va a capo</strong>
+        <span class="cam-nota">Se le parole non stanno su una riga, le voci vanno sotto.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Sede</legend>
+            <div class="choice">
+              <label><input type="radio" name="cl" checked><span>Coordinamento interprovinciale</span></label>
+              <label><input type="radio" name="cl"><span>Precipitevolissimevolmenteprecipitevolissimevolmente</span></label>
+              <label><input type="radio" name="cl"><span>Centro</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Voci da accendere (chips)</strong>
+        <span class="cam-nota">Se ne accendono quante se ne vogliono. Quelle scelte hanno il contorno nero. «Azzera» riporta com’era.</span>
+        <div class="modulo">
+          <form>
+          <fieldset class="fld">
+            <legend class="fld-l">Giorni</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="g" checked><span>Lunedì</span></label>
+              <label><input type="checkbox" name="g"><span>Martedì</span></label>
+              <label><input type="checkbox" name="g" checked><span>Mercoledì</span></label>
+              <label><input type="checkbox" name="g"><span>Giovedì</span></label>
+              <label><input type="checkbox" name="g"><span>Venerdì</span></label>
+            </div>
+          </fieldset>
+          <button type="reset" class="btn">Azzera</button>
+          </form>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Chips: una sola</strong>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Gruppo</legend>
+            <div class="chips">
+              <label><input type="radio" name="gr" checked><span>Tutti</span></label>
+              <label><input type="radio" name="gr"><span>Adulti</span></label>
+              <label><input type="radio" name="gr"><span>Ragazzi</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Chips: con icona e con conto</strong>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Mostra</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="mi" checked><span><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg>Soci <small>128</small></span></label>
+              <label><input type="checkbox" name="mi"><span><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg>Date <small>0</small></span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Chips: con la tinta</strong>
+        <span class="cam-nota">La tinta si dà a tutto il gruppo o a una voce. La scelta ha il contorno.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Settore</legend>
+            <div class="chips tinta-azzurro">
+              <label><input type="checkbox" name="ts" checked><span>Sport</span></label>
+              <label><input type="checkbox" name="ts"><span>Cultura</span></label>
+              <label><input type="checkbox" name="ts"><span>Ambiente</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fld">
+            <legend class="fld-l">Stato</legend>
+            <div class="chips">
+              <label class="tinta-verde"><input type="checkbox" name="tv" checked><span>Pagata</span></label>
+              <label class="tinta-arancio"><input type="checkbox" name="tv"><span>Da pagare</span></label>
+              <label class="tinta-rosa"><input type="checkbox" name="tv"><span>Scaduta</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Chips: spente</strong>
+        <div class="modulo">
+          <fieldset class="fld" aria-describedby="ms-perche">
+            <legend class="fld-l">Materiale</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="ms" checked><span>Tende</span></label>
+              <label><input type="checkbox" name="ms"><span>Tavoli</span></label>
+              <label><input type="checkbox" name="ms" disabled><span>Palco</span></label>
+            </div>
+            <span class="hint" id="ms-perche">Il palco è in manutenzione.</span>
+          </fieldset>
+          <fieldset class="fld" disabled aria-describedby="mg-perche">
+            <legend class="fld-l">Uscite</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="mg" checked><span>Marzo</span></label>
+              <label><input type="checkbox" name="mg"><span>Aprile</span></label>
+            </div>
+            <span class="hint" id="mg-perche">Le iscrizioni sono chiuse.</span>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Chips: testi lunghi</strong>
+        <span class="cam-nota">Vanno a capo, anche dentro la voce.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Attività</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="al" checked><span>Rinnovo dell’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato</span></label>
+              <label><input type="checkbox" name="al"><span>Precipitevolissimevolmenteprecipitevolissimevolmente</span></label>
+              <label><input type="checkbox" name="al"><span>1.284.567.890,45&nbsp;€</span></label>
+              <label><input type="checkbox" name="al"><span>A</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Chips: collegamenti</strong>
+        <span class="cam-nota">Filtri che cambiano pagina.</span>
+        <div class="modulo">
+          <nav class="chips" aria-label="Filtro per stato">
+            <a href="#tutte" aria-current="page"><span>Tutte</span></a>
+            <a href="#aperte"><span>Aperte</span></a>
+            <a href="#chiuse"><span>Chiuse</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Scelta: due o tre voci corte, una sempre scelta.</li>
+        <li>Chips: filtri, giorni, categorie da accendere e spegnere.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per quattro o più voci fra cui sceglierne una: l’elenco a discesa.</li>
+        <li>Per voci che vogliono una riga di spiegazione: l’opzione.</li>
+        <li>Per accendere o spegnere una cosa sola: l’interruttore.</li>
+        <li>Per passare da una pagina o da una vista all’altra: le linguette.</li>
+        <li>Per un’azione: il pulsante.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>choice</dt><dd>la scelta a pillola: le voci dentro un fondo grigio</dd></div>
+        <div><dt>chips</dt><dd>le voci da accendere, ciascuna per conto suo</dd></div>
+        <div><dt>label con input e span</dt><dd>una voce: <code>radio</code> per sceglierne una, <code>checkbox</code> per più d’una</dd></div>
+        <div><dt>a con aria-current</dt><dd>una voce che è un collegamento</dd></div>
+        <div><dt>small</dt><dd>il conto, dopo il nome</dd></div>
+        <div><dt>fld, fld-l</dt><dd>il gruppo e il suo nome, con <code>fieldset</code> e <code>legend</code></dd></div>
+        <div><dt>tinta-…</dt><dd>il colore, sul gruppo o su una voce delle chips</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;fieldset class="fld"&gt;
+  &lt;legend class="fld-l"&gt;Turno&lt;/legend&gt;
+  &lt;div class="choice"&gt;
+    &lt;label&gt;&lt;input type="radio" name="turno" value="m" checked&gt;
+      &lt;span&gt;Mattina&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="turno" value="p"&gt;
+      &lt;span&gt;Pomeriggio&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="fld"&gt;
+  &lt;legend class="fld-l"&gt;Settore&lt;/legend&gt;
+  &lt;div class="chips tinta-azzurro"&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="settore" value="sport"&gt;
+      &lt;span&gt;Sport &lt;small&gt;12&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;nav class="chips" aria-label="Filtro per stato"&gt;
+  &lt;a href="?stato=aperte" aria-current="page"&gt;&lt;span&gt;Aperte&lt;/span&gt;&lt;/a&gt;
+  &lt;a href="?stato=chiuse"&gt;&lt;span&gt;Chiuse&lt;/span&gt;&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Voci a scelta unica: Tab arriva al gruppo una volta, le frecce cambiano voce.</li>
+        <li>Voci a scelta multipla: Tab passa di voce in voce, Spazio le accende e le spegne.</li>
+        <li>Collegamenti: Tab li passa uno per uno, Invio li apre; quello della pagina è annunciato come corrente.</li>
+        <li>Il lettore di schermo dice il nome del gruppo (la <code>legend</code>), poi la voce e se è scelta.</li>
+        <li>Il nome di un gruppo di collegamenti si cambia in <code>aria-label</code>.</li>
+        <li>Tutto funziona anche senza JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

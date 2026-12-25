@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Avanzamento · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Avanzamento</h1>
+    <p>A che punto è un lavoro lungo.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Dentro una scheda ogni lavoro prende il posto di una riga.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Zero, a metà, finito</strong>
+        <p>Accanto al nome si scrive a che punto è.</p>
+        <div class="card">
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-zero">Importazione</label><span>0 di 40</span></div>
+            <progress id="av-zero" max="40" value="0"></progress>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-meta">Esportazione</label><span>12 di 40</span></div>
+            <progress id="av-meta" max="40" value="12"></progress>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-fine">Copia</label><span>Finita, 40 di 40</span></div>
+            <progress id="av-fine" max="40" value="40"></progress>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Durata sconosciuta</strong>
+        <p>Senza <code>value</code>, quando non si sa quanto manca.</p>
+        <div class="card">
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-ignota">Controllo dei file</label><span>In corso</span></div>
+            <progress id="av-ignota"></progress>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con il comando per fermare</strong>
+        <p>«Annulla» sta accanto alla barra.</p>
+        <div class="card">
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-annulla">Invio delle ricevute</label><span>18 di 64</span></div>
+            <progress id="av-annulla" max="64" value="18"></progress>
+            <button type="button" class="btn">Annulla</button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Errore</strong>
+        <p>La barra si ferma dove è arrivata; sotto, che cosa è successo.</p>
+        <div class="card">
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-errore">Esportazione</label><span>Ferma a 12 di 40</span></div>
+            <progress id="av-errore" max="40" value="12"></progress>
+            <p class="err"><span class="sr">Errore: </span>Connessione persa.</p>
+            <button type="button" class="btn">Riprova</button>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-errore-2">Importazione</label></div>
+            <progress id="av-errore-2" max="40" value="3"></progress>
+            <p class="err"><span class="sr">Errore: </span>Il file alla riga 1.284 non si legge: la colonna della data è vuota o scritta in un formato diverso dagli altri.</p>
+            <button type="button" class="btn">Riprova</button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con la tinta</strong>
+        <p>La tinta colora il pieno.</p>
+        <div class="card">
+          <div class="avanzamento tinta-azzurro">
+            <div class="avanzamento-t"><label for="av-azzurro">Documenti</label><span>30 di 40</span></div>
+            <progress id="av-azzurro" max="40" value="30"></progress>
+          </div>
+          <div class="avanzamento tinta-verde">
+            <div class="avanzamento-t"><label for="av-verde">Ricevute</label><span>40 di 40</span></div>
+            <progress id="av-verde" max="40" value="40"></progress>
+          </div>
+          <div class="avanzamento tinta-giallo">
+            <div class="avanzamento-t"><label for="av-giallo">Indirizzi</label><span>8 di 40</span></div>
+            <progress id="av-giallo" max="40" value="8"></progress>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi e numeri grandi</strong>
+        <p>Il nome va a capo; il conto, se non ci sta, scende sotto.</p>
+        <div class="card">
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-lungo">Esportazione dell’elenco completo degli iscritti al coordinamento interprovinciale delle associazioni di volontariato</label><span>12 di 40</span></div>
+            <progress id="av-lungo" max="40" value="12"></progress>
+            <button type="button" class="btn">Annulla</button>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-parola">Precipitevolissimevolmenteprecipitevolissimevolmenteprecipitevolissimevolmente</label><span>39 di 40</span></div>
+            <progress id="av-parola" max="40" value="39"></progress>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-enorme">Righe</label><span>1.284.567.890 di 2.000.000.000</span></div>
+            <progress id="av-enorme" max="2000000000" value="1284567890"></progress>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-uno">File</label><span>1 di 2.000.000</span></div>
+            <progress id="av-uno" max="2000000" value="1"></progress>
+          </div>
+          <div class="avanzamento">
+            <div class="avanzamento-t"><label for="av-nudo">A</label></div>
+            <progress id="av-nudo" max="40" value="20"></progress>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Lavori lunghi di cui si conosce la quantità: file, righe, invii.</li>
+        <li>Un lavoro che continua mentre si fa altro nella pagina.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per l’attesa dopo un comando: il pulsante in attesa, <code>aria-busy</code>.</li>
+        <li>Per una misura che non avanza, come lo spazio occupato.</li>
+        <li>Per i passi di una procedura: si scrivono, «2 di 3».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>avanzamento</dt><dd>il blocco; dentro una <code>card</code> prende il posto di una riga</dd></div>
+        <div><dt>avanzamento-t</dt><dd>il nome del lavoro, in una <code>label</code>, e il conto in uno <code>span</code></dd></div>
+        <div><dt>progress</dt><dd>la barra del browser; senza <code>value</code> la durata è sconosciuta</dd></div>
+        <div><dt>btn</dt><dd>facoltativo, dopo la barra: «Annulla» o «Riprova»</dd></div>
+        <div><dt>err</dt><dd>che cosa è successo; la barra diventa rossa</dd></div>
+        <div><dt>tinta-…</dt><dd>il colore del pieno</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="card"&gt;
+  &lt;div class="avanzamento"&gt;
+    &lt;div class="avanzamento-t"&gt;&lt;label for="esportazione"&gt;Esportazione&lt;/label&gt;&lt;span&gt;12 di 40&lt;/span&gt;&lt;/div&gt;
+    &lt;progress id="esportazione" max="40" value="12"&gt;&lt;/progress&gt;
+    &lt;button type="button" class="btn"&gt;Annulla&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- errore: la riga e «Riprova» dopo la barra --&gt;
+  &lt;div class="avanzamento"&gt;
+    &lt;div class="avanzamento-t"&gt;&lt;label for="importazione"&gt;Importazione&lt;/label&gt;&lt;span&gt;Ferma a 3 di 40&lt;/span&gt;&lt;/div&gt;
+    &lt;progress id="importazione" max="40" value="3"&gt;&lt;/progress&gt;
+    &lt;p class="err" role="alert"&gt;&lt;span class="sr"&gt;Errore: &lt;/span&gt;Connessione persa.&lt;/p&gt;
+    &lt;button type="button" class="btn"&gt;Riprova&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- alla fine, da script, una volta sola:
+  window.pindot.parla(document.getElementById("esportazione"), "Esportazione finita"); --&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>La barra non si raggiunge con Tab: non è un comando. «Annulla» e «Riprova» sì.</li>
+        <li>Il lettore di schermo dice il nome del lavoro e a che punto è.</li>
+        <li>Quando il valore cambia non lo annuncia da solo.</li>
+        <li>La fine la dice l’app, con <code>window.pindot.parla(elemento, testo)</code> o con un <code>role="status"</code>. Non a ogni passo.</li>
+        <li>L’errore che compare si annuncia con <code>role="alert"</code> sulla riga.</li>
+        <li>La barra si vede anche senza JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<script src="../../campionario/quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Prova della barra</title>
+<!-- righe a tutta larghezza: un tocco sotto il velo le prenderebbe -->
+<style>main{padding:var(--spazio-6) 0 0}main a{display:block;min-height:var(--campo-altezza);padding:var(--spazio-2) var(--spazio-4);border-bottom:1px solid var(--linea);background:var(--superficie)}</style>
+</head>
+<body>
+<header class="bar"><div class="bar-nav"><a class="bar-l bar-back" href="#su" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><h1 class="bar-title">Soci</h1></a></div>
+<div class="acts"><button type="button" class="btn pri">Nuovo socio</button><button type="button" class="btn">Scarica</button><button type="button" class="btn ib" aria-label="Cerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button></div></header>
+<main></main>
+<script>for (let i = 1; i <= 30; i++) document.querySelector("main").insertAdjacentHTML("beforeend", `<a href="#r${i}" id="r${i}">Riga ${i}</a>`);</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Opzione e interruttore · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Opzione e interruttore</h1>
+    <p>Una scelta spiegata, oppure una cosa da accendere o spegnere.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">L’opzione si tocca tutta. L’interruttore anche: basta toccare la riga.</p>
+      <div class="cam-ruolo">
+        <strong>Opzione: una sola</strong>
+        <span class="cam-nota">La voce scelta è bianca, col contorno scuro.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Quota</legend>
+            <label class="opt"><input type="radio" name="quota" checked>
+              <span><strong>Ordinaria</strong><span>Vale per tutto l’anno.</span></span></label>
+            <label class="opt"><input type="radio" name="quota">
+              <span><strong>Ridotta</strong><span>Per chi ha meno di 26 anni.</span></span></label>
+            <label class="opt"><input type="radio" name="quota" disabled>
+              <span><strong>Sostenitrice</strong><span>Si attiva da gennaio.</span></span></label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Opzione: più d’una</strong>
+        <span class="cam-nota">Con le caselle se ne scelgono quante se ne vogliono.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Comunicazioni</legend>
+            <label class="opt"><input type="checkbox" name="avvisi" checked>
+              <span><strong>Email</strong><span>Il riepilogo di ogni mese.</span></span></label>
+            <label class="opt"><input type="checkbox" name="avvisi">
+              <span><strong>Messaggio</strong><span>Solo per gli appuntamenti annullati.</span></span></label>
+            <label class="opt"><input type="checkbox" name="avvisi" checked disabled>
+              <span><strong>Posta</strong><span>Non disponibile: manca l’indirizzo.</span></span></label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Opzione: con errore</strong>
+        <span class="cam-nota">Premi «Continua» senza scegliere: l’errore sta sotto il gruppo e in cima.</span>
+        <div class="modulo">
+          <form method="dialog" data-errori>
+          <fieldset class="fld" data-vuoto="Scegli come pagare.">
+            <legend class="fld-l">Pagamento</legend>
+            <label class="opt"><input type="radio" name="paga" required>
+              <span><strong>Contanti</strong><span>Alla segreteria, negli orari di apertura.</span></span></label>
+            <label class="opt"><input type="radio" name="paga" required>
+              <span><strong>Bonifico</strong><span>La ricevuta arriva in pochi giorni.</span></span></label>
+          </fieldset>
+          <button type="submit" class="btn">Continua</button>
+          </form>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Opzione: testi lunghi</strong>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Sede</legend>
+            <label class="opt"><input type="radio" name="sede" checked>
+              <span><strong>Coordinamento interprovinciale delle associazioni di volontariato</strong><span>Rinnovo dell’iscrizione annuale, con la quota di 1.284.567.890,45&nbsp;€ da versare entro la fine dell’anno.</span></span></label>
+            <label class="opt"><input type="radio" name="sede">
+              <span><strong>Precipitevolissimevolmenteprecipitevolissimevolmente</strong><span>nome.cognome.lunghissimo@associazionedivolontariato.example</span></span></label>
+            <label class="opt"><input type="radio" name="sede">
+              <span><strong>A</strong><span>B</span></span></label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Interruttore</strong>
+        <span class="cam-nota">Acceso o spento, subito. Il tondo a destra quando è acceso.</span>
+        <div class="modulo">
+          <form>
+          <fieldset class="fld">
+          <legend class="fld-l">Elenco</legend>
+          <div class="card">
+            <label class="drow"><span class="drow-t">Mostra le attività passate</span>
+              <input type="checkbox" role="switch" class="sw" checked></label>
+            <label class="drow"><span class="drow-t">Testo grande</span>
+              <input type="checkbox" role="switch" class="sw"></label>
+            <label class="drow"><span class="drow-t">Notifiche sul telefono<span class="hint">Prima va dato il permesso nel telefono.</span></span>
+              <input type="checkbox" role="switch" class="sw" disabled></label>
+            <label class="drow"><span class="drow-t">Copia automatica<span class="hint">La gestisce la segreteria.</span></span>
+              <input type="checkbox" role="switch" class="sw" checked disabled></label>
+          </div>
+          </fieldset>
+          <button type="reset" class="btn">Azzera</button>
+          </form>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Interruttore che salva da solo</strong>
+        <span class="cam-nota">Si sposta solo a salvataggio riuscito. Qui l’attesa è finta: due secondi.</span>
+        <div class="modulo">
+          <div class="card">
+            <label class="drow"><span class="drow-t">Elenco pubblico</span>
+              <input type="checkbox" role="switch" class="sw" data-salva></label>
+            <label class="drow"><span class="drow-t">Promemoria via email</span>
+              <input type="checkbox" role="switch" class="sw" data-salva checked></label>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Salvataggio che non riesce</strong>
+        <span class="cam-nota">L’interruttore resta com’era, e l’app lo scrive.</span>
+        <div class="modulo">
+          <div class="card">
+            <label class="drow"><span class="drow-t">Condividi il calendario</span>
+              <input type="checkbox" role="switch" class="sw" data-salva data-esempio="errore"></label>
+          </div>
+          <span class="hint" id="esito" role="status"></span>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Interruttore fuori da una scheda</strong>
+        <span class="cam-nota">Una pillola accanto ai pulsanti.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn">Aggiorna</button>
+          <label class="drow sola"><span class="drow-t">Mostra archiviati</span>
+            <input type="checkbox" role="switch" class="sw"></label>
+          <label class="drow sola"><span class="drow-t">Guide</span>
+            <input type="checkbox" role="switch" class="sw" checked></label>
+          <label class="drow sola"><span class="drow-t">Anteprima</span>
+            <input type="checkbox" role="switch" class="sw" disabled></label>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Interruttore: testo lungo</strong>
+        <div class="modulo">
+          <div class="card">
+            <label class="drow"><span class="drow-t">Avvisami quando qualcuno rinnova l’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato</span>
+              <input type="checkbox" role="switch" class="sw"></label>
+            <label class="drow"><span class="drow-t">Precipitevolissimevolmenteprecipitevolissimevolmente</span>
+              <input type="checkbox" role="switch" class="sw" checked></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Opzione: scelte che hanno bisogno di una riga di spiegazione.</li>
+        <li>Interruttore: un’impostazione che ha effetto subito.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per due o tre voci corte: la scelta a pillola.</li>
+        <li>Per filtri da accendere e spegnere: le voci da accendere (chips).</li>
+        <li>Per una cosa da confermare con «Salva»: una casella in un modulo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>opt</dt><dd>l’opzione: una <code>label</code> con <code>radio</code> o <code>checkbox</code></dd></div>
+        <div><dt>strong e span</dt><dd>il titolo e la spiegazione; il motivo di una voce spenta va qui</dd></div>
+        <div><dt>fld, fld-l</dt><dd>il gruppo e il suo nome, con <code>fieldset</code> e <code>legend</code></dd></div>
+        <div><dt>sw</dt><dd>l’interruttore: <code>checkbox</code> con <code>role="switch"</code></dd></div>
+        <div><dt>drow, drow-t</dt><dd>la riga dell’interruttore: una <code>label</code> dentro una <code>card</code></dd></div>
+        <div><dt>sola</dt><dd>la stessa <code>label</code> fuori da una scheda, alta come un pulsante</dd></div>
+        <div><dt>hint</dt><dd>sotto il nome, perché è spento</dd></div>
+        <div><dt>data-salva</dt><dd>l’interruttore che salva da solo (serve <code>pindot.js</code>)</dd></div>
+        <div><dt>salva</dt><dd>l’evento: <code>detail.acceso</code> è lo stato chiesto, <code>detail.finito(true)</code> lo conferma</dd></div>
+        <div><dt>aria-busy</dt><dd>in attesa: lo mette la libreria, lo toglie <code>finito</code></dd></div>
+        <div><dt>data-attesa</dt><dd>le parole dette dal lettore di schermo se l’attesa è lunga</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;link rel="stylesheet" href="pindot/tema.css"&gt;
+&lt;link rel="stylesheet" href="pindot/pindot.css"&gt;
+&lt;script src="pindot/pindot.js" defer&gt;&lt;/script&gt;
+
+&lt;fieldset class="fld"&gt;
+  &lt;legend class="fld-l"&gt;Quota&lt;/legend&gt;
+  &lt;label class="opt"&gt;&lt;input type="radio" name="quota" value="o" checked&gt;
+    &lt;span&gt;&lt;strong&gt;Ordinaria&lt;/strong&gt;&lt;span&gt;Vale per tutto l’anno.&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="opt"&gt;&lt;input type="radio" name="quota" value="r"&gt;
+    &lt;span&gt;&lt;strong&gt;Ridotta&lt;/strong&gt;&lt;span&gt;Per chi ha meno di 26 anni.&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;div class="card"&gt;
+  &lt;label class="drow"&gt;&lt;span class="drow-t"&gt;Testo grande&lt;/span&gt;
+    &lt;input type="checkbox" role="switch" class="sw" name="grande"&gt;&lt;/label&gt;
+  &lt;label class="drow"&gt;&lt;span class="drow-t"&gt;Elenco pubblico&lt;/span&gt;
+    &lt;input type="checkbox" role="switch" class="sw" name="pubblico" data-salva&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;label class="drow sola"&gt;&lt;span class="drow-t"&gt;Mostra archiviati&lt;/span&gt;
+  &lt;input type="checkbox" role="switch" class="sw" name="archiviati"&gt;&lt;/label&gt;
+
+&lt;script&gt;
+  // solo per data-salva: l’app salva, poi dice com’è andata
+  document.addEventListener("salva", function (e) {
+    fetch("/preferenze/" + e.target.name, { method: "POST", body: e.detail.acceso ? "si" : "no" })
+      .then(function (r) { e.detail.finito(r.ok); }, function () { e.detail.finito(false); });
+  });
+&lt;/script&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab arriva a ogni casella e interruttore; Spazio li accende e li spegne.</li>
+        <li>Fra le opzioni a scelta unica Tab arriva al gruppo una volta, le frecce cambiano voce.</li>
+        <li>Il lettore di schermo dice il nome, la spiegazione e se è acceso.</li>
+        <li>In attesa Tab ci arriva ancora, ma Spazio non fa nulla. Dopo un secondo il lettore dice «In corso».</li>
+        <li>Se il salvataggio non riesce la libreria non dice nulla: l’avviso lo scrive l’app.</li>
+        <li>Senza JavaScript tutto funziona: l’interruttore è una casella normale.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+  // esempio: un’app vera salva sul server, poi chiama finito(true) o finito(false)
+  document.addEventListener("salva", (e) => {
+    const male = e.target.dataset.esempio === "errore", esito = document.getElementById("esito");
+    if (male && esito) esito.textContent = "";
+    setTimeout(() => {
+      e.detail.finito(!male);
+      if (male && esito) esito.textContent = "Non salvato. Riprova.";
+    }, 2000);
+  });
+</script>
+</body>
+</html>

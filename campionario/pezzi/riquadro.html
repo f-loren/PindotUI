@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Riquadro a comparsa · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina" data-schermo>
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Riquadro a comparsa</h1>
+    <p>Testo, campi e pulsanti accanto al comando che li apre.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Un filtro</strong>
+        <span>Con la ricerca e le caselle. Ciò che si scrive resta.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" popovertarget="r-filtri">Filtri <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button>
+        </div>
+        <div class="riquadro" id="r-filtri" popover role="dialog" aria-labelledby="r-filtri-t">
+          <h2 class="riquadro-t" id="r-filtri-t">Filtri</h2>
+          <form>
+            <button disabled hidden></button>
+            <div class="cerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><input type="search" class="inp" aria-label="Cerca un nome" placeholder="Cerca un nome"><button type="button" class="cerca-x" aria-label="Svuota la ricerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button></div>
+            <fieldset class="fld">
+              <legend class="fld-l">Stato</legend>
+              <label class="opt"><input type="checkbox" checked><span>Aperte</span></label>
+              <label class="opt"><input type="checkbox"><span>Chiuse</span></label>
+              <label class="opt"><input type="checkbox" disabled><span><strong>Archiviate</strong><span>Nessuna voce</span></span></label>
+            </fieldset>
+            <div class="riquadro-foot">
+              <button type="reset" class="btn">Azzera</button>
+              <button type="button" class="btn nero" popovertarget="r-filtri" popovertargetaction="hide">Chiudi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Sotto le iniziali</strong>
+        <span>Senza titolo: il nome lo dice il contenuto.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn ib" popovertarget="r-conto" aria-label="Il tuo profilo" title="Il tuo profilo"><span class="av" aria-hidden="true">AR</span></button>
+        </div>
+        <div class="riquadro" id="r-conto" popover role="dialog" aria-label="Il tuo profilo">
+          <p><strong>Anna Rossi</strong><br>anna.rossi.amministrazione@associazione-esempio.example.org</p>
+          <a class="link" href="?apri=profilo">Modifica il profilo</a>
+          <div class="riquadro-foot">
+            <button type="button" class="btn">Esci</button>
+            <button type="button" class="btn" popovertarget="r-conto" popovertargetaction="hide">Chiudi</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Un campo da riempire</strong>
+        <span>Il campo è obbligatorio: l’errore resta nel riquadro.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" popovertarget="r-nome">Rinomina</button>
+        </div>
+        <div class="riquadro" id="r-nome" popover role="dialog" aria-label="Rinomina">
+          <form action="riquadro.html" data-errori>
+            <label class="fld"><span class="fld-l">Nuovo nome</span><input class="inp" name="nome" required autocomplete="off"></label>
+            <div class="riquadro-foot">
+              <button type="button" class="btn" popovertarget="r-nome" popovertargetaction="hide">Chiudi</button>
+              <button class="btn pri">Salva</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Vicino ai bordi</strong>
+        <span>Se sotto o a destra non c’è posto, va sopra o a sinistra.</span>
+        <div class="cam-fila cam-estremi">
+          <button type="button" class="btn" popovertarget="r-sx">A sinistra</button>
+          <button type="button" class="btn" popovertarget="r-dx">A destra</button>
+        </div>
+        <div class="riquadro" id="r-sx" popover role="dialog" aria-label="Riquadro a sinistra">
+          <p>Parte dal margine sinistro del comando.</p>
+          <div class="riquadro-foot"><button type="button" class="btn" popovertarget="r-sx" popovertargetaction="hide">Chiudi</button></div>
+        </div>
+        <div class="riquadro" id="r-dx" popover role="dialog" aria-label="Riquadro a destra">
+          <p>Se a destra non c’è posto, finisce dove finisce il comando.</p>
+          <div class="riquadro-foot"><button type="button" class="btn" popovertarget="r-dx" popovertargetaction="hide">Chiudi</button></div>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Con una tendina dentro</strong>
+        <span>La tendina apre il suo menu e il riquadro resta aperto.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" popovertarget="r-vista">Vista</button>
+        </div>
+        <div class="riquadro" id="r-vista" popover role="dialog" aria-label="Vista">
+          <div class="tendine"><span><button type="button" class="tendina" popovertarget="m-ordine" aria-haspopup="menu"><span class="sr">Ordina per: </span>Nome <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button></span></div>
+          <dialog class="menu" id="m-ordine" popover aria-label="Ordina per">
+            <button type="button" class="menu-v" aria-current="true">Nome</button>
+            <button type="button" class="menu-v">Data</button>
+          </dialog>
+          <div class="riquadro-foot"><button type="button" class="btn" popovertarget="r-vista" popovertargetaction="hide">Chiudi</button></div>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Dentro una finestra</strong>
+        <span>Esc chiude prima il riquadro, poi la finestra.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-foglio="f-riq" command="show-modal" commandfor="f-riq">Apri la finestra</button>
+        </div>
+        <dialog class="foglio" id="f-riq" aria-labelledby="f-riq-t">
+          <h2 class="sh-t" id="f-riq-t">Nuova scadenza</h2>
+          <div class="sh-body">
+            <button type="button" class="btn" popovertarget="r-note">Aiuto</button>
+            <div class="riquadro" id="r-note" popover role="dialog" aria-label="Aiuto">
+              <p>La scadenza compare nel calendario il giorno scelto.</p>
+              <div class="riquadro-foot"><button type="button" class="btn" popovertarget="r-note" popovertargetaction="hide">Chiudi</button></div>
+            </div>
+          </div>
+          <div class="sh-foot"><button type="button" class="btn" data-chiudi command="close" commandfor="f-riq">Chiudi</button></div>
+        </dialog>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Dati lunghi</strong>
+        <span>Titolo senza spazi e venti voci: scorre, il piede resta.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" popovertarget="r-lungo">Precipitevolissimevolmente_cartelle_condivise_2026</button>
+        </div>
+        <div class="riquadro" id="r-lungo" popover role="dialog" aria-labelledby="r-lungo-t">
+          <h2 class="riquadro-t" id="r-lungo-t">Precipitevolissimevolmente_cartelle_condivise_2026</h2>
+          <fieldset class="fld">
+            <legend class="sr">Cartelle</legend>
+            <label class="opt"><input type="checkbox"><span>Cartella 1</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 2</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 3</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 4</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 5</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 6</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 7</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 8</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 9</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 10</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 11</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 12</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 13</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 14</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 15</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 16</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 17</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 18</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 19</span></label>
+            <label class="opt"><input type="checkbox"><span>Cartella 20</span></label>
+          </fieldset>
+          <div class="riquadro-foot"><button type="button" class="btn" popovertarget="r-lungo" popovertargetaction="hide">Chiudi</button></div>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Fermo nella pagina</strong>
+        <span>L’aspetto, con titolo, elenco degli errori e piede.</span>
+        <div class="cam-scheda">
+          <div class="riquadro" role="group" aria-label="Esempio di riquadro">
+            <p class="riquadro-t">Invito</p>
+            <div class="err blocco"><strong>Da correggere</strong><ul><li><a href="#r-mail">Posta: indirizzo incompleto</a></li></ul></div>
+            <label class="fld"><span class="fld-l">Posta</span><input class="inp" id="r-mail" type="email" value="anna@" aria-invalid="true" aria-describedby="r-mail-e"></label>
+            <p class="err" id="r-mail-e">Indirizzo incompleto</p>
+            <div class="riquadro-foot">
+              <button type="button" class="btn">Annulla</button>
+              <button type="button" class="btn">Invia</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per poche scelte o notizie legate a un comando: filtri, profilo, un campo.</li>
+        <li>Quando la pagina sotto deve restare in vista e usabile.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un elenco di azioni: serve il menu.</li>
+        <li>Per un modulo lungo o una conferma: serve la finestra.</li>
+        <li>Per un testo che deve stare sempre in vista: va scritto nella pagina.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt><code>popovertarget</code></dt><dd>Sul comando: l’<code>id</code> del riquadro. Lo apre, lo chiude e gli dice dove stare.</dd></div>
+        <div><dt><code>riquadro</code></dt><dd>Il contenitore, con <code>popover</code>, <code>role="dialog"</code> e il suo nome.</dd></div>
+        <div><dt><code>riquadro-t</code></dt><dd>Il titolo, facoltativo.</dd></div>
+        <div><dt><code>riquadro-foot</code></dt><dd>Il piede coi pulsanti, facoltativo. Resta in vista quando il resto scorre.</dd></div>
+        <div><dt><code>popovertargetaction="hide"</code></dt><dd>Sul pulsante che chiude.</dd></div>
+        <div><dt><code>&lt;button disabled hidden&gt;</code></dt><dd>Primo nel <code>form</code> che non ha niente da inviare: così Invio non ricarica la pagina.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;button type="button" class="btn" popovertarget="r1"&gt;Filtri&lt;/button&gt;
+
+&lt;div class="riquadro" id="r1" popover role="dialog" aria-labelledby="r1-t"&gt;
+  &lt;h2 class="riquadro-t" id="r1-t"&gt;Filtri&lt;/h2&gt;
+  &lt;form&gt;
+    &lt;!-- niente da inviare: così Invio non ricarica la pagina --&gt;
+    &lt;button disabled hidden&gt;&lt;/button&gt;
+    &lt;label class="fld"&gt;&lt;span class="fld-l"&gt;Nome&lt;/span&gt;&lt;input class="inp" name="nome"&gt;&lt;/label&gt;
+    &lt;label class="opt"&gt;&lt;input type="checkbox" name="aperte"&gt;&lt;span&gt;Solo le aperte&lt;/span&gt;&lt;/label&gt;
+    &lt;div class="riquadro-foot"&gt;
+      &lt;button type="reset" class="btn"&gt;Azzera&lt;/button&gt;
+      &lt;button type="button" class="btn nero" popovertarget="r1" popovertargetaction="hide"&gt;Chiudi&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Invio o Spazio sul comando aprono e chiudono; il fuoco resta lì.</li>
+        <li>Tab entra nel riquadro, poi prosegue nella pagina.</li>
+        <li>Esc, Indietro su Android o un tocco fuori chiudono.</li>
+        <li>Il comando è annunciato aperto o chiuso.</li>
+        <li>Niente <code>autofocus</code> su un campo di testo: sul telefono apre la tastiera.</li>
+        <li>Ci vuole un pulsante Chiudi: non tutti hanno Esc o sanno toccare fuori.</li>
+        <li>Senza JavaScript funziona tutto, tranne le aggiunte dei campi.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

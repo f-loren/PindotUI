@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Tabella di cifre · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Tabella di cifre</h1>
+    <p>Cifre in righe e colonne, allineate a destra, con i totali.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Sul telefono le tabelle larghe si scorrono col dito; la pagina resta ferma.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Con il totale</strong>
+        <p>La tabella che ci sta non ha ombre ai lati.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-spese" tabindex="0">
+            <table class="tab">
+              <caption id="t-spese">Spese dell’anno</caption>
+              <thead>
+                <tr><th scope="col">Voce</th><th scope="col" class="n">Importo</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Affitto della sala</th><td class="n">1.800,00&nbsp;€</td></tr>
+                <tr><th scope="row">Materiali</th><td class="n">642,50&nbsp;€</td></tr>
+                <tr><th scope="row">Assicurazione</th><td class="n">310,00&nbsp;€</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Totale</th><td class="n">2.752,50&nbsp;€</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Più larga del telefono</strong>
+        <p>Scorre di lato e la prima colonna resta ferma. Un’ombra dice che c’è altro, a sinistra o a destra.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-trimestri" tabindex="0">
+            <table class="tab nomi-lunghi">
+              <caption id="t-trimestri">Entrate per trimestre</caption>
+              <thead>
+                <tr><th scope="col">Voce</th><th scope="col" class="n">Primo trimestre</th><th scope="col" class="n">Secondo trimestre</th><th scope="col" class="n">Terzo trimestre</th><th scope="col" class="n">Quarto trimestre</th><th scope="col" class="n">Anno</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Quote</th><td class="n">4.120,00&nbsp;€</td><td class="n">1.380,00&nbsp;€</td><td class="n">640,00&nbsp;€</td><td class="n">920,00&nbsp;€</td><td class="n">7.060,00&nbsp;€</td></tr>
+                <tr><th scope="row">Contributi</th><td class="n">1.250,00&nbsp;€</td><td class="n"><span aria-hidden="true">–</span><span class="sr">Nessun dato</span></td><td class="n">2.000,00&nbsp;€</td><td class="n"><span aria-hidden="true">–</span><span class="sr">Nessun dato</span></td><td class="n">3.250,00&nbsp;€</td></tr>
+                <tr><th scope="row">Raccolte alla festa di fine anno</th><td class="n">312,00&nbsp;€</td><td class="n">845,50&nbsp;€</td><td class="n">1.096,00&nbsp;€</td><td class="n">430,00&nbsp;€</td><td class="n">2.683,50&nbsp;€</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Totale</th><td class="n">5.682,00&nbsp;€</td><td class="n">2.225,50&nbsp;€</td><td class="n">3.736,00&nbsp;€</td><td class="n">1.350,00&nbsp;€</td><td class="n">12.993,50&nbsp;€</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Cifre negative e caselle vuote</strong>
+        <p>Il meno è il segno vero. Una casella senza valore ha il trattino.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-saldo" tabindex="0">
+            <table class="tab">
+              <caption id="t-saldo">Saldo per mese</caption>
+              <thead>
+                <tr><th scope="col">Mese</th><th scope="col" class="n">Uscite</th><th scope="col" class="n">Saldo</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Gennaio</th><td class="n">−420,00&nbsp;€</td><td class="n">380,00&nbsp;€</td></tr>
+                <tr><th scope="row">Febbraio</th><td class="n">−1.150,00&nbsp;€</td><td class="n">−770,00&nbsp;€</td></tr>
+                <tr><th scope="row">Marzo</th><td class="n"><span aria-hidden="true">–</span><span class="sr">Nessun dato</span></td><td class="n"><span aria-hidden="true">–</span><span class="sr">Nessun dato</span></td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Totale</th><td class="n">−1.570,00&nbsp;€</td><td class="n">−390,00&nbsp;€</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Una riga sola</strong>
+        <p>Senza totale.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-una" tabindex="0">
+            <table class="tab">
+              <caption id="t-una">Iscritti</caption>
+              <thead>
+                <tr><th scope="col">Gruppo</th><th scope="col" class="n">Persone</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Adulti</th><td class="n">128</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Vuota</strong>
+        <p>Dentro la tabella, il pezzo del vuoto.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-vuota" tabindex="0">
+            <table class="tab">
+              <caption id="t-vuota">Uscite di marzo</caption>
+              <thead>
+                <tr><th scope="col">Voce</th><th scope="col">Data</th><th scope="col" class="n">Importo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="3">
+                  <div class="empty">
+                    <p class="empty-t">Nessuna uscita</p>
+                    <p class="empty-s">Le uscite registrate compaiono qui.</p>
+                    <button type="button" class="btn pri">Aggiungi uscita</button>
+                  </div>
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Cifre enormi</strong>
+        <p>Una cifra non va mai a capo: la tabella scorre.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-enorme" tabindex="0">
+            <table class="tab">
+              <caption id="t-enorme">Patrimonio</caption>
+              <thead>
+                <tr><th scope="col">Voce</th><th scope="col" class="n">Inizio anno</th><th scope="col" class="n">Fine anno</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Fondi</th><td class="n">1.284.567.890,45&nbsp;€</td><td class="n">9.999.999.999,99&nbsp;€</td></tr>
+                <tr><th scope="row">Debiti</th><td class="n">−1.284.567.890,45&nbsp;€</td><td class="n">0,00&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi</strong>
+        <p>Il nome va a capo fra le parole; una parola senza spazi si divide.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-lunghi" tabindex="0">
+            <table class="tab">
+              <caption id="t-lunghi">Contributi straordinari per la ristrutturazione della sede e dei locali annessi, anno per anno</caption>
+              <thead>
+                <tr><th scope="col">Descrizione</th><th scope="col" class="n">Previsto</th><th scope="col" class="n">Versato</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Contributo straordinario del coordinamento interprovinciale delle associazioni di volontariato</th><td class="n">12.000,00&nbsp;€</td><td class="n">8.500,00&nbsp;€</td></tr>
+                <tr><th scope="row">Precipitevolissimevolmenteprecipitevolissimevolmente</th><td class="n">40,00&nbsp;€</td><td class="n">40,00&nbsp;€</td></tr>
+                <tr><th scope="row">amministrazione.tesoreria.coordinamento@associazione-interprovinciale.example</th><td class="n">1,00&nbsp;€</td><td class="n"><span aria-hidden="true">–</span><span class="sr">Nessun dato</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Cifre da confrontare per riga e per colonna.</li>
+        <li>Rendiconti, conteggi, totali per periodo.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un elenco con data e importo: la scheda a righe.</li>
+        <li>Per righe da toccare: la scheda a righe.</li>
+        <li>Per un totale solo: la cifra.</li>
+        <li>Per disporre in colonne ciò che non è un dato.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>card</dt><dd>la scheda bianca che la contiene</dd></div>
+        <div><dt>tab-w</dt><dd>il riquadro che scorre di lato, con <code>role="region"</code>, il nome e <code>tabindex="0"</code></dd></div>
+        <div><dt>tab</dt><dd>la tabella</dd></div>
+        <div><dt>nomi-lunghi</dt><dd>facoltativa, sulla tabella: per nomi di riga di più parole corte, che scorrendo si stringerebbero</dd></div>
+        <div><dt>caption</dt><dd>il titolo; resta fermo mentre le colonne scorrono. Se è già scritto sopra, <code>class="sr"</code> lo lascia al solo lettore di schermo</dd></div>
+        <div><dt>th con scope</dt><dd>il titolo di una colonna (<code>col</code>) o di una riga (<code>row</code>); la prima colonna resta ferma</dd></div>
+        <div><dt>n</dt><dd>una cifra o il titolo della sua colonna, a destra</dd></div>
+        <div><dt>tfoot</dt><dd>i totali, in neretto, sotto una riga scura. «Totale» sta in una cella sola, senza <code>colspan</code>, se no scorre via; dove non c’è una somma, una cella vuota</dd></div>
+        <div><dt>sr</dt><dd>il testo di una casella vuota, per il lettore di schermo</dd></div>
+        <div><dt>empty</dt><dd>il vuoto, in una cella larga quanto la tabella</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="card"&gt;
+  &lt;div class="tab-w" role="region" aria-labelledby="spese-titolo" tabindex="0"&gt;
+    &lt;table class="tab"&gt;
+      &lt;caption id="spese-titolo"&gt;Spese dell’anno&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th scope="col"&gt;Voce&lt;/th&gt;&lt;th scope="col" class="n"&gt;Importo&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Affitto della sala&lt;/th&gt;&lt;td class="n"&gt;1.800,00 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Rimborsi&lt;/th&gt;&lt;td class="n"&gt;−120,00 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Materiali&lt;/th&gt;&lt;td class="n"&gt;&lt;span aria-hidden="true"&gt;–&lt;/span&gt;&lt;span class="sr"&gt;Nessun dato&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+      &lt;tfoot&gt;
+        &lt;tr&gt;&lt;th scope="row"&gt;Totale&lt;/th&gt;&lt;td class="n"&gt;1.680,00 €&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tfoot&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab arriva alla tabella; le frecce destra e sinistra la scorrono.</li>
+        <li>Il lettore di schermo dice il titolo, poi per ogni cifra il nome della riga e della colonna.</li>
+        <li>Il meno si scrive col segno vero (−), letto «meno».</li>
+        <li>La casella vuota è letta «Nessun dato»; le parole si possono cambiare.</li>
+        <li>Con i colori forzati, al posto dell’ombra c’è una riga.</li>
+        <li>Tutto funziona senza JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

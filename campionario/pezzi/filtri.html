@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Tendina e cerca · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina" data-schermo>
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Tendina e cerca</h1>
+    <p>Due modi per trovare una cosa in un elenco: un filtro, o una parola.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Nessuna scelta</strong>
+        <span>La pillola dice che cosa si vede ora. Le voci hanno il loro conto.</span>
+        <div class="tendine" style="margin-top:var(--spazio-2)">
+          <span><button type="button" class="tendina" popovertarget="t-anno" aria-haspopup="menu"><span class="sr">Anno: </span>Tutti gli anni<svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button></span>
+          <span><button type="button" class="tendina" popovertarget="t-settore" aria-haspopup="menu"><span class="sr">Settore: </span>Tutti i settori<svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button></span>
+        </div>
+        <dialog class="menu" id="t-anno" popover aria-label="Anno">
+          <p class="menu-t" aria-hidden="true">Anno</p>
+          <a class="menu-v" href="?t-anno=0">2026 <span class="tendina-n">24</span></a>
+          <a class="menu-v" href="?t-anno=1">2025 <span class="tendina-n">131</span></a>
+          <a class="menu-v" href="?t-anno=2">2024 <span class="tendina-n">98</span></a>
+        </dialog>
+        <dialog class="menu" id="t-settore" popover aria-label="Settore">
+          <p class="menu-t" aria-hidden="true">Settore</p>
+          <a class="menu-v" href="?t-settore=0">Sport <span class="tendina-n">12</span></a>
+          <a class="menu-v" href="?t-settore=1">Cultura <span class="tendina-n">7</span></a>
+          <a class="menu-v" href="?t-settore=2">Attività educative e doposcuola per le famiglie del quartiere <span class="tendina-n">3</span></a>
+          <a class="menu-v" href="?t-settore=3">Precipitevolissimevolmente_sostegno <span class="tendina-n">1.284.500</span></a>
+        </dialog>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Con una scelta</strong>
+        <span>Un contorno scuro, e accanto la ✕ che toglie il filtro.</span>
+        <div class="tendine" style="margin-top:var(--spazio-2)">
+          <span><button type="button" class="tendina on" popovertarget="t-anno2" aria-haspopup="menu"><span class="sr">Anno: </span>2026<svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button><a class="tendina-x" href="?" aria-label="Togli il filtro Anno"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></a></span>
+          <span><button type="button" class="tendina on" popovertarget="t-settore2" aria-haspopup="menu"><span class="sr">Settore: </span>Attività educative e doposcuola per le famiglie del quartiere<svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button><a class="tendina-x" href="?" aria-label="Togli il filtro Settore"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></a></span>
+        </div>
+        <dialog class="menu" id="t-anno2" popover aria-label="Anno">
+          <p class="menu-t" aria-hidden="true">Anno</p>
+          <a class="menu-v" href="?t-anno2=0" aria-current="true">2026 <span class="tendina-n">24</span></a>
+          <a class="menu-v" href="?t-anno2=1">2025 <span class="tendina-n">131</span></a>
+          <a class="menu-v" href="?t-anno2=2">2024 <span class="tendina-n">98</span></a>
+        </dialog>
+        <dialog class="menu" id="t-settore2" popover aria-label="Settore">
+          <p class="menu-t" aria-hidden="true">Settore</p>
+          <a class="menu-v" href="?t-settore2=0">Sport <span class="tendina-n">12</span></a>
+          <a class="menu-v" href="?t-settore2=1">Cultura <span class="tendina-n">7</span></a>
+          <a class="menu-v" href="?t-settore2=2" aria-current="true">Attività educative e doposcuola per le famiglie del quartiere <span class="tendina-n">3</span></a>
+          <a class="menu-v" href="?t-settore2=3">Precipitevolissimevolmente_sostegno <span class="tendina-n">1.284.500</span></a>
+        </dialog>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Cerca</strong>
+        <span>La ✕ compare quando c’è del testo.</span>
+        <div style="display:flex;flex-direction:column;gap:var(--spazio-3);margin:var(--spazio-2) 0">
+        <div class="cerca">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg>
+          <input type="search" class="inp" id="c-vuota" aria-label="Cerca nei documenti" placeholder="Cerca">
+          <button type="button" class="cerca-x" aria-label="Svuota la ricerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        </div>
+        <div class="cerca">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg>
+          <input type="search" class="inp" id="c-piena" aria-label="Cerca nei soci" placeholder="Cerca" value="Precipitevolissimevolmente_verbale_assemblea_straordinaria">
+          <button type="button" class="cerca-x" aria-label="Svuota la ricerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        </div>
+        </div>
+        <p>Se non si trova niente: il pezzo <a class="link" href="schede.html">Vuoto</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tendina: per filtrare un elenco fra molte voci, una alla volta.</li>
+        <li>Cerca: quando si sa già il nome, o una parola di ciò che si vuole.</li>
+        <li>Il filtro cambia la schermata sul posto, senza aprirne una nuova.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Con due o tre voci: meglio la scelta a pillole, sempre in vista.</li>
+        <li>Per il valore di un campo di un modulo: serve un elenco.</li>
+        <li>Con un elenco che sta in una schermata, la ricerca non serve.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt><code>tendine</code></dt><dd>La riga delle tendine, che va a capo. Ogni tendina sta in uno <code>span</code>.</dd></div>
+        <div><dt><code>tendina</code></dt><dd>La pillola. Apre un menu; con <code>on</code> ha una scelta.</dd></div>
+        <div><dt><code>tendina-x</code></dt><dd>Il collegamento che toglie il filtro.</dd></div>
+        <div><dt><code>tendina-n</code></dt><dd>Il conto accanto a una voce.</dd></div>
+        <div><dt><code>cerca</code></dt><dd>Lente, campo <code>inp</code> di tipo <code>search</code> con il <code>placeholder</code>, e <code>cerca-x</code>.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="tendine"&gt;
+  &lt;span&gt;
+    &lt;button type="button" class="tendina on" popovertarget="t1" aria-haspopup="menu"&gt;
+      &lt;span class="sr"&gt;Anno: &lt;/span&gt;2026
+      &lt;svg class="ic ic-piccola" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-down"/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;a class="tendina-x" href="?" aria-label="Togli il filtro Anno"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#x"/&gt;&lt;/svg&gt;&lt;/a&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;dialog class="menu" id="t1" popover aria-label="Anno"&gt;
+  &lt;p class="menu-t" aria-hidden="true"&gt;Anno&lt;/p&gt;
+  &lt;a class="menu-v" href="?anno=2026" aria-current="true"&gt;2026 &lt;span class="tendina-n"&gt;24&lt;/span&gt;&lt;/a&gt;
+  &lt;a class="menu-v" href="?anno=2025"&gt;2025 &lt;span class="tendina-n"&gt;131&lt;/span&gt;&lt;/a&gt;
+&lt;/dialog&gt;
+
+&lt;div class="cerca"&gt;
+  &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#search"/&gt;&lt;/svg&gt;
+  &lt;input type="search" class="inp" aria-label="Cerca nei documenti" placeholder="Cerca"&gt;
+  &lt;button type="button" class="cerca-x" aria-label="Svuota la ricerca"&gt;
+    &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#x"/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>La tendina dice il suo nome e la scelta: «Anno: 2026».</li>
+        <li>Si apre con Invio e si usa come un <a class="link" href="menu.html">menu</a>.</li>
+        <li>La ✕ della ricerca svuota il campo e ci lascia il cursore.</li>
+        <li>In una finestra, il primo Esc in un campo pieno lo svuota soltanto.</li>
+        <li>I nomi si cambiano in <code>aria-label</code>.</li>
+        <li>Senza JavaScript le tendine si aprono; la ✕ della ricerca non compare.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

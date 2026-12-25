@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Pannello · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Pannello</h1>
+    <p>Una colonna di lavoro di lato: resta ferma mentre la pagina scorre.</p>
+  </header>
+
+  <section class="cam-sez" id="esempi">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Sul telefono diventa un blocco come gli altri, nell’ordine della pagina.</p>
+      <div class="cam-ruolo">
+        <strong>Accanto a un elenco</strong>
+        <span class="cam-nota">Se è più alto dello schermo scorre da sé.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: accanto a un elenco" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><div class="bar-l"><span class="bar-title">Soci</span></div></div>
+            </header>
+            <div class="cam-colonne">
+          <aside class="pannello" aria-label="Filtri">
+            <div class="fld"><label class="fld-l" for="c-nome">Nome</label><input class="inp" id="c-nome" type="text" autocomplete="off"></div>
+            <div class="fld"><label class="fld-l" for="c-anno">Anno</label><select class="inp" id="c-anno"><option>2027</option><option>2026</option></select></div>
+            <p class="hint">6 risultati</p>
+            <button type="button" class="btn"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#download"/></svg>Scarica</button>
+            <button type="button" class="btn">Azzera</button>
+          </aside>
+              <div>
+              <div class="cam-finestra-riga">Iscrizioni aperte</div>
+              <div class="cam-finestra-riga">Quota annuale</div>
+              <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+              <div class="cam-finestra-riga">Elenco dei soci</div>
+              <div class="cam-finestra-riga">Verbale di dicembre</div>
+              <div class="cam-finestra-riga">Ultima riga</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Poco contenuto</strong>
+        <span class="cam-nota">Alto quanto ciò che ha dentro.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: poco contenuto" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><div class="bar-l"><span class="bar-title">Elenco</span></div></div>
+            </header>
+            <div class="cam-colonne">
+          <aside class="pannello" aria-label="Dettagli">
+            <h2 class="scheda-t">Scheda del socio</h2>
+            <p class="hint">Iscrizione n. 128</p>
+            <button type="button" class="btn">Modifica</button>
+          </aside>
+              <div>
+              <div class="cam-finestra-riga">Iscrizioni aperte</div>
+              <div class="cam-finestra-riga">Quota annuale</div>
+              <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+              <div class="cam-finestra-riga">Elenco dei soci</div>
+              <div class="cam-finestra-riga">Verbale di dicembre</div>
+              <div class="cam-finestra-riga">Ultima riga</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per filtri, elenchi o proprietà che servono mentre si lavora al centro.</li>
+        <li>Al computer, con uno o due pannelli ai lati. Le colonne le decide l’app.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un contenuto che si apre e si chiude: il riquadro a comparsa o la finestra.</li>
+        <li>Per il contenuto principale della pagina: la scheda.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>pannello</dt><dd>un <code>aside</code> col nome in <code>aria-label</code>; i figli stanno in colonna, con le distanze sue</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;aside class="pannello" aria-label="Filtri"&gt;
+  &lt;div class="fld"&gt;&lt;label class="fld-l" for="nome"&gt;Nome&lt;/label&gt;&lt;input class="inp" id="nome" name="nome" type="text"&gt;&lt;/div&gt;
+  &lt;button type="button" class="btn"&gt;Azzera&lt;/button&gt;
+&lt;/aside&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>È una zona con un nome: scrivilo in <code>aria-label</code>, si può cambiare.</li>
+        <li>Tab passa per i comandi del pannello, che scorre fino a quello scelto senza tagliarne l’anello.</li>
+        <li>Se dentro non ci sono comandi e scorre, dagli <code>tabindex="0"</code>, così scorre con la tastiera.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<script src="../../pindot/gesti.js" defer></script>
+<title>Gesti di pagina · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Gesti di pagina</h1>
+    <p>Per le app che ricaricano la pagina: il posto resta, il testo torna, un invio non parte due volte.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Senza un server si provano filtri e ricerca. Il resto è fermo.</p>
+      <div class="cam-ruolo" id="es-posto">
+        <strong>Il posto dopo un filtro</strong>
+        <span class="cam-nota">La pagina si ricarica e resta dov’era. Con la tastiera il fuoco torna sulla voce.</span>
+        <div class="modulo cam-pila">
+          <nav class="chips" aria-label="Filtro per stato" data-stessa>
+            <a href="?" aria-current="page"><span>Tutte</span></a>
+            <a href="?stato=aperte"><span>Aperte</span></a>
+            <a href="?stato=chiuse"><span>Chiuse <small>1.284.567</small></span></a>
+            <a href="?stato=attesa"><span>In attesa di conferma dal coordinamento interprovinciale</span></a>
+          </nav>
+          <div class="cam-fila" data-stessa>
+            <a class="btn ib" href="?mese=2026-11" aria-label="Mese precedente" title="Mese precedente"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg></a>
+            <a class="btn ib" href="?mese=2027-01" aria-label="Mese successivo" title="Mese successivo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></a>
+          </div>
+          <form method="get">
+            <div class="fld">
+              <label class="fld-l" for="es-cerca">Cerca un socio</label>
+              <div class="fld-riga">
+                <input class="inp" type="search" id="es-cerca" name="cerca">
+                <button class="btn">Cerca</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Invio partito</strong>
+        <span class="cam-nota">Il pulsante resta in attesa e non riparte. Dopo un secondo compare l’anello.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn pri" aria-busy="true">Salva</button>
+          <button type="button" class="btn" aria-busy="true">Invia la richiesta di rimborso al coordinamento interprovinciale</button>
+          <button type="button" class="btn ib" aria-busy="true" aria-label="Salva"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></button>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Il modulo quando il testo torna</strong>
+        <span class="cam-nota">I campi scritti ci sono di nuovo. La password no: si riscrive.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="es-titolo">Titolo</label>
+            <input class="inp" id="es-titolo" value="Precipitevolissimevolmenteprecipitevolissimevolmente">
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="es-testo">Testo</label>
+            <textarea class="inp" id="es-testo">Assemblea di primavera.
+Ordine del giorno: bilancio, rinnovo delle cariche, varie.</textarea>
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="es-password">Password</label>
+            <input class="inp" type="password" id="es-password" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Che cosa torna, e quando</strong>
+        <span class="cam-nota">Serve un server: qui non si può provare.</span>
+        <ul class="cam-elenco">
+          <li>Errore del server: il testo torna, anche in una finestra, che si riapre.</li>
+          <li>Invio senza rete: tornando indietro il testo c’è.</li>
+          <li>Sessione scaduta: dopo l’accesso, riaprendo il modulo.</li>
+          <li>Invio riuscito: non torna niente.</li>
+          <li>Entra un altro utente, o passano dieci minuti: non torna niente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>L’app ricarica la pagina a ogni filtro, voto o salvataggio.</li>
+        <li>Moduli compilati dal telefono, dove la rete va e viene.</li>
+        <li>Invii che non devono scriversi due volte, col server che legge il gettone.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>L’app aggiorna la pagina sul posto, con un suo script.</li>
+        <li>Pagine senza moduli e senza filtri.</li>
+        <li>Dati che non devono restare sul telefono: <code>data-non-salvare</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>gesti.js</dt><dd>un file a parte, dopo <code>pindot.js</code></dd></div>
+        <div><dt>data-stessa</dt><dd>un collegamento a un’altra vista della stessa schermata (lo fa <code>pindot.js</code>)</dd></div>
+        <div><dt>data-utente</dt><dd>sul <code>body</code>: chi è entrato. Senza, il testo non si tiene</dd></div>
+        <div><dt>data-gettone</dt><dd>sul <code>body</code>: i moduli portano un codice contro i doppioni</dd></div>
+        <div><dt>data-non-inviato</dt><dd>sul <code>body</code> di una pagina che dice che l’invio non è passato</dd></div>
+        <div><dt>data-non-salvare</dt><dd>un campo, un gruppo o un modulo da non tenere</dd></div>
+        <div><dt>data-cambia</dt><dd>un campo nascosto diverso a ogni pagina</dd></div>
+        <div><dt>data-rimetti</dt><dd>un campo nascosto che torna com’era, per esempio la versione</dd></div>
+        <div><dt>data-scaricamento</dt><dd>un modulo o un pulsante che scarica un file: non si blocca</dd></div>
+        <div><dt>gesti.invia</dt><dd>come <code>fetch</code>, col codice contro i doppioni</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;script src="pindot/gesti.js" defer&gt;&lt;/script&gt;
+&lt;body data-utente="42" data-gettone&gt;
+
+&lt;nav class="chips" aria-label="Filtro per stato" data-stessa&gt;
+  &lt;a href="?stato=aperte" aria-current="page"&gt;&lt;span&gt;Aperte&lt;/span&gt;&lt;/a&gt;
+  &lt;a href="?stato=chiuse"&gt;&lt;span&gt;Chiuse&lt;/span&gt;&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;form class="modulo" method="post" action="/soci"&gt;
+  &lt;input type="hidden" name="sicurezza" value="k3f9" data-cambia&gt;
+  &lt;input type="hidden" name="versione" value="3" data-rimetti&gt;
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="nome"&gt;Nome&lt;/label&gt;
+    &lt;input class="inp" id="nome" name="nome"&gt;
+  &lt;/div&gt;
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="codice"&gt;Codice fiscale&lt;/label&gt;
+    &lt;input class="inp" id="codice" name="codice" data-non-salvare&gt;
+  &lt;/div&gt;
+  &lt;button class="btn pri"&gt;Salva&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;form class="modulo" method="post" action="/elenco" data-scaricamento&gt;
+  &lt;button class="btn"&gt;Scarica l’elenco&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Dopo un filtro o un voto fatto da tastiera il fuoco torna sul comando.</li>
+        <li>Col dito torna solo lo scorrimento: nessun anello compare.</li>
+        <li>In attesa il pulsante resta raggiungibile con Tab; Invio non lo fa ripartire.</li>
+        <li>Se l’attesa supera un secondo il lettore di schermo dice «In corso» (<code>data-attesa</code> cambia le parole).</li>
+        <li>Il testo rimesso non viene annunciato: si legge nei campi.</li>
+        <li>Senza JavaScript i filtri ripartono dall’alto e i moduli si inviano come sempre.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+  // esempio: la pagina è ferma, il filtro scelto lo segna questo script; in un’app lo scrive il server
+  (function () {
+    var stato = new URLSearchParams(location.search).get("stato");
+    if (stato === null) return;
+    document.querySelectorAll("#es-posto .chips a").forEach(function (a) {
+      if (a.getAttribute("href") === "?stato=" + stato) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  })();
+</script>
+</body>
+</html>

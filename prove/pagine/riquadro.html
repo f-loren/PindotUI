@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<script src="../../pindot/pindot.js" defer></script>
+<title>Prova riquadro</title>
+</head>
+<body style="min-height:3000px">
+<div class="bar">
+  <div class="bar-nav"><h1 class="bar-title">Prova</h1></div>
+  <div class="acts"><button type="button" class="btn" popovertarget="rb" id="cb">Barra</button></div>
+</div>
+<div class="riquadro" id="rb" popover role="dialog" aria-label="Dalla barra"><p>Dalla barra</p><button type="button" class="btn" popovertarget="rb" popovertargetaction="hide">Chiudi</button></div>
+
+<p style="padding-top:100px"><button type="button" id="prima">Prima</button>
+<button type="button" class="btn" popovertarget="r1" id="c">Filtri</button>
+<button type="button" id="dopo">Dopo</button></p>
+<div class="riquadro" id="r1" popover role="dialog" aria-label="Filtri">
+  <h2 class="riquadro-t">Filtri</h2>
+  <label class="fld"><span class="fld-l">Nome</span><input class="inp" id="nome"></label>
+  <div class="cerca"><input type="search" class="inp" id="q" placeholder=" " aria-label="Cerca"><button type="button" class="cerca-x" aria-label="Svuota la ricerca">x</button></div>
+  <div class="riquadro-foot"><button type="button" class="btn" id="chiudi" popovertarget="r1" popovertargetaction="hide">Chiudi</button></div>
+</div>
+
+<p><button type="button" class="btn" popovertarget="r2" id="c2">Con un menu</button></p>
+<div class="riquadro" id="r2" popover role="dialog" aria-label="Con un menu">
+  <button type="button" class="tendina" popovertarget="m1" aria-haspopup="menu" id="tend">Anno</button>
+  <dialog class="menu" id="m1" popover aria-label="Anno"><button type="button" class="menu-v">2026</button><button type="button" class="menu-v">2025</button></dialog>
+</div>
+
+<p><button type="button" class="btn" data-foglio="f1" command="show-modal" commandfor="f1" id="cf">Finestra</button></p>
+<dialog class="foglio" id="f1" aria-label="Finestra">
+  <h2 class="sh-t">Finestra</h2>
+  <div class="sh-body">
+    <button type="button" class="btn" popovertarget="r3" id="c3">Dentro</button>
+    <div class="riquadro" id="r3" popover role="dialog" aria-label="Dentro"><label class="fld"><span class="fld-l">Nota</span><input class="inp" id="nota"></label><button type="button" class="btn" id="ok3" popovertarget="r3" popovertargetaction="hide">Chiudi</button></div>
+  </div>
+</dialog>
+
+<p><button type="button" class="btn" popovertarget="r4" id="c4">Modulo</button></p>
+<div class="riquadro" id="r4" popover role="dialog" aria-label="Modulo">
+  <form data-errori action="riquadro.html">
+    <label class="fld"><span class="fld-l">Titolo</span><input class="inp" name="titolo" id="titolo" required></label>
+    <div class="riquadro-foot"><button class="btn" id="salva">Salva</button></div>
+  </form>
+</div>
+</body>
+</html>

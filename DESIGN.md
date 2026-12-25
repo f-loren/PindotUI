@@ -1,0 +1,245 @@
+---
+name: PindotUI
+description: Componenti web con l'aspetto della «Tela»
+colors:
+  tela: "#f7f5f0"
+  puntini: "#ddd9ce"
+  superficie: "#ffffff"
+  velo: "#efede7"
+  tasto: "#ece9e1"
+  linea: "#dedad0"
+  inchiostro: "#1c1b19"
+  giallo: "#ffd60a"
+  giallo-sopra: "#ffdf3d"
+  avviso: "#9a5b00"
+  errore: "#b3261e"
+  buio: "#161617"
+  data: "#ff3b30"
+  grigio: "#45443f"
+typography:
+  testo:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: "28px"
+  secondario:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+  cifra:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 500
+    lineHeight: "40px"
+    fontFeature: "tnum"
+  didascalia:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: "20px"
+  titolo-3:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: "28px"
+  titolo-2:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: "28px"
+  titolo-1:
+    fontFamily: "Jost, -apple-system, Roboto, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 600
+    lineHeight: "36px"
+rounded:
+  campo: "12px"
+  scheda: "20px"
+  pillola: "999px"
+  etichetta: "999px"
+  pulsante: "999px"
+  riga: "12px"
+  pannello: "26px"
+  miniatura: "10px"
+  segno: "4px"
+  tile: "18px"
+spacing:
+  "1": "4px"
+  "2": "8px"
+  "3": "12px"
+  "4": "16px"
+  "5": "20px"
+  "6": "24px"
+  "8": "32px"
+  "12": "48px"
+components:
+  comando-principale:
+    backgroundColor: "{colors.giallo}"
+    textColor: "{colors.inchiostro}"
+    rounded: "{rounded.pillola}"
+    height: "36px"
+    padding: "0 16px"
+  comando-principale-sopra:
+    backgroundColor: "{colors.giallo-sopra}"
+  comando:
+    backgroundColor: "{colors.tasto}"
+    textColor: "{colors.inchiostro}"
+    rounded: "{rounded.pillola}"
+    height: "36px"
+    padding: "0 16px"
+  comando-in-riga:
+    backgroundColor: "{colors.inchiostro}"
+    textColor: "{colors.superficie}"
+    rounded: "{rounded.pillola}"
+    height: "36px"
+  scheda:
+    backgroundColor: "{colors.superficie}"
+    rounded: "{rounded.scheda}"
+    padding: "16px 20px"
+  campo:
+    backgroundColor: "{colors.velo}"
+    textColor: "{colors.inchiostro}"
+    rounded: "{rounded.campo}"
+    height: "44px"
+    padding: "0 12px"
+  foglio:
+    backgroundColor: "{colors.superficie}"
+    rounded: "{rounded.pannello}"
+    padding: "24px"
+---
+
+# Design System: PindotUI (la «Tela»)
+
+Regole generali della Tela.
+
+## Overview
+**Creative North Star: «Il tavolo luminoso di un'app di sistema»**
+
+Una superficie chiara a puntini su cui gli oggetti stanno appoggiati: schede, foto, finestre. I comandi galleggiano sopra, in pillole bianche con un velo sfocato. Riferimento visto: Freeform di Apple. Il resto è neutro: un carattere, un inchiostro quasi nero, grigi caldi, un solo giallo per il comando principale. Le tinte pastello, in vetro, stanno su etichette, filtri, tondi e messaggi; il colore vivo nelle foto.
+
+Fondo chiaro per lavorare; fondo scuro (`buio`, puntini `#2c2c2e`) solo quando una foto si apre in grande.
+
+**Key Characteristics:**
+- Superficie `tela` con puntini da 1 px ogni 24 px.
+- Oggetti bianchi con ombra morbida, mai bordi spessi.
+- Comandi a pillola che galleggiano: in alto a sinistra il nome o Indietro, al centro i comandi della schermata; sotto i 760 px scendono in una pillola in basso.
+- Un solo giallo, solo per il comando principale.
+- Jost in tre pesi: 400 per il testo, 500 per pulsanti, nomi in risalto e cifre, 600 solo per i titoli.
+
+## Misure
+Una fonte sola: `tokens.json` (formato DTCG). Da lì `strumenti/genera.py` scrive `pindot/tema.css` e i valori del front matter qui sopra. Numeri di partenza: unità 4, corpo 18, tratto delle icone 1,5.
+
+- **Distanze**: `var(--spazio-1|2|3|4|5|6|8|12)`. **Corpi**: `var(--corpo-<ruolo>)`. **Angoli**: `var(--<classe>-angolo)`. **Altezze**: `var(--<classe>-altezza)`. **Larghezze**: `var(--larghezza-pannello|scheda|modulo|pagina|ampia)`. **Durate**: `var(--durata-rapida|normale|ampia|foglio)`. **Livelli**: `var(--livello-fisso|barra|menu|foglio|avviso|visore)`. **Ombre**: `var(--ombra-bassa|alta|foglio|scelta|interruttore)`. **Icone**: 16, 20, 24, 40 px, col tratto che resta 1,5 px visibile a 24 e si ispessisce alle taglie piccole.
+- **Classi**: etichetta 28 · avatar 28 (il tondo dell'interruttore; quello delle iniziali è `interlinea-didascalia` + `spazio-3`: 32, col testo grande 36) · pulsante 36 · campo 44 · riga 56 · scheda (spazio 20, angolo 20) · pannello (angolo 26) · miniatura (larghezza 160, angolo 10) · segno (angolo 4) · tile (angolo 18) · barra 4 · pallino 8 · casella 20 · interruttore 52×32 · anteprima 72 · area 96. Una classe nuova è una riga nuova di `tokens.json` con il suo perché, scritta prima di usarla.
+- **Punti di rottura**: 520, 760, 1000, 1360. In una `@media` non entrano variabili: si scrive `max-width:759.98px` e `min-width:760px`: non si sovrappongono e a 760 esatti non resta un buco: lì i comandi della barra stanno in alto. La finestra sale dal basso sotto i 520 px.
+- Il mezzo gradino 2 px e il filetto 1 px si scrivono a mano.
+
+## Colors
+### Primary
+- **Giallo** (#ffd60a): solo il comando principale della schermata, con testo `inchiostro` (12:1). Al passaggio `giallo-sopra`.
+
+### Neutral
+- **Tela** (#f7f5f0) con **Puntini** (#ddd9ce): il fondo.
+- **Superficie** (#ffffff): schede, finestre.
+- **Velo** (#efede7): campi, scelte a pillola, opzioni.
+- **Tasto** (#ece9e1): comando secondario; segnaposto di una foto mancante.
+- **Linea** (#dedad0): separatore fra le righe di una scheda.
+- **Inchiostro** (#1c1b19): testo, contorno della cosa scelta, comando in riga.
+- **Grigio** (#45443f): testo secondario (9:1 sulla tela).
+- **Avviso** (#9a5b00): una riga che chiede di sistemare qualcosa senza bloccare. **Errore** (#b3261e): campo sbagliato, comando che toglie.
+- **Data** (#ff3b30): il segno dei giorni con una data.
+
+### Tinte
+Sette tinte pastello: rosa, arancio, giallo, verde, acqua, azzurro, viola (gruppo `tinta` di `tokens.json`). Ognuna ha quattro forme:
+- **Vetro**: trasparente, lascia vedere i puntini. È la forma normale per etichette, filtri, tondi delle icone e messaggi. Ciò che galleggia (l'avviso breve) tiene sotto il suo velo bianco, con la tinta stesa sopra: se no si leggerebbe la pagina attraverso.
+- **Pastello**: opaco; sostituisce il vetro con «trasparenza ridotta» e dove sotto c'è una foto.
+- **Pieno**: segni piccoli (un pallino, una barra di un grafico) su bianco o tela, mai dietro una scritta; sopra il vetro della stessa tinta si vede poco (sotto 3:1 per giallo, verde, acqua e azzurro).
+- **Scritta**: testo e icone sopra vetro, pastello o bianco.
+
+Un pezzo prende la tinta con una classe (`tinta-azzurro`…). Barra e schede restano bianche. Il colore non è mai l'unico segno: c'è sempre una scritta o un'icona. La tinta gialla non è il **Giallo** del comando principale. Una tinta ha un significato solo dentro la stessa app; `avviso` ed `errore` restano quelli.
+
+I colori delle sezioni e dei programmi sono dell'app, non della libreria: sceglie una tinta, o passa il suo con `--c`.
+
+**The One Yellow Rule.** In una schermata c'è al massimo un comando giallo. Gli altri sono `tasto` o trasparenti.
+
+## Typography
+**Jost** (licenza OFL, file nel repository), poi il carattere del dispositivo. Spaziatura delle lettere 0. Le sue minuscole sono basse (0,47 del corpo; Roboto 0,53): un testo va circa due pixel sopra la misura che avrebbe in un carattere di sistema. Sette ruoli:
+- **Titolo 1** (600, 30px, interlinea 36): titoli grandi.
+- **Titolo 2** (600, 24px, interlinea 28): titolo di una finestra, nome di una scheda col sottotitolo.
+- **Titolo 3** (600, 20px, interlinea 28): nome nella barra, titolo di un gruppo.
+- **Testo** (400, 18px, interlinea 28): corpo di base.
+- **Secondario** (400, 16px, interlinea 24): righe di stato, sottotitoli, etichette dei campi.
+- **Didascalia** (400, 15px, interlinea 20): conteggi. È la misura più piccola.
+- **Cifra** (500, 36px, cifre tabellari): un totale.
+
+Regole di lettura:
+- Titolo e sottotitolo si staccano per tre cose insieme: misura (almeno una volta e mezza), peso e colore; fra loro 4 px.
+- Secondario e Didascalia non stanno mai direttamente sui puntini: vanno su `superficie` (una scheda) o su un altro fondo liscio. Sui puntini stanno solo titoli e testo. Eccezione voluta: la scritta dentro una tinta in vetro (etichette, filtri), scura e almeno 6,5:1.
+- Righe lunghe al massimo 66 caratteri.
+
+Con «testo grande» (gruppo `grande` di `tokens.json`) corpi e interlinee crescono di un sesto, le misure no. Le app che si usano al computer mettono la classe `compatta` su `<html>` (gruppo `compatta`): corpi da 14 a 20 invece che da 15 a 24, titolo 1, cifra e misure uguali, e i campi a 16, così al dito iOS non ingrandisce; con tutte e due vince «testo grande». Il titolo della schermata sta nella barra e non si ripete nella pagina. Con la compatta il titolo 2 è 1,33 volte il secondario, meno della regola: lo stacco lo dà il peso 600.
+
+## Layout
+- Larghezza massima del contenuto 1040px. Margini: 32px sopra, 24px ai lati; 20px e 16px sotto i 520 px. Spazio in fondo per la pillola dei comandi.
+- Comandi alti 36px, 44px dove si usa il dito (`pointer:coarse`), a ogni larghezza.
+- Navigazione a pila: ‹ torna alla schermata madre. Mese e filtri cambiano la schermata sul posto e non aggiungono voci alla cronologia; le linguette sì: Indietro torna a quella di prima, tranne dentro una finestra, dove non cambiano né indirizzo né cronologia.
+- Le righe di pulsanti, filtri e pillole vanno a capo, non scorrono di lato.
+
+## Elevation & Depth
+Tre livelli, sempre ombre morbide con spostamento verso il basso.
+- **Appoggiato** (`--ombra-bassa`): schede, foto.
+- **Galleggiante** (`--ombra-alta`): pillole dei comandi, menu, avviso breve; con velo bianco all'82-92% e sfocatura 20px.
+- **Finestra** (`--ombra-foglio`): sopra un velo nero al 18%.
+Con «trasparenza ridotta» le pillole diventano bianche piene.
+
+## Shapes
+Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 26px, comandi e scelte a pillola. Un oggetto dentro un altro ha l'angolo più piccolo del contenitore.
+
+## Components
+- **Barra galleggiante**: pillola alta 44px con Indietro e nome; i comandi in una seconda pillola al centro. Ciò che scorre svanisce nel colore della tela prima delle pillole: nessun comando si vede o si tocca dietro un altro.
+- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40%. Chi è solo un'icona ha sempre il nome (`aria-label` e `title`).
+- **Scheda a righe**: righe da 56px, testo a sinistra, cifre o miniature a destra, separatore `linea`.
+- **Schede affiancate**: colonne da almeno 272px, una sola sul telefono.
+- **Finestra**: al centro sopra i 520 px, dal basso sotto. Titolo, campi, ✕ Annulla e ✓ Salva come icone col nome; a parole i comandi con un significato proprio.
+- **Scelta a pillola**: due o tre voci su `velo`, la scelta in bianco con ombra leggera.
+- **Voci da accendere (chips), tendina scelta**: bianco con contorno inchiostro da 2px, mai pieno nero.
+- **Opzione**: riga su `velo` con il pallino nativo color inchiostro, titolo e una riga di spiegazione; spenta, solo il titolo al 55% e il motivo scritto resta pieno.
+- **Menu**: tasto destro o ⋯ al computer (riquadro nel punto del mouse), pressione lunga o ⋯ al tocco (foglio dal basso). Ogni azione sta in un posto solo, nella barra o nel menu.
+- **Riquadro a comparsa**: si apre da un pulsante, accanto, galleggiante come il menu ma con campi e testo; non ferma la pagina.
+- **Linguette**: voci larghe quanto la parola su `velo`, l'aperta in bianco; vanno a capo.
+- **Sezione che si apre**: una riga con la freccia, da sola o dentro una scheda.
+- **Avanzamento**: barra da 8 px, inchiostro o una tinta su `tasto`, con la quantità scritta sopra.
+- **Avviso breve**: pillola bianca, con una tinta sopra il velo se serve, in basso al centro, con ↶ quando l'azione si può disfare. Uno alla volta.
+- **Errore di un campo**: riga in `errore` sotto il campo; errore di tutto il modulo in un riquadro sopra i campi.
+
+## Do's and Don'ts
+### Do:
+- **Do** tenere un solo comando giallo per schermata.
+- **Do** usare per i comandi le icone delle app comuni, col nome.
+- **Do** provare ogni pezzo a 360, 390, 900 e 1440 px, con dati e da vuoto, con un titolo lunghissimo, col tocco vero.
+- **Do** dare a ogni azione che toglie qualcosa un ↶ nell'avviso breve.
+- **Do** scrivere testi asciutti e standard: sostantivo e stato («copia già presente»).
+
+### Don't:
+- **Don't** richiamare il mondo dell'app (pellicola, provino, carta, camera oscura), né nell'aspetto né nei nomi.
+- **Don't** inclinare oggetti o dare colore alle schede.
+- **Don't** mettere etichette in maiuscoletto sopra i titoli o numeri di sezione.
+- **Don't** usare bordi spessi, una barra colorata su un lato di una scheda, il corsivo.
+- **Don't** mettere il contorno dei controlli (#8c8a82) sul velo o sul tasto (2,95:1 e 2,85:1, ne servono 3), né `avviso` (#9a5b00) come testo sul tasto (4,47:1, ne servono 4,5).
+
+## Movimento
+Curva `cubic-bezier(.23,1,.32,1)`; foglio dal basso `cubic-bezier(.32,.72,0,1)` in 400ms. Schermata nuova: dissolvenza con scala da 0,985 in 300ms. Pressione 160ms. Le righe di una scheda salgono una alla volta solo entrando nella schermata (30ms fra l'una e l'altra). Niente movimento su ciò che si ripete spesso. Con «movimento ridotto» restano solo le dissolvenze.
+
+Restare nella stessa schermata (filtro, Annulla, cambio mese) non è una schermata nuova: niente entrata, fuoco e scorrimento dove erano.
+
+## Telefono
+Le app si usano soprattutto dal telefono, col dito.
+- Niente blu di sistema al tocco: la pressione la mostra `:active`.
+- Una pressione lunga su un comando non seleziona il testo; i testi veri restano selezionabili.
+- `touch-action:manipulation` su collegamenti e pulsanti.
+- Campi di testo da almeno 16 px, se no iPhone ingrandisce la pagina.
+- Dopo un tocco nessun anello del fuoco: il fuoco si riporta solo a chi usa la tastiera.
+- Nessuna pagina scorre di lato a 360 e 390 px; una parola non si spezza a metà.
+- Bersagli da 44 px; `:hover` solo dentro `@media (hover:hover) and (pointer:fine)`.
+- Zona sicura in basso (`env(safe-area-inset-bottom)`) per finestre, avviso e pillola dei comandi.

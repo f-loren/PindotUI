@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Avviso breve · Campionario PindotUI</title>
+<style>
+  /* versioni ferme, da guardare anche senza script */
+  .toast.cam-fermo{position:static;z-index:auto;animation:none;align-self:flex-start;margin:0;max-width:min(var(--larghezza-pannello),100%)}
+</style>
+</head>
+<body>
+<main class="cam-pagina" data-schermo>
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Avviso breve</h1>
+    <p>Una riga in basso che dice che cosa è successo, e se ne va.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Premi un pulsante: l’avviso compare in basso, uno alla volta.</p>
+      <div class="cam-ruolo">
+        <strong>Solo testo</strong>
+        <span class="cam-nota">Dopo cinque secondi se ne va. Col mouse sopra aspetta.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="testo">Copia l’indirizzo</button>
+        </div>
+        <span class="cam-nota">Fermo:</span>
+        <div class="toast cam-fermo"><span>Indirizzo copiato</span></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con <svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg><span class="sr">annulla</span></strong>
+        <span class="cam-nota">Per disfare. Con un comando resta otto secondi.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="annulla">Elimina la spesa</button>
+        </div>
+        <span class="cam-nota">Fermo:</span>
+        <div class="toast cam-fermo"><span>Spesa eliminata</span><button type="button" class="btn ib" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg></button></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con una parola</strong>
+        <span class="cam-nota">Quando il comando non è disfare.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="parola">Invia senza rete</button>
+        </div>
+        <span class="cam-nota">Fermo:</span>
+        <div class="toast cam-fermo"><span>Invio non riuscito</span><button type="button" class="btn">Riprova</button></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con un collegamento</strong>
+        <span class="cam-nota">Il comando porta a un’altra pagina.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="collegamento">Sposta nel cestino</button>
+        </div>
+        <span class="cam-nota">Fermo:</span>
+        <div class="toast cam-fermo"><span>Foto nel cestino</span><a class="btn" href="#cestino">Apri</a></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con la tinta</strong>
+        <span class="cam-nota">La tinta sta sopra il bianco: la pagina sotto non si legge.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="verde">Segna pagata</button>
+          <button type="button" class="btn" data-esempio="rosa">Segna scaduta</button>
+        </div>
+        <span class="cam-nota">Fermo, verde:</span>
+        <div class="toast cam-fermo tinta-verde"><span>Quota pagata</span><button type="button" class="btn ib" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg></button></div>
+        <span class="cam-nota">Fermo, rosa:</span>
+        <div class="toast cam-fermo tinta-rosa"><span>Quota scaduta</span></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testo lunghissimo</strong>
+        <span class="cam-nota">Va a capo e si legge tutto; il comando resta dentro.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="lungo">Elimina il nome lungo</button>
+        </div>
+        <span class="cam-nota">Fermo:</span>
+        <div class="toast cam-fermo"><span>L’iscrizione al coordinamento interprovinciale delle associazioni di volontariato è stata spostata nel cestino: Precipitevolissimevolmenteprecipitevolissimevolmente, 1.284.567.890,45&nbsp;€</span><button type="button" class="btn ib" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg></button></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con la conferma</strong>
+        <span class="cam-nota">Il comando dell’avviso può chiedere un secondo tocco.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="conferma">Archivia tutto</button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Dentro una finestra</strong>
+        <span class="cam-nota">L’avviso sta sopra la finestra e si tocca. Chiusa la finestra, l’avviso resta.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="finestra">Apri la finestra</button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Dal server</strong>
+        <span class="cam-nota">Già scritto nella pagina: funziona anche senza JavaScript.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" data-esempio="server">Aggiungi dal server</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per dire che un’azione è riuscita.</li>
+        <li>Dopo un’azione che toglie qualcosa, con ↶ per disfare.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un errore di un campo: la riga sotto il campo.</li>
+        <li>Per ciò che deve restare a vista: il messaggio fisso.</li>
+        <li>Per ciò che non si può disfare: prima la finestra di conferma.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>toast</dt><dd>la pillola bianca in basso al centro</dd></div>
+        <div><dt>span</dt><dd>il testo, solo testo</dd></div>
+        <div><dt>btn ib</dt><dd>↶, col nome «Annulla»</dd></div>
+        <div><dt>btn</dt><dd>una parola o un collegamento</dd></div>
+        <div><dt>tinta-…</dt><dd>il colore, sopra il bianco</dd></div>
+        <div><dt>role="status"</dt><dd>solo su quello scritto dal server</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;button type="button" class="btn" id="elimina"&gt;Elimina la spesa&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById("elimina").addEventListener("click", function () {
+    avviso("Spesa eliminata", function () {
+      avviso("Spesa ripristinata");
+    });
+  });
+&lt;/script&gt;
+
+&lt;!-- scritto dal server dopo un invio --&gt;
+&lt;div class="toast tinta-verde" role="status"&gt;
+  &lt;span&gt;Quota pagata&lt;/span&gt;
+  &lt;form method="post"&gt;
+    &lt;button class="btn ib" aria-label="Annulla"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#undo-2"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>L’avviso non prende il fuoco. In Chrome basta un Tab dal comando premuto; altrimenti sta in fondo.</li>
+        <li>Con il fuoco dentro, o col mouse sopra, non se ne va.</li>
+        <li>Se sparisce mentre ha il fuoco, il fuoco torna dov’era.</li>
+        <li>Il lettore di schermo legge il testo una volta sola.</li>
+        <li>Il nome di ↶ si cambia in <code>aria-label</code>.</li>
+        <li>Senza JavaScript resta quello del server, e se ne va da sé.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="foglio" id="cam-finestra" aria-labelledby="cam-finestra-t">
+  <h2 class="sh-t" id="cam-finestra-t">Spesa</h2>
+  <div class="sh-body"><p>Salva o elimina: l’avviso resta sopra la finestra.</p></div>
+  <div class="sh-foot">
+    <button type="button" class="btn" data-chiudi command="close" commandfor="cam-finestra">Chiudi</button>
+    <button type="button" class="btn" data-esempio="annulla">Elimina</button>
+    <button type="button" class="btn pri" data-esempio="testo">Salva</button>
+  </div>
+</dialog>
+
+<script>
+  // gli esempi: un pulsante con data-esempio, un avviso
+  (function () {
+    var ripristina = function () { window.avviso("Ripristinata"); };
+    var lungo = "L’iscrizione al coordinamento interprovinciale delle associazioni di volontariato è stata spostata nel cestino: Precipitevolissimevolmenteprecipitevolissimevolmente, 1.284.567.890,45\u00a0€";
+    var esempi = {
+      testo: function () { window.avviso("Indirizzo copiato"); },
+      annulla: function () { window.avviso("Spesa eliminata", ripristina); },
+      parola: function () { window.avviso("Invio non riuscito", function () { window.avviso("Inviato"); }, "Riprova"); },
+      collegamento: function () { window.avviso("Foto nel cestino", null, "Apri", "#cestino"); },
+      verde: function () { window.avviso("Quota pagata", ripristina).classList.add("tinta-verde"); },
+      rosa: function () { window.avviso("Quota scaduta").classList.add("tinta-rosa"); },
+      lungo: function () { window.avviso(lungo, ripristina); },
+      conferma: function () {
+        var t = window.avviso("12 foto pronte", function () { window.avviso("Archiviato"); }, "Archivia");
+        t.querySelector("button").setAttribute("data-conferma", "Sì, archivia");
+      },
+      finestra: function () { document.getElementById("cam-finestra").showModal(); },
+      server: function () {
+        document.body.insertAdjacentHTML("beforeend", '<div class="toast" role="status"><span>Aggiunto dal server</span></div>');
+      }
+    };
+    document.addEventListener("click", function (e) {
+      var chi = e.target.closest("[data-esempio]");
+      if (chi) esempi[chi.dataset.esempio]();
+    });
+  })();
+</script>
+</body>
+</html>

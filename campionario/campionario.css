@@ -1,0 +1,159 @@
+/* Solo ciò che serve al campionario (classi cam-): non fa parte della libreria. */
+/* Ordine dappertutto: nome (peso 600), spiegazione (grigio, secondario), esempio. Il testo sotto il corpo normale non sta mai sui puntini. */
+
+.cam-pagina{max-width:var(--larghezza-pagina);margin:0 auto;
+  padding:calc(var(--spazio-8) + env(safe-area-inset-top)) calc(var(--spazio-6) + env(safe-area-inset-right)) calc(var(--spazio-12) + env(safe-area-inset-bottom)) calc(var(--spazio-6) + env(safe-area-inset-left))}
+.cam-testa{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spazio-1)}
+.cam-inquadrata h1{display:none}
+.cam-sez{display:flex;flex-direction:column;align-items:stretch;gap:var(--spazio-1);margin-top:var(--spazio-12)}
+.cam-sez>:is(.cam-scheda,.cam-fondi,.cam-forme,.cam-quadri,.cam-codice){margin-top:var(--spazio-3)}
+.cam-scheda{display:flex;flex-direction:column;gap:var(--spazio-4);padding:var(--spazio-4) var(--scheda-spazio) var(--scheda-spazio);background:var(--superficie);border-radius:var(--scheda-angolo);box-shadow:var(--ombra-bassa)}
+.cam-scheda h3{margin-top:var(--spazio-4)}
+.cam-pagina p{max-width:44ch;text-wrap:pretty} /* 44ch di Jost sono al massimo 66 caratteri: il suo «0» è largo */
+.cam-pagina ul{list-style:none;margin:0;padding:0}
+/* qui si scorre una pagina: nel quadro il dito deve poter proseguire sulla pagina che lo contiene */
+html{overscroll-behavior-y:auto}
+
+/* i sette ruoli del testo */
+.cam-titolo-1{font-size:var(--corpo-titolo-1);line-height:var(--interlinea-titolo-1);font-weight:var(--peso-titolo-1);text-wrap:balance}
+.cam-titolo-2{font-size:var(--corpo-titolo-2);line-height:var(--interlinea-titolo-2);font-weight:var(--peso-titolo-2);text-wrap:balance}
+.cam-titolo-3{font-size:var(--corpo-titolo-3);line-height:var(--interlinea-titolo-3);font-weight:var(--peso-titolo-3)}
+.cam-testo{font-size:var(--corpo-testo);line-height:var(--interlinea-testo);font-weight:var(--peso-testo)}
+.cam-secondario{font-size:var(--corpo-secondario);line-height:var(--interlinea-secondario);font-weight:var(--peso-secondario)}
+.cam-didascalia{font-size:var(--corpo-didascalia);line-height:var(--interlinea-didascalia);font-weight:var(--peso-didascalia)}
+.cam-cifra{font-size:var(--corpo-cifra);line-height:var(--interlinea-cifra);font-weight:var(--peso-cifra)}
+.cam-nota .ic{vertical-align:middle} /* icona dentro una frase */
+.cam-nota{display:block;max-width:44ch;color:var(--grigio);font-size:var(--corpo-secondario);line-height:var(--interlinea-secondario)}
+.cam-scheda.cam-ruoli{gap:var(--spazio-6)}
+.cam-ruolo{display:flex;flex-direction:column;gap:var(--spazio-1)}
+.cam-esempio{margin-top:var(--spazio-1);padding:var(--spazio-3) var(--spazio-4);border-radius:var(--campo-angolo);background:var(--velo)}
+
+/* comandi: bersagli da 44 px */
+.cam-azione{display:inline-flex;align-items:center;min-height:var(--tocco-minimo)}
+.cam-fila.cam-misure{column-gap:var(--spazio-6);row-gap:0} /* più che fra casella e parola: ogni casella resta con la sua */
+.cam-scelta{display:inline-flex;align-items:center;gap:var(--spazio-3);min-height:var(--tocco-minimo);cursor:pointer}
+.cam-scelta input{width:var(--casella-altezza);height:var(--casella-altezza);margin:0}
+
+/* indice: i quadri */
+.cam-intesta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--spazio-4);max-width:var(--larghezza-modulo)}
+/* affiancati per il confronto, uno sotto l'altro quando non c'è posto */
+.cam-indice{max-width:var(--larghezza-ampia)}
+.cam-quadri{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--spazio-4)}
+.cam-figura{margin:0;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:var(--spazio-2)}
+.cam-scorri{overflow-x:auto;padding:var(--spazio-1) var(--spazio-1) var(--spazio-6);margin:0 calc(var(--spazio-1) * -1)}
+.cam-quadro{display:block;border:0;background:var(--tela);border-radius:var(--scheda-angolo);box-shadow:var(--ombra-bassa)}
+/* sul telefono il quadro arriva ai bordi: a 390 px ci sta intero */
+@media (max-width:519.98px){
+  .cam-pagina{padding-top:calc(var(--spazio-5) + env(safe-area-inset-top));padding-right:calc(var(--spazio-4) + env(safe-area-inset-right));padding-left:calc(var(--spazio-4) + env(safe-area-inset-left))}
+  .cam-scorri{padding-inline:0;margin-inline:calc(var(--spazio-4) * -1)}
+}
+
+/* colori: dentro ogni campione i puntini, metà su tela e metà su inchiostro, fanno vedere le trasparenze */
+.cam-pagina .cam-colori{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40%,var(--miniatura-larghezza)),1fr));gap:var(--spazio-6) var(--spazio-4)}
+.cam-colori li{display:flex;flex-direction:column;gap:var(--spazio-1);min-width:0}
+/* margin-top:auto: i campioni di una fila restano allineati anche se le spiegazioni sono lunghe diverse */
+.cam-campione{height:var(--campo-altezza);margin-top:auto;border-radius:var(--miniatura-angolo);box-shadow:inset 0 0 0 1px var(--linea);
+  background:linear-gradient(var(--cam-c),var(--cam-c)),radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) 0 0/var(--spazio-3) var(--spazio-3),linear-gradient(90deg,var(--tela) 50%,var(--inchiostro) 50%)}
+.cam-su-buio .cam-campione{background:linear-gradient(var(--cam-c),var(--cam-c)),radial-gradient(circle,var(--puntini-buio) 1px,transparent 1.3px) 0 0/var(--spazio-3) var(--spazio-3),linear-gradient(var(--buio),var(--buio))}
+
+/* tinte: il nome del colore su una riga sua, sotto le quattro forme (così ci stanno anche a 360 px col testo grande).
+   La classe sta sulla riga delle celle, che usano le --tinta-* della libreria */
+.cam-tinte{width:calc(100% + var(--spazio-1) * 2);max-width:var(--larghezza-modulo);border-collapse:separate;border-spacing:var(--spazio-1);margin:calc(var(--spazio-1) * -1)}
+.cam-tinte th{padding:0;text-align:left}
+.cam-tinte thead th{font-size:var(--corpo-secondario);line-height:var(--interlinea-secondario);font-weight:var(--peso-risalto)}
+.cam-tinte tbody th{padding-top:var(--spazio-2);font-weight:var(--peso-testo)}
+.cam-tinte td{padding:0;width:25%}
+.cam-cella{display:grid;place-items:center;height:var(--campo-altezza);border-radius:var(--miniatura-angolo)}
+.cam-cella-pastello{background:var(--tinta-pastello)}
+.cam-cella-vetro{background:var(--tinta-vetro)}
+.cam-puntini{border-radius:var(--miniatura-angolo);background:var(--tela) radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) 0 0/var(--spazio-3) var(--spazio-3)}
+.cam-cella-pieno{background:var(--tinta-pieno)}
+.cam-cella-scritta{background:var(--tinta-pastello);color:var(--tinta-scritta);font-weight:var(--peso-risalto)}
+
+/* esempio «Vetro colorato»: etichetta, tondo e messaggio sono i pezzi veri */
+.cam-fondo.cam-vetrina{align-items:flex-start;gap:var(--spazio-4);max-width:var(--larghezza-modulo)}
+.cam-fila{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spazio-3)}
+.cam-fila.cam-totali{align-items:flex-start;gap:var(--spazio-6) var(--spazio-12)} /* due totali staccati: la parola resta col suo numero */
+.cam-vetrina>.messaggio{align-self:stretch}
+
+/* fondo a puntini, chiaro e scuro */
+.cam-fondi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--larghezza-pannello)),1fr));gap:var(--spazio-4)}
+.cam-fondo{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spazio-1);padding:var(--scheda-spazio);border-radius:var(--scheda-angolo);box-shadow:var(--ombra-bassa);
+  background:var(--tela) radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) var(--spazio-3) var(--spazio-3)/var(--spazio-6) var(--spazio-6)}
+.cam-scuro{background-color:var(--buio);background-image:radial-gradient(circle,var(--puntini-buio) 1px,transparent 1.3px);color:var(--buio-testo)}
+.cam-scuro-grigio{color:var(--buio-grigio)}
+.cam-scuro-tenue{color:var(--buio-tenue)}
+.cam-scuro-pannello{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:var(--spazio-4);margin-top:var(--spazio-3);padding:var(--spazio-3);border:1px solid var(--buio-bordo);border-radius:var(--campo-angolo);background:var(--buio-pannello)}
+.cam-scuro-pillola{padding:var(--spazio-1) var(--spazio-4);border-radius:var(--pillola-angolo);background:var(--buio-tasto)}
+.cam-scuro-pericolo{color:var(--buio-pericolo)}
+.cam-scuro-tratto{text-decoration:underline;text-decoration-color:var(--buio-tratto);text-underline-offset:3px}
+
+/* ombre, angoli, distanze */
+.cam-pagina .cam-forme{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40%,var(--miniatura-larghezza)),1fr));gap:var(--spazio-6) var(--spazio-4)}
+.cam-forma{display:flex;flex-direction:column;justify-content:center;gap:var(--spazio-1);min-width:0;min-height:var(--area-altezza);padding:var(--spazio-3) var(--spazio-5);background:var(--superficie);border-radius:var(--scheda-angolo);box-shadow:var(--ombra-bassa)}
+/* l'ombra della finestra è grande: ultima, su una riga sua e staccata, per non sporcare i vicini */
+.cam-forma-foglio{grid-column-start:1;margin:var(--spazio-12) 0}
+.cam-pagina .cam-distanze{display:grid;grid-template-columns:auto 1fr;gap:var(--spazio-2) var(--spazio-6)}
+.cam-distanze li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
+.cam-misura{height:var(--spazio-3);border-radius:var(--segno-angolo);background:var(--inchiostro)}
+
+/* icone */
+.cam-pagina .cam-taglie{display:flex;flex-direction:column;gap:var(--spazio-4)}
+.cam-taglie li{display:flex;flex-direction:column;gap:var(--spazio-1)}
+.cam-taglie .cam-fila{gap:var(--spazio-4);min-height:var(--icona-ampia)}
+.cam-pagina .cam-icone{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40%,var(--miniatura-larghezza)),1fr));gap:var(--spazio-5) var(--spazio-4)}
+.cam-icone li{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--spazio-1);min-width:0}
+
+/* prova del fuoco: controlli del browser, appena vestiti */
+.cam-prova{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spazio-3)}
+.cam-pulsante{min-height:var(--campo-altezza);padding:0 var(--spazio-4);border:1px solid var(--bordo-controllo);border-radius:var(--pulsante-angolo);background:var(--superficie);cursor:pointer}
+.cam-campo{display:flex;flex-direction:column;gap:var(--spazio-1);width:100%}
+.cam-campo input{height:var(--campo-altezza);min-width:0;padding:0 var(--spazio-3);border:1px solid var(--bordo-controllo);border-radius:var(--campo-angolo);background:var(--superficie)}
+
+/* pagine dei pezzi: esempi, elenchi «quando», parti e codice da copiare */
+.cam-ruolo>.cam-fila{margin-top:var(--spazio-2)}
+.cam-stretto{flex-direction:column;align-items:flex-start;max-width:var(--larghezza-scheda)}
+.cam-pagina .cam-elenco{display:flex;flex-direction:column;gap:var(--spazio-2);max-width:44ch;padding-left:var(--spazio-5);list-style:disc}
+.cam-parti{display:flex;flex-direction:column;gap:var(--spazio-3);margin:0}
+.cam-parti dt{font-weight:var(--peso-risalto)}
+.cam-parti dd{max-width:44ch;margin:0;color:var(--grigio);font-size:var(--corpo-secondario);line-height:var(--interlinea-secondario)}
+.cam-codice{margin-bottom:0;padding:var(--spazio-4);border-radius:var(--scheda-angolo);background:var(--superficie);box-shadow:var(--ombra-bassa);
+  white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--corpo-didascalia);line-height:var(--interlinea-didascalia)}
+
+/* esempi direttamente sui puntini, come in un'app: nome e spiegazione a corpo normale */
+.cam-liberi{display:flex;flex-direction:column;gap:var(--spazio-8);margin-top:var(--spazio-3)}
+.cam-liberi>.cam-ruolo{max-width:var(--larghezza-modulo)}
+.cam-liberi>.cam-largo{max-width:none}
+.cam-liberi>.cam-ruolo>:is(.card,.schede,.empty,[role=status]){margin-top:var(--spazio-2)}
+
+/* pagine campo e scelta: la colonna del modulo sta a sinistra, sotto nome e spiegazione */
+.cam-ruolo>.modulo{margin:var(--spazio-2) 0 0}
+
+/* barra: ogni esempio in un riquadro che fa da finestra (contain:paint tiene dentro la barra e i comandi in basso) */
+.cam-finestra{contain:paint;height:var(--larghezza-pannello);margin-top:var(--spazio-2);border:1px solid var(--linea);border-radius:var(--scheda-angolo);
+  background:var(--tela) radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) var(--spazio-3) var(--spazio-3)/var(--spazio-6) var(--spazio-6)}
+.cam-finestra-scorre{height:100%;overflow:auto}
+.cam-finestra-scorre:focus-visible{outline-offset:calc(var(--spazio-1) * -1)}
+.cam-finestra-riga{margin:var(--spazio-3) var(--spazio-4);padding:var(--spazio-3) var(--spazio-4);border-radius:var(--riga-angolo);background:var(--superficie);box-shadow:var(--ombra-bassa)}
+/* nel riquadro lo spazio per i comandi in basso, che in una pagina vera dà il body */
+@media (max-width:759.98px){.cam-finestra-scorre{padding-bottom:calc(var(--area-altezza) * 2)}}
+/* pannello: le colonne sono dell'app. Il riquadro è più basso dello schermo, quindi qui il pannello si ferma alla sua altezza */
+.cam-colonne{display:grid;grid-template-columns:minmax(0,var(--larghezza-scheda)) minmax(0,1fr);gap:var(--spazio-3);padding:var(--spazio-3);align-items:start}
+.cam-colonne .cam-finestra-riga{margin-inline:0}
+.cam-colonne>.pannello{max-height:var(--larghezza-scheda)}
+@media (max-width:759.98px){.cam-colonne{grid-template-columns:minmax(0,1fr)}.cam-colonne>.pannello{max-height:none}}
+.cam-ruolo .modulo section~.btn{margin-top:var(--spazio-4)} /* il pulsante sotto un modulo diviso in pannelli */
+
+/* calendario: l'azzeramento degli elenchi qui sopra toglierebbe lo spazio sotto il filo dell'elenco delle date */
+.cam-pagina .cal-l{padding-top:var(--spazio-4)}
+.cam-pagina .cal-v{max-width:none}
+.cam-liberi>.cam-ruolo>.cal{margin-top:var(--spazio-2)}
+
+/* sezione che si apre: staccata dalla spiegazione come le schede */
+.cam-liberi>.cam-ruolo>.sezione{margin-top:var(--spazio-2)}
+
+/* riquadro: i due comandi ai lati, per vederlo girare */
+.cam-fila.cam-estremi{justify-content:space-between}
+
+/* gesti di pagina: filtri, frecce e ricerca staccati fra loro */
+.cam-pila{display:flex;flex-direction:column;gap:var(--spazio-3)}

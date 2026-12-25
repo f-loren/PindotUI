@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Menu · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina" data-schermo>
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Menu</h1>
+    <p>Le azioni su una riga, una scheda o una foto, in un posto solo.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Su una riga</strong>
+        <span>Tocca i tre puntini, o tieni premuta la riga. Col mouse vale il tasto destro.</span>
+        <div class="card">
+          <div class="drow" data-menu="m-verbale">
+            <div class="drow-t"><span class="trow-t">Verbale di gennaio</span><span class="trow-s">PDF · 240 kB</span></div>
+            <button type="button" class="riga-menu" popovertarget="m-verbale" aria-haspopup="menu" aria-label="Altre azioni: Verbale di gennaio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#ellipsis"/></svg></button>
+          </div>
+          <div class="drow" data-menu="m-bilancio">
+            <div class="drow-t"><span class="trow-t">Bilancio 2026</span><span class="trow-s">Foglio di calcolo · 1,4 MB</span></div>
+            <button type="button" class="riga-menu" popovertarget="m-bilancio" aria-haspopup="menu" aria-label="Altre azioni: Bilancio 2026"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#ellipsis"/></svg></button>
+          </div>
+          <div class="drow" data-menu="m-lungo">
+            <div class="drow-t"><span class="trow-t">Precipitevolissimevolmente_verbale_assemblea_straordinaria_definitivo_v2.pdf</span><span class="trow-s">PDF · 999.999,9 MB</span></div>
+            <button type="button" class="riga-menu" popovertarget="m-lungo" aria-haspopup="menu" aria-label="Altre azioni: Precipitevolissimevolmente_verbale_assemblea_straordinaria_definitivo_v2.pdf"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#ellipsis"/></svg></button>
+          </div>
+        </div>
+        <dialog class="menu" id="m-verbale" popover aria-label="Azioni su Verbale di gennaio">
+          <p class="menu-t" aria-hidden="true">Verbale di gennaio</p>
+          <a class="menu-v" href="?apri=m-verbale"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg>Apri</a>
+          <button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg>Rinomina</button>
+          <div class="menu-g" role="group" aria-label="Condivisione">
+            <p class="menu-gt" aria-hidden="true">Condivisione</p>
+            <button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#link"/></svg>Copia il collegamento</button>
+            <button type="button" class="menu-v" aria-disabled="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#lock"/></svg>Solo per i soci</button>
+          </div>
+          <form action="menu.html"><button class="menu-v pericolo" data-conferma="Sì, elimina"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Elimina</button></form>
+        </dialog>
+        <dialog class="menu" id="m-bilancio" popover aria-label="Azioni su Bilancio 2026">
+          <p class="menu-t" aria-hidden="true">Bilancio 2026</p>
+          <a class="menu-v" href="?apri=m-bilancio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg>Apri</a>
+          <button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg>Rinomina</button>
+          <form action="menu.html"><button class="menu-v pericolo" data-conferma="Sì, elimina"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Elimina</button></form>
+        </dialog>
+        <dialog class="menu" id="m-lungo" popover aria-label="Azioni su Precipitevolissimevolmente_verbale_assemblea_straordinaria_definitivo_v2.pdf">
+          <p class="menu-t" aria-hidden="true">Precipitevolissimevolmente_verbale_assemblea_straordinaria_definitivo_v2.pdf</p>
+          <a class="menu-v" href="?apri=m-lungo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg>Apri</a>
+          <button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg>Rinomina</button>
+          <form action="menu.html"><button class="menu-v pericolo" data-conferma="Sì, elimina"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Elimina</button></form>
+        </dialog>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Da un pulsante</strong>
+        <span>Un pulsante con una parola. La voce scelta ha il contorno.</span>
+        <div class="cam-fila">
+          <button type="button" class="btn" popovertarget="m-ordine" aria-haspopup="menu">Ordina <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button>
+          <button type="button" class="btn" id="da-script" aria-haspopup="menu" data-menu-titolo="Azioni sulla pagina">Menu da script</button>
+        </div>
+        <span role="status" id="esito" class="cam-nota"></span>
+        <dialog class="menu" id="m-ordine" popover aria-label="Ordina per">
+          <button type="button" class="menu-v" aria-current="true">Nome</button>
+          <button type="button" class="menu-v">Data</button>
+          <button type="button" class="menu-v">Peso</button>
+        </dialog>
+      </div>
+
+      <div class="cam-ruolo">
+        <strong>Aperto, con tutti i tipi di voce</strong>
+        <span>Con icona, spenta, scelta, in gruppo, che toglie qualcosa.</span>
+        <div class="cam-scheda">
+        <dialog class="menu" open aria-label="Esempio di menu" style="position:static;margin:0">
+          <a class="menu-v" href="?apri=esempio"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg>Apri</a>
+          <button type="button" class="menu-v" aria-current="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg>Nei preferiti</button>
+          <button type="button" class="menu-v" disabled><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#archive"/></svg>Archivia</button>
+          <div class="menu-g" role="group" aria-label="Condivisione">
+            <p class="menu-gt" aria-hidden="true">Condivisione</p>
+            <button type="button" class="menu-v"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#link"/></svg>Copia il collegamento</button>
+            <button type="button" class="menu-v" aria-disabled="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#lock"/></svg>Solo per i soci</button>
+          </div>
+          <button type="button" class="menu-v pericolo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Elimina</button>
+        </dialog>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per le azioni su un oggetto: aprire, rinominare, spostare, eliminare.</li>
+        <li>Quando i comandi non stanno nella riga o nella barra.</li>
+        <li>Ogni azione sta in un posto solo: nella barra o nel menu.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per l’azione principale: quella si fa toccando l’oggetto.</li>
+        <li>Per una sola azione: serve un pulsante.</li>
+        <li>Per scegliere il valore di un campo di un modulo: serve un elenco.</li>
+        <li>Solo con il tasto destro o la pressione lunga: ci vogliono i tre puntini.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt><code>menu</code></dt><dd>Il contenitore: un <code>dialog</code> con <code>popover</code> e il suo nome in <code>aria-label</code>. Se si apre da fuori, sta fuori da pannelli di linguette e sezioni che si aprono.</dd></div>
+        <div><dt><code>menu-v</code></dt><dd>Una voce: collegamento, pulsante o pulsante di un modulo.</dd></div>
+        <div><dt><code>pericolo</code></dt><dd>La voce che toglie qualcosa, in rosso.</dd></div>
+        <div><dt><code>menu-t</code></dt><dd>Il titolo del foglio che sale dal basso sul telefono.</dd></div>
+        <div><dt><code>menu-g</code> e <code>menu-gt</code></dt><dd>Un gruppo di voci, separato da un filo, e il suo titolo.</dd></div>
+        <div><dt><code>riga-menu</code></dt><dd>Il comando con i tre puntini.</dd></div>
+        <div><dt><code>data-menu</code></dt><dd>Sulla riga o sulla scheda: l’<code>id</code> del suo menu.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="card"&gt;
+  &lt;div class="drow" data-menu="m1"&gt;
+    &lt;div class="drow-t"&gt;Verbale di gennaio&lt;/div&gt;
+    &lt;button type="button" class="riga-menu" popovertarget="m1"
+      aria-haspopup="menu" aria-label="Altre azioni: Verbale di gennaio"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#ellipsis"/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;dialog class="menu" id="m1" popover aria-label="Azioni su Verbale di gennaio"&gt;
+  &lt;p class="menu-t" aria-hidden="true"&gt;Verbale di gennaio&lt;/p&gt;
+  &lt;a class="menu-v" href="/verbale"&gt;Apri&lt;/a&gt;
+  &lt;div class="menu-g" role="group" aria-label="Condivisione"&gt;
+    &lt;p class="menu-gt" aria-hidden="true"&gt;Condivisione&lt;/p&gt;
+    &lt;button type="button" class="menu-v"&gt;Copia il collegamento&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;form method="post"&gt;
+    &lt;button class="menu-v pericolo" data-conferma="Sì, elimina"&gt;Elimina&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+    <pre class="cam-codice"><code>window.menu.apri(bottone, [
+  { testo: "Apri", href: "/verbale" },
+  { testo: "Elimina", pericolo: true, azione: elimina }
+]);
+window.menu.chiudi();</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Invio o Spazio sui tre puntini aprono il menu sulla prima voce.</li>
+        <li>Su un oggetto con menu vale anche il tasto Menu, o Maiusc e F10.</li>
+        <li>Frecce, Inizio e Fine passano fra le voci; le lettere saltano alla voce.</li>
+        <li>Esc chiude e torna ai tre puntini; Tab chiude e prosegue.</li>
+        <li>Sul telefono è una finestra col suo nome, con pulsanti normali.</li>
+        <li>I nomi si cambiano in <code>aria-label</code>, e <code>data-menu-titolo</code> per il menu da script.</li>
+        <li>Senza JavaScript i tre puntini aprono le voci al centro dello schermo.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+document.getElementById("da-script").addEventListener("click", function () {
+  var esito = document.getElementById("esito");
+  window.menu.apri(this, [
+    { testo: "Aggiorna", azione: function () { esito.textContent = "Elenco aggiornato"; } },
+    { testo: "Vai in cima", href: "#" },
+    { testo: "Svuota il cestino", pericolo: true, azione: function () { esito.textContent = "Cestino vuoto"; } }
+  ]);
+});
+</script>
+</body>
+</html>

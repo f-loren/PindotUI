@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Campo · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Campo</h1>
+    <p>Dove si scrive o si sceglie un valore: un testo, una data, una cifra.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Toccando un campo, o arrivandoci con il tasto Tab, compare un anello attorno.</p>
+      <div class="cam-ruolo">
+        <strong>Vuoto e pieno</strong>
+        <span class="cam-nota">L’etichetta sta sopra e resta anche quando il campo è pieno.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="v-nome">Nome dell’attività</label>
+            <input class="inp" id="v-nome" autocomplete="off" required>
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="v-luogo">Luogo</label>
+            <input class="inp" id="v-luogo" autocomplete="off" value="Sala grande, primo piano" required>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Facoltativo, con suggerimento</strong>
+        <span class="cam-nota">Si segnano i campi che si possono lasciare vuoti: niente asterischi.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="f-email">Email (facoltativo)</label>
+            <input class="inp" id="f-email" type="email" autocomplete="email" aria-describedby="f-email-aiuto">
+            <span class="hint" id="f-email-aiuto">Serve solo per la ricevuta.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Errore</strong>
+        <span class="cam-nota">Il campo si segna e sotto c’è scritto che cosa fare.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="e-email">Email</label>
+            <input class="inp" id="e-email" type="email" value="segreteria@" autocomplete="email" aria-invalid="true" aria-describedby="e-email-errore">
+            <span class="err" id="e-email-errore"><span class="sr">Errore: </span>Manca la parte dopo la chiocciola.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Spento</strong>
+        <span class="cam-nota">Adesso non si può cambiare. Sotto si scrive il perché.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="s-anno">Anno sociale</label>
+            <input class="inp" id="s-anno" value="2026/2027" disabled aria-describedby="s-anno-perche">
+            <span class="hint" id="s-anno-perche">Si cambia dopo la chiusura dei conti.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Sola lettura</strong>
+        <span class="cam-nota">Si legge e si copia, ma non si scrive.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="r-tessera">Numero di tessera</label>
+            <input class="inp" id="r-tessera" value="0004821" readonly>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Area di testo</strong>
+        <span class="cam-nota">Cresce mentre si scrive; oltre mezzo schermo scorre.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="a-note">Note (facoltativo)</label>
+            <textarea class="inp" id="a-note" rows="3" enterkeyhint="enter">Ritrovo davanti alla sede alle 9.
+Portare la tessera.
+In caso di pioggia ci si vede in sala.
+Il rientro è previsto per le 18.</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Elenco</strong>
+        <span class="cam-nota">Tocca e scegli una voce fra quelle proposte.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="l-quota">Tipo di quota</label>
+            <select class="inp" id="l-quota"><option value="">Scegli…</option><option>Ordinaria</option><option>Ridotta</option><option>Sostenitrice del coordinamento interprovinciale delle associazioni di volontariato</option></select>
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="l-turno">Turno</label>
+            <select class="inp" id="l-turno" aria-invalid="true" aria-describedby="l-turno-errore"><option value="">Scegli…</option><option>Mattina</option></select>
+            <span class="err" id="l-turno-errore"><span class="sr">Errore: </span>Scegli un turno.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Data</strong>
+        <span class="cam-nota">Vuota e piena.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="d-da">Data di inizio</label>
+            <input class="inp" id="d-da" type="date">
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="d-a">Data di fine</label>
+            <input class="inp" id="d-a" type="date" value="2027-03-14">
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con l’unità</strong>
+        <span class="cam-nota">Un tocco sull’unità porta il cursore nel campo.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="u-quota">Quota</label>
+            <div class="fld-u">
+              <input class="inp" id="u-quota" inputmode="decimal" autocomplete="off" value="35,00">
+              <label for="u-quota">€</label>
+            </div>
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="u-km">Distanza</label>
+            <div class="fld-u">
+              <input class="inp" id="u-km" inputmode="decimal" autocomplete="off">
+              <label for="u-km">km</label>
+            </div>
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="u-fondo">Fondo cassa</label>
+            <div class="fld-u">
+              <input class="inp" id="u-fondo" inputmode="decimal" autocomplete="off" value="1.284.567.890.123.456,45">
+              <label for="u-fondo">€</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con un comando accanto</strong>
+        <span class="cam-nota">Il campo prende lo spazio che resta.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="c-socio">Numero di tessera da aggiungere</label>
+            <div class="fld-riga">
+              <input class="inp" id="c-socio" inputmode="numeric" autocomplete="off" enterkeyhint="done">
+              <button type="button" class="btn">Aggiungi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi</strong>
+        <span class="cam-nota">Etichetta, suggerimento ed errore vanno a capo.</span>
+        <div class="modulo">
+          <div class="fld">
+            <label class="fld-l" for="t-lungo">Denominazione completa del coordinamento interprovinciale delle associazioni di volontariato (facoltativo)</label>
+            <input class="inp" id="t-lungo" value="Precipitevolissimevolmenteprecipitevolissimevolmente" aria-invalid="true" aria-describedby="t-lungo-aiuto t-lungo-errore">
+            <span class="hint" id="t-lungo-aiuto">Precipitevolissimevolmenteprecipitevolissimevolmenteprecipitevolissimevolmente</span>
+            <span class="err" id="t-lungo-errore"><span class="sr">Errore: </span>Il nome è troppo lungo per stare sulla ricevuta: accorcialo, per esempio con la sigla.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Errore di tutto il modulo</strong>
+        <span class="cam-nota">In cima c’è l’elenco: ogni riga porta al suo campo.</span>
+        <div class="modulo">
+          <form method="dialog">
+            <div class="err blocco" tabindex="-1" role="group" aria-labelledby="m-titolo">
+              <strong id="m-titolo">Il modulo non è stato inviato</strong>
+              <ul>
+                <li><a href="#m-nome">Scrivi il nome.</a></li>
+                <li><a href="#m-mattina">Scegli un turno.</a></li>
+              </ul>
+            </div>
+          <div class="fld">
+            <label class="fld-l" for="m-nome">Nome</label>
+            <input class="inp" id="m-nome" autocomplete="name" aria-invalid="true" aria-describedby="m-nome-errore">
+            <span class="err" id="m-nome-errore"><span class="sr">Errore: </span>Scrivi il nome.</span>
+          </div>
+          <fieldset class="fld">
+            <legend class="fld-l">Turno</legend>
+            <div class="choice">
+              <label><input type="radio" name="m-turno" id="m-mattina" aria-describedby="m-turno-errore"><span>Mattina</span></label>
+              <label><input type="radio" name="m-turno" aria-describedby="m-turno-errore"><span>Pomeriggio</span></label>
+            </div>
+            <span class="err" id="m-turno-errore"><span class="sr">Errore: </span>Scegli un turno.</span>
+          </fieldset>
+          </form>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Provalo</strong>
+        <span class="cam-nota">Premi Salva senza scrivere niente: l’elenco si forma da solo. Qui non si invia niente.</span>
+        <div class="modulo">
+          <form method="dialog" data-errori>
+          <div class="fld">
+            <label class="fld-l" for="p-nome">Nome e cognome</label>
+            <input class="inp" id="p-nome" autocomplete="name" enterkeyhint="next" required>
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="p-email">Email (facoltativo)</label>
+            <input class="inp" id="p-email" type="email" autocomplete="email" enterkeyhint="next" data-errore="Scrivi l’email per intero, con la chiocciola.">
+          </div>
+          <div class="fld">
+            <label class="fld-l" for="p-quota">Quota</label>
+            <div class="fld-u">
+              <input class="inp" id="p-quota" inputmode="decimal" autocomplete="off" required enterkeyhint="done" data-vuoto="Scrivi la quota.">
+              <label for="p-quota">€</label>
+            </div>
+          </div>
+          <button type="submit" class="btn pri">Salva</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per raccogliere un dato che la persona scrive o sceglie.</li>
+        <li>L’elenco a discesa quando le voci sono quattro o più.</li>
+        <li>L’elenco degli errori nei moduli con più di un campo.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per due o tre voci: la scelta a pillola.</li>
+        <li>Per accendere più voci insieme: le voci da accendere (chips).</li>
+        <li>Per cercare in una lista: il campo di ricerca.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>fld</dt><dd>un campo con la sua etichetta; lascia lo spazio sotto</dd></div>
+        <div><dt>fld-l</dt><dd>l’etichetta, sopra</dd></div>
+        <div><dt>inp</dt><dd>il campo: testo, data, elenco, area di testo (anche <code>ta</code>)</dd></div>
+        <div><dt>hint</dt><dd>il suggerimento, legato con <code>aria-describedby</code></dd></div>
+        <div><dt>err</dt><dd>l’errore del campo, con <code>aria-invalid="true"</code> sul campo; il posto si può tenere vuoto nella pagina: lo script lo riempie e lo svuota, non lo toglie</dd></div>
+        <div><dt>err blocco</dt><dd>l’elenco degli errori in cima al modulo</dd></div>
+        <div><dt>fld-u</dt><dd>il campo con l’unità dentro: «€», «km»</dd></div>
+        <div><dt>fld-riga</dt><dd>campo e comando sulla stessa riga</dd></div>
+        <div><dt>modulo</dt><dd>la colonna di un modulo, larga al massimo 560 px</dd></div>
+        <div><dt>data-errori</dt><dd>sul modulo: all’invio l’elenco si forma nel browser (serve <code>pindot.js</code>); le parole, se scritte, ne sono il titolo</dd></div>
+        <div><dt>data-prefisso</dt><dd>sul modulo: la parola che il lettore di schermo dice prima dell’errore; di partenza «Errore: »</dd></div>
+        <div><dt>data-vuoto</dt><dd>il messaggio quando il campo obbligatorio è vuoto o ha solo spazi</dd></div>
+        <div><dt>data-errore</dt><dd>il messaggio per gli altri casi, per esempio un’email a metà</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;!-- con data-errori serve anche pindot.js --&gt;
+&lt;form class="modulo" method="post" data-errori&gt;
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="nome"&gt;Nome e cognome&lt;/label&gt;
+    &lt;input class="inp" id="nome" name="nome" required
+      autocomplete="name" enterkeyhint="next"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="email"&gt;Email (facoltativo)&lt;/label&gt;
+    &lt;input class="inp" id="email" name="email" type="email"
+      autocomplete="email" enterkeyhint="next"
+      aria-describedby="email-aiuto"&gt;
+    &lt;span class="hint" id="email-aiuto"&gt;Serve solo per la ricevuta.&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="quota"&gt;Quota&lt;/label&gt;
+    &lt;div class="fld-u"&gt;
+      &lt;input class="inp" id="quota" name="quota"
+        inputmode="decimal" autocomplete="off" enterkeyhint="done"&gt;
+      &lt;label for="quota"&gt;€&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit" class="btn pri"&gt;Salva&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- quando l’errore lo scrive il server: l’elenco sta
+     in cima, dentro il modulo --&gt;
+&lt;form class="modulo" method="post"&gt;
+  &lt;div class="err blocco" tabindex="-1" role="group"
+    aria-labelledby="errori" autofocus&gt;
+    &lt;strong id="errori"&gt;Il modulo non è stato inviato&lt;/strong&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href="#attivita"&gt;Scrivi il nome dell’attività.&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;/div&gt;
+
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="attivita"&gt;Nome dell’attività&lt;/label&gt;
+    &lt;input class="inp" id="attivita" name="attivita"
+      aria-invalid="true" aria-describedby="attivita-errore"&gt;
+    &lt;span class="err" id="attivita-errore"&gt;
+      &lt;span class="sr"&gt;Errore: &lt;/span&gt;Scrivi il nome dell’attività.&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit" class="btn pri"&gt;Salva&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab passa di campo in campo; nell’elenco a discesa si sceglie con le frecce.</li>
+        <li>Il lettore di schermo dice l’etichetta, poi il suggerimento e l’errore; davanti all’errore dice «Errore».</li>
+        <li>L’unità si sente una volta sola, insieme al nome del campo.</li>
+        <li>Dopo un invio sbagliato il fuoco va sull’elenco; Invio su una riga porta al campo.</li>
+        <li>Senza JavaScript restano i messaggi del browser, e l’elenco scritto dal server funziona lo stesso.</li>
+        <li>I testi si cambiano nella pagina: etichette, <code>data-vuoto</code>, <code>data-errore</code>, <code>data-prefisso</code> e il titolo in <code>data-errori</code>. Il testo <code>sr</code> già scritto in una riga d’errore resta.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

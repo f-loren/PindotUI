@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Calendario del mese · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Calendario del mese</h1>
+    <p>Un mese in una griglia, con i giorni che hanno una data e l’elenco sotto.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Un giorno premuto si scurisce; col mouse sopra, anche. Qui negli esempi ‹ e › non cambiano il mese: lo fa l’app.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Il mese di oggi</strong>
+        <p>Oggi è il tondo nero. I giorni con date hanno un pallino rosso e si toccano. I passati sono in grigio.</p>
+        <div class="cal">
+          <div class="cal-h">
+            <h3 id="m1">Dicembre 2026</h3>
+            <div class="cal-nav" data-stessa>
+              <span class="btn cal-posto">Oggi</span>
+              <div class="cal-nav-g">
+                <a class="btn ib" href="?mese=2026-11" aria-label="Mese precedente" title="Mese precedente"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg></a>
+                <a class="btn ib" href="?mese=2027-01" aria-label="Mese successivo" title="Mese successivo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <table class="cal-g" aria-labelledby="m1">
+            <thead><tr><th class="wd" scope="col"><span aria-hidden="true">L</span><span class="sr">lunedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">martedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">mercoledì</span></th><th class="wd" scope="col"><span aria-hidden="true">G</span><span class="sr">giovedì</span></th><th class="wd" scope="col"><span aria-hidden="true">V</span><span class="sr">venerdì</span></th><th class="wd" scope="col"><span aria-hidden="true">S</span><span class="sr">sabato</span></th><th class="wd" scope="col"><span aria-hidden="true">D</span><span class="sr">domenica</span></th></tr></thead>
+            <tbody>
+            <tr><td></td><td class="cal-d pass"><span>1</span></td><td class="cal-d pass"><span>2</span></td><td class="cal-d pass"><span>3</span></td><td class="cal-d pass ev"><a href="#g1-4" aria-label="4 dicembre, 1 data"><span>4</span></a></td><td class="cal-d pass"><span>5</span></td><td class="cal-d pass"><span>6</span></td></tr>
+            <tr><td class="cal-d pass"><span>7</span></td><td class="cal-d pass"><span>8</span></td><td class="cal-d pass ev"><a href="#g1-9" aria-label="9 dicembre, 1 data"><span>9</span></a></td><td class="cal-d pass"><span>10</span></td><td class="cal-d pass"><span>11</span></td><td class="cal-d pass"><span>12</span></td><td class="cal-d pass"><span>13</span></td></tr>
+            <tr><td class="cal-d oggi ev"><a href="#g1-14" aria-label="14 dicembre, 2 date" aria-current="date"><span>14</span></a></td><td class="cal-d"><span>15</span></td><td class="cal-d"><span>16</span></td><td class="cal-d"><span>17</span></td><td class="cal-d"><span>18</span></td><td class="cal-d ev"><a href="#g1-19" aria-label="19 dicembre, 1 data"><span>19</span></a></td><td class="cal-d"><span>20</span></td></tr>
+            <tr><td class="cal-d"><span>21</span></td><td class="cal-d ev"><a href="#g1-22" aria-label="22 dicembre, 3 date"><span>22</span></a></td><td class="cal-d"><span>23</span></td><td class="cal-d"><span>24</span></td><td class="cal-d"><span>25</span></td><td class="cal-d"><span>26</span></td><td class="cal-d"><span>27</span></td></tr>
+            <tr><td class="cal-d"><span>28</span></td><td class="cal-d"><span>29</span></td><td class="cal-d"><span>30</span></td><td class="cal-d"><span>31</span></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <ul class="cal-l">
+            <li id="g1-4"><span class="q">ven 4</span><span><strong><a href="#g1-4">Raccolta delle quote</a></strong><span>17:00, sede</span></span></li>
+            <li id="g1-9"><span class="q">mer 9</span><span><strong><a href="#g1-9">Incontro con i nuovi soci</a></strong><span>18:00</span></span></li>
+            <li id="g1-14"><span class="q">lun 14</span><span><strong><a href="#g1-14">Riunione del consiglio</a></strong><span>18:30, sala grande</span></span></li>
+            <li><span class="q">lun 14</span><span><strong><a href="#g1-14">Prove del coro</a></strong><span>21:00</span></span></li>
+            <li id="g1-19"><span class="q">sab 19</span><span><strong><a href="#g1-19">Cena sociale</a></strong><span>20:00, sede</span></span></li>
+            <li id="g1-22"><span class="q">mar 22</span><span><strong><a href="#g1-22">Consegna dei moduli</a></strong><span>Entro le 12:00</span></span></li>
+            <li><span class="q">mar 22</span><span><strong><a href="#g1-22">Riunione dei volontari</a></strong><span>17:30</span></span></li>
+            <li><span class="q">mar 22</span><span><strong><a href="#g1-22">Brindisi di fine anno</a></strong><span>19:00, sala grande</span></span></li>
+          </ul>
+          <div class="cal-sc"><a href="#g1-14">Tutte le date</a><a href="#g1-14">Date passate</a></div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Senza date</strong>
+        <p>Un mese di quattro settimane. Al posto dell’elenco c’è una riga.</p>
+        <div class="cal">
+          <div class="cal-h">
+            <h3 id="m2">Febbraio 2027</h3>
+            <div class="cal-nav" data-stessa>
+              <a class="btn" href="?">Oggi</a>
+              <div class="cal-nav-g">
+                <a class="btn ib" href="?mese=2027-01" aria-label="Mese precedente" title="Mese precedente"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg></a>
+                <a class="btn ib" href="?mese=2027-03" aria-label="Mese successivo" title="Mese successivo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <table class="cal-g" aria-labelledby="m2">
+            <thead><tr><th class="wd" scope="col"><span aria-hidden="true">L</span><span class="sr">lunedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">martedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">mercoledì</span></th><th class="wd" scope="col"><span aria-hidden="true">G</span><span class="sr">giovedì</span></th><th class="wd" scope="col"><span aria-hidden="true">V</span><span class="sr">venerdì</span></th><th class="wd" scope="col"><span aria-hidden="true">S</span><span class="sr">sabato</span></th><th class="wd" scope="col"><span aria-hidden="true">D</span><span class="sr">domenica</span></th></tr></thead>
+            <tbody>
+            <tr><td class="cal-d"><span>1</span></td><td class="cal-d"><span>2</span></td><td class="cal-d"><span>3</span></td><td class="cal-d"><span>4</span></td><td class="cal-d"><span>5</span></td><td class="cal-d"><span>6</span></td><td class="cal-d"><span>7</span></td></tr>
+            <tr><td class="cal-d"><span>8</span></td><td class="cal-d"><span>9</span></td><td class="cal-d"><span>10</span></td><td class="cal-d"><span>11</span></td><td class="cal-d"><span>12</span></td><td class="cal-d"><span>13</span></td><td class="cal-d"><span>14</span></td></tr>
+            <tr><td class="cal-d"><span>15</span></td><td class="cal-d"><span>16</span></td><td class="cal-d"><span>17</span></td><td class="cal-d"><span>18</span></td><td class="cal-d"><span>19</span></td><td class="cal-d"><span>20</span></td><td class="cal-d"><span>21</span></td></tr>
+            <tr><td class="cal-d"><span>22</span></td><td class="cal-d"><span>23</span></td><td class="cal-d"><span>24</span></td><td class="cal-d"><span>25</span></td><td class="cal-d"><span>26</span></td><td class="cal-d"><span>27</span></td><td class="cal-d"><span>28</span></td></tr>
+            </tbody>
+          </table>
+          <p class="cal-v">Nessuna data</p>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Un mese passato</strong>
+        <p>Un mese di sei settimane, tutto in grigio. «Oggi» torna al mese in corso.</p>
+        <div class="cal">
+          <div class="cal-h">
+            <h3 id="m3">Novembre 2026</h3>
+            <div class="cal-nav" data-stessa>
+              <a class="btn" href="?">Oggi</a>
+              <div class="cal-nav-g">
+                <a class="btn ib" href="?mese=2026-10" aria-label="Mese precedente" title="Mese precedente"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg></a>
+                <a class="btn ib" href="?mese=2026-12" aria-label="Mese successivo" title="Mese successivo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <table class="cal-g" aria-labelledby="m3">
+            <thead><tr><th class="wd" scope="col"><span aria-hidden="true">L</span><span class="sr">lunedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">martedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">mercoledì</span></th><th class="wd" scope="col"><span aria-hidden="true">G</span><span class="sr">giovedì</span></th><th class="wd" scope="col"><span aria-hidden="true">V</span><span class="sr">venerdì</span></th><th class="wd" scope="col"><span aria-hidden="true">S</span><span class="sr">sabato</span></th><th class="wd" scope="col"><span aria-hidden="true">D</span><span class="sr">domenica</span></th></tr></thead>
+            <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td class="cal-d pass ev"><a href="#g3-1" aria-label="1 novembre, 1 data"><span>1</span></a></td></tr>
+            <tr><td class="cal-d pass"><span>2</span></td><td class="cal-d pass"><span>3</span></td><td class="cal-d pass"><span>4</span></td><td class="cal-d pass"><span>5</span></td><td class="cal-d pass"><span>6</span></td><td class="cal-d pass"><span>7</span></td><td class="cal-d pass"><span>8</span></td></tr>
+            <tr><td class="cal-d pass"><span>9</span></td><td class="cal-d pass"><span>10</span></td><td class="cal-d pass"><span>11</span></td><td class="cal-d pass"><span>12</span></td><td class="cal-d pass"><span>13</span></td><td class="cal-d pass"><span>14</span></td><td class="cal-d pass"><span>15</span></td></tr>
+            <tr><td class="cal-d pass"><span>16</span></td><td class="cal-d pass ev"><a href="#g3-17" aria-label="17 novembre, 2 date"><span>17</span></a></td><td class="cal-d pass"><span>18</span></td><td class="cal-d pass"><span>19</span></td><td class="cal-d pass"><span>20</span></td><td class="cal-d pass"><span>21</span></td><td class="cal-d pass"><span>22</span></td></tr>
+            <tr><td class="cal-d pass"><span>23</span></td><td class="cal-d pass"><span>24</span></td><td class="cal-d pass"><span>25</span></td><td class="cal-d pass"><span>26</span></td><td class="cal-d pass"><span>27</span></td><td class="cal-d pass"><span>28</span></td><td class="cal-d pass"><span>29</span></td></tr>
+            <tr><td class="cal-d pass ev"><a href="#g3-30" aria-label="30 novembre, 1 data"><span>30</span></a></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <ul class="cal-l">
+            <li id="g3-1"><span class="q">dom 1</span><span><strong><a href="#g3-1">Pranzo di quartiere</a></strong><span>12:30, cortile</span></span></li>
+            <li id="g3-17"><span class="q">mar 17</span><span><strong><a href="#g3-17">Assemblea dei soci</a></strong><span>Verbale da approvare</span></span></li>
+            <li><span class="q">mar 17</span><span><strong><a href="#g3-17">Turno di apertura della sede</a></strong><span>21:00</span></span></li>
+            <li id="g3-30"><span class="q">lun 30</span><span><strong><a href="#g3-30">Scadenza della quota</a></strong></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi e numeri grandi</strong>
+        <p>Vanno a capo. Qui oggi non ha date; una data di tre giorni è segnata su tutti e tre.</p>
+        <div class="cal">
+          <div class="cal-h">
+            <h3 id="m4">Calendario del coordinamento interprovinciale, settembre 2027</h3>
+            <div class="cal-nav" data-stessa>
+              <span class="btn cal-posto">Oggi</span>
+              <div class="cal-nav-g">
+                <a class="btn ib" href="?mese=2027-08" aria-label="Mese precedente" title="Mese precedente"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg></a>
+                <a class="btn ib" href="?mese=2027-10" aria-label="Mese successivo" title="Mese successivo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <table class="cal-g" aria-labelledby="m4">
+            <thead><tr><th class="wd" scope="col"><span aria-hidden="true">L</span><span class="sr">lunedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">martedì</span></th><th class="wd" scope="col"><span aria-hidden="true">M</span><span class="sr">mercoledì</span></th><th class="wd" scope="col"><span aria-hidden="true">G</span><span class="sr">giovedì</span></th><th class="wd" scope="col"><span aria-hidden="true">V</span><span class="sr">venerdì</span></th><th class="wd" scope="col"><span aria-hidden="true">S</span><span class="sr">sabato</span></th><th class="wd" scope="col"><span aria-hidden="true">D</span><span class="sr">domenica</span></th></tr></thead>
+            <tbody>
+            <tr><td></td><td></td><td class="cal-d pass ev"><a href="#g4-1" aria-label="1 settembre, 1 data"><span>1</span></a></td><td class="cal-d pass"><span>2</span></td><td class="cal-d pass"><span>3</span></td><td class="cal-d pass"><span>4</span></td><td class="cal-d pass"><span>5</span></td></tr>
+            <tr><td class="cal-d pass"><span>6</span></td><td class="cal-d pass"><span>7</span></td><td class="cal-d oggi" aria-current="date"><span>8</span></td><td class="cal-d"><span>9</span></td><td class="cal-d"><span>10</span></td><td class="cal-d"><span>11</span></td><td class="cal-d"><span>12</span></td></tr>
+            <tr><td class="cal-d"><span>13</span></td><td class="cal-d"><span>14</span></td><td class="cal-d ev"><a href="#g4-15" aria-label="15 settembre, 1 data"><span>15</span></a></td><td class="cal-d"><span>16</span></td><td class="cal-d"><span>17</span></td><td class="cal-d"><span>18</span></td><td class="cal-d"><span>19</span></td></tr>
+            <tr><td class="cal-d"><span>20</span></td><td class="cal-d"><span>21</span></td><td class="cal-d"><span>22</span></td><td class="cal-d"><span>23</span></td><td class="cal-d"><span>24</span></td><td class="cal-d"><span>25</span></td><td class="cal-d"><span>26</span></td></tr>
+            <tr><td class="cal-d"><span>27</span></td><td class="cal-d ev"><a href="#g4-30" aria-label="28 settembre, 1 data"><span>28</span></a></td><td class="cal-d ev"><a href="#g4-30" aria-label="29 settembre, 1 data"><span>29</span></a></td><td class="cal-d ev"><a href="#g4-30" aria-label="30 settembre, 2 date"><span>30</span></a></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <ul class="cal-l">
+            <li id="g4-1"><span class="q">mer 1</span><span><strong><a href="#g4-1">Rinnovo dell’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato</a></strong><span>Sala al secondo piano dell’edificio comunale, ingresso dal cortile interno</span></span></li>
+            <li id="g4-15"><span class="q">mer 15</span><span><strong><a href="#g4-15">Precipitevolissimevolmenteprecipitevolissimevolmente</a></strong><span>Precipitevolissimevolmenteprecipitevolissimevolmente</span></span></li>
+            <li id="g4-30"><span class="q">dal 28 al 30</span><span><strong><a href="#g4-30">A</a></strong><span>1.284.567 iscritti, 1.284.567.890,45&nbsp;€</span></span></li>
+            <li><span class="q">gio 30</span><span><strong>Data senza collegamento e senza altre righe</strong></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per vedere in quali giorni di un mese c’è qualcosa.</li>
+        <li>Con l’elenco sotto, che dice che cosa.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per scegliere una data in un modulo: il campo data.</li>
+        <li>Per un elenco di date senza la forma del mese: la scheda a righe.</li>
+        <li>Per orari di una giornata o di una settimana: non c’è.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>cal</dt><dd>la scheda che tiene tutto</dd></div>
+        <div><dt>cal-h</dt><dd>il nome del mese, in <code>h2</code> o <code>h3</code>, e i comandi</dd></div>
+        <div><dt>cal-nav, cal-nav-g</dt><dd>i comandi; ‹ e › stanno insieme nel secondo</dd></div>
+        <div><dt>cal-posto</dt><dd>tiene il posto di un comando che non serve, come «Oggi» nel mese in corso: uno <code>span</code>, non un collegamento</dd></div>
+        <div><dt>data-stessa</dt><dd>sui comandi: il cambio mese non aggiunge passi a Indietro</dd></div>
+        <div><dt>cal-g</dt><dd>la griglia, una <code>table</code>; i giorni fuori mese sono celle vuote</dd></div>
+        <div><dt>wd</dt><dd>il giorno della settimana: una lettera da vedere, il nome intero da leggere</dd></div>
+        <div><dt>cal-d</dt><dd>un giorno: un numero, o un collegamento se ha date</dd></div>
+        <div><dt>pass, oggi, ev</dt><dd>passato, oggi, con date. Oggi vuole anche <code>aria-current="date"</code></dd></div>
+        <div><dt>cal-l, q</dt><dd>l’elenco delle date; <code>q</code> è il giorno, a sinistra</dd></div>
+        <div><dt>cal-v</dt><dd>la riga «Nessuna data»</dd></div>
+        <div><dt>cal-sc</dt><dd>collegamenti in fondo, sotto un filo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="cal"&gt;
+  &lt;div class="cal-h"&gt;
+    &lt;h2 id="mese"&gt;Dicembre 2026&lt;/h2&gt;
+    &lt;div class="cal-nav" data-stessa&gt;
+      &lt;span class="btn cal-posto"&gt;Oggi&lt;/span&gt;
+      &lt;div class="cal-nav-g"&gt;
+        &lt;a class="btn ib" href="?mese=2026-11" aria-label="Mese precedente" title="Mese precedente"&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-left"/&gt;&lt;/svg&gt;&lt;/a&gt;
+        &lt;a class="btn ib" href="?mese=2027-01" aria-label="Mese successivo" title="Mese successivo"&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-right"/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;table class="cal-g" aria-labelledby="mese"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;L&lt;/span&gt;&lt;span class="sr"&gt;lunedì&lt;/span&gt;&lt;/th&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;M&lt;/span&gt;&lt;span class="sr"&gt;martedì&lt;/span&gt;&lt;/th&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;M&lt;/span&gt;&lt;span class="sr"&gt;mercoledì&lt;/span&gt;&lt;/th&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;G&lt;/span&gt;&lt;span class="sr"&gt;giovedì&lt;/span&gt;&lt;/th&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;V&lt;/span&gt;&lt;span class="sr"&gt;venerdì&lt;/span&gt;&lt;/th&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;S&lt;/span&gt;&lt;span class="sr"&gt;sabato&lt;/span&gt;&lt;/th&gt;&lt;th class="wd" scope="col"&gt;&lt;span aria-hidden="true"&gt;D&lt;/span&gt;&lt;span class="sr"&gt;domenica&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;1&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;2&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;3&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass ev"&gt;&lt;a href="#giorno-4" aria-label="4 dicembre, 1 data"&gt;&lt;span&gt;4&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;5&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;6&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;7&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;8&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;9&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;10&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;11&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;12&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d pass"&gt;&lt;span&gt;13&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="cal-d oggi ev"&gt;&lt;a href="#giorno-14" aria-label="14 dicembre, 2 date" aria-current="date"&gt;&lt;span&gt;14&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;&lt;td class="cal-d"&gt;&lt;span&gt;15&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d"&gt;&lt;span&gt;16&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d"&gt;&lt;span&gt;17&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d"&gt;&lt;span&gt;18&lt;/span&gt;&lt;/td&gt;&lt;td class="cal-d ev"&gt;&lt;a href="#giorno-19" aria-label="19 dicembre, 1 data"&gt;&lt;span&gt;19&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;&lt;td class="cal-d"&gt;&lt;span&gt;20&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;!-- le altre settimane, allo stesso modo --&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;ul class="cal-l"&gt;
+    &lt;li id="giorno-4"&gt;&lt;span class="q"&gt;ven 4&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a href="#giorno-4"&gt;Raccolta delle quote&lt;/a&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li id="giorno-14"&gt;&lt;span class="q"&gt;lun 14&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a href="#giorno-14"&gt;Riunione del consiglio&lt;/a&gt;&lt;/strong&gt;&lt;span&gt;18:30, sala grande&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="q"&gt;lun 14&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a href="#giorno-14"&gt;Prove del coro&lt;/a&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li id="giorno-19"&gt;&lt;span class="q"&gt;sab 19&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a href="#giorno-19"&gt;Cena sociale&lt;/a&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class="cal-sc"&gt;&lt;a href="#giorno-14"&gt;Tutte le date&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- al posto dell’elenco, quando il mese non ha date --&gt;
+&lt;div class="cal"&gt;
+  &lt;p class="cal-v"&gt;Nessuna data&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab passa per i comandi, poi per i soli giorni che hanno date; Invio li apre.</li>
+        <li>Un giorno con date si chiama «14 dicembre, 2 date»: il nome sta in <code>aria-label</code>.</li>
+        <li>La griglia è una tabella col nome del mese: il lettore di schermo dice il giorno della settimana di ogni casella.</li>
+        <li>Oggi è annunciato come data corrente.</li>
+        <li>«Mese precedente», «Mese successivo» e il resto si cambiano nell’HTML.</li>
+        <li>Senza JavaScript funziona tutto; il cambio mese aggiunge un passo a Indietro.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Messaggio fisso · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Messaggio fisso</h1>
+    <p>Un riquadro che resta nella pagina, per dire una cosa da sapere.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Con la tinta lascia vedere i puntini del fondo; senza è bianco.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Neutro</strong>
+        <p>Fondo bianco pieno.</p>
+        <div class="messaggio">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#bell"/></svg>
+          <div class="messaggio-t">
+            <p>La segreteria è chiusa dal 24 dicembre al 6 gennaio.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con titolo e un comando</strong>
+        <p>Il comando sta accanto al testo; sul telefono va sotto.</p>
+        <div class="messaggio tinta-arancio">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#triangle-alert"/></svg>
+          <div class="messaggio-t">
+            <strong>Quota in scadenza</strong>
+            <p>La quota dell’anno scade il 31 gennaio.</p>
+          </div>
+          <div class="messaggio-az">
+            <button type="button" class="btn">Rinnova</button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Due comandi</strong>
+        <div class="messaggio tinta-azzurro">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#user-round"/></svg>
+          <div class="messaggio-t">
+            <strong>Dati non completi</strong>
+            <p>Senza indirizzo email le ricevute non partono.</p>
+          </div>
+          <div class="messaggio-az">
+            <button type="button" class="btn nero">Completa</button>
+            <button type="button" class="btn">Più tardi</button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Parola al posto dell’icona</strong>
+        <p>Il colore non è mai l’unico segno.</p>
+        <div class="messaggio tinta-viola">
+          <div class="messaggio-t">
+            <strong>Bozza</strong>
+            <p>Questo elenco si vede solo dalla segreteria.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Le tinte</strong>
+        <div class="messaggio tinta-rosa">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#triangle-alert"/></svg>
+          <div class="messaggio-t">
+            <p>La tessera non è più valida.</p>
+          </div>
+          <div class="messaggio-az">
+            <button type="button" class="btn">Rinnova</button>
+          </div>
+        </div>
+        <div class="messaggio tinta-arancio">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg>
+          <div class="messaggio-t">
+            <p>La quota scade fra una settimana.</p>
+          </div>
+        </div>
+        <div class="messaggio tinta-giallo">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#bell"/></svg>
+          <div class="messaggio-t">
+            <p>In attesa di conferma.</p>
+          </div>
+          <div class="messaggio-az">
+            <button type="button" class="btn">Sollecita</button>
+          </div>
+        </div>
+        <div class="messaggio tinta-verde">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#circle-check"/></svg>
+          <div class="messaggio-t">
+            <p>Quota pagata.</p>
+          </div>
+        </div>
+        <div class="messaggio tinta-acqua">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg>
+          <div class="messaggio-t">
+            <p>Ci sono posti liberi per sabato.</p>
+          </div>
+        </div>
+        <div class="messaggio tinta-azzurro">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#lightbulb"/></svg>
+          <div class="messaggio-t">
+            <p>Ora le ricevute si scaricano da qui.</p>
+          </div>
+        </div>
+        <div class="messaggio tinta-viola">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg>
+          <div class="messaggio-t">
+            <p>Riunione spostata a giovedì.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Che compare dopo</strong>
+        <p>Tocca il pulsante: il lettore di schermo legge il messaggio.</p>
+        <div class="cam-fila">
+          <button type="button" class="btn" id="mostra">Salva le modifiche</button>
+        </div>
+        <div role="status" id="esito"></div>
+        <template id="salvato">
+        <div class="messaggio tinta-verde">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#circle-check"/></svg>
+          <div class="messaggio-t">
+            <p>Le modifiche sono state salvate.</p>
+          </div>
+        </div>
+        </template>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi</strong>
+        <p>Vanno a capo; niente esce dal riquadro.</p>
+        <div class="messaggio tinta-giallo">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#triangle-alert"/></svg>
+          <div class="messaggio-t">
+            <strong>Precipitevolissimevolmenteprecipitevolissimevolmente</strong>
+            <p>Il rinnovo dell’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato costa 1.284.567.890,45&nbsp;€ e va fatto entro la fine dell’anno, anche da chi si è iscritto a dicembre.</p>
+          </div>
+          <div class="messaggio-az">
+            <button type="button" class="btn pri">Rinnova l’iscrizione annuale al coordinamento interprovinciale</button>
+            <button type="button" class="btn">Precipitevolissimevolmenteprecipitevolissimevolmente</button>
+          </div>
+        </div>
+        <div class="messaggio">
+          <svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#bell"/></svg>
+          <div class="messaggio-t">
+            <p>Sì.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per uno stato che dura: una scadenza, un dato che manca, una chiusura.</li>
+        <li>Per l’esito di qualcosa che deve restare sotto gli occhi.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per confermare un’azione appena fatta: l’avviso breve.</li>
+        <li>Per l’errore di un campo: la riga sotto il campo.</li>
+        <li>Per un elenco senza voci: il riquadro «vuoto».</li>
+        <li>Per chiedere una risposta prima di andare avanti: la finestra.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>messaggio</dt><dd>il riquadro: neutro e pieno</dd></div>
+        <div><dt>tinta-…</dt><dd>il colore, in vetro; la scritta prende quella della tinta</dd></div>
+        <div><dt>ic</dt><dd>l’icona; al suo posto può bastare una parola nel titolo</dd></div>
+        <div><dt>messaggio-t</dt><dd>il testo: <code>strong</code> per il titolo (facoltativo), <code>p</code> per la frase</dd></div>
+        <div><dt>messaggio-az</dt><dd>uno o due comandi <code>btn</code></dd></div>
+        <div><dt>role="status"</dt><dd>il contenitore di un messaggio che compare dopo</dd></div>
+        <div><dt>role="alert"</dt><dd>lo stesso, per ciò che non può aspettare</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;link rel="stylesheet" href="pindot/tema.css"&gt;
+&lt;link rel="stylesheet" href="pindot/pindot.css"&gt;
+
+&lt;div class="messaggio tinta-arancio"&gt;
+  &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#triangle-alert"/&gt;&lt;/svg&gt;
+  &lt;div class="messaggio-t"&gt;
+    &lt;strong&gt;Quota in scadenza&lt;/strong&gt;
+    &lt;p&gt;La quota dell’anno scade il 31 gennaio.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="messaggio-az"&gt;
+    &lt;button type="button" class="btn"&gt;Rinnova&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- compare dopo: il contenitore col ruolo sta già nella pagina --&gt;
+&lt;div role="status"&gt;&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab arriva ai comandi del messaggio, nell’ordine in cui si leggono.</li>
+        <li>Un messaggio che c’è già all’apertura non vuole ruoli: si legge con la pagina.</li>
+        <li>Se compare dopo, sta dentro un contenitore <code>role="status"</code> già presente nella pagina: il lettore di schermo lo legge appena finisce ciò che sta dicendo.</li>
+        <li>Per un errore o un pericolo, <code>role="alert"</code>: il lettore si interrompe e lo legge subito.</li>
+        <li>L’icona è muta (<code>aria-hidden</code>): ciò che vuol dire sta nelle parole.</li>
+        <li>Non serve JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+  document.getElementById("mostra").addEventListener("click", () => {
+    document.getElementById("esito").replaceChildren(document.getElementById("salvato").content.cloneNode(true));
+  });
+</script>
+</body>
+</html>

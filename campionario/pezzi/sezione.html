@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Sezione che si apre · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Sezione che si apre</h1>
+    <p>Un titolo che si tocca e mostra ciò che sta sotto.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Si apre e si chiude con un tocco sul titolo; la freccia si gira.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Da sola</strong>
+        <p>Chiusa mostra il titolo; un tocco la apre.</p>
+        <details class="sezione">
+          <summary>Informazioni <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+          <div class="sezione-c"><p>La sede è aperta il lunedì e il giovedì, dalle 18 alle 20.</p></div>
+        </details>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Aperta, con il conto</strong>
+        <p>A destra del titolo sta un conto o uno stato.</p>
+        <details class="sezione" open>
+          <summary>Documenti <small>12</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+          <div class="sezione-c"><p>Statuto, verbali e bilanci degli ultimi tre anni.</p></div>
+        </details>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Più d’una in una scheda</strong>
+        <p>Ognuna è una riga. Con lo stesso <code>name</code> se ne apre una alla volta.</p>
+        <div class="card">
+          <details class="sezione" name="sede" open>
+            <summary>Orari <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Lunedì e giovedì, dalle 18 alle 20.</p></div>
+          </details>
+          <details class="sezione" name="sede">
+            <summary>Indirizzo <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Via Roma 12, primo piano.</p></div>
+          </details>
+          <details class="sezione" name="sede">
+            <summary>Contatti <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>La segreteria risponde entro tre giorni.</p></div>
+          </details>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con un titolo di pagina</strong>
+        <p>Il titolo può essere un <code>h2</code> o un <code>h3</code>: l’aspetto non cambia.</p>
+        <div class="card">
+          <details class="sezione">
+            <summary><h3>Pagamenti</h3> <small>Da completare</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Due quote sono ancora da incassare.</p></div>
+          </details>
+          <details class="sezione">
+            <summary><h3>Ricevute</h3> <small>Inviate</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Le ricevute partono il primo del mese.</p></div>
+          </details>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Accanto alle righe</strong>
+        <p>Nella stessa scheda delle righe che si toccano.</p>
+        <div class="card">
+          <a class="trow" href="#elenco">
+            <span class="trow-ic"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#users"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Iscrizioni</span><span class="trow-s">128 iscritti</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+          <details class="sezione">
+            <summary>Note <small>2</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Il modulo nuovo vale da gennaio.</p></div>
+          </details>
+          <a class="trow" href="#elenco">
+            <span class="trow-ic"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#calendar"/></svg></span>
+            <span class="trow-tx"><span class="trow-t">Attività</span><span class="trow-s">La prossima: sabato 10 gennaio</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con un campo da correggere</strong>
+        <p>Chiudi la sezione, premi «Salva» e tocca l’errore nell’elenco: la sezione si riapre.</p>
+        <form class="modulo" data-errori="Il modulo non è stato inviato" method="dialog">
+          <div class="card">
+            <details class="sezione" open>
+              <summary>Dati per la ricevuta <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+              <div class="sezione-c"><div class="fld"><label class="fld-l" for="sz-cf">Codice fiscale</label><input class="inp" id="sz-cf" name="cf" required></div></div>
+            </details>
+            <div class="drow"><span class="drow-t">Il codice fiscale è obbligatorio.</span><span class="drow-b"><button class="btn nero">Salva</button></span></div>
+          </div>
+        </form>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghi</strong>
+        <p>Il titolo va a capo, il conto scende sotto; la freccia resta a destra.</p>
+        <div class="card">
+          <details class="sezione">
+            <summary>Rinnovo dell’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato <small>In attesa di conferma dal tesoriere</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Scadenza: 31 gennaio.</p></div>
+          </details>
+          <details class="sezione" open>
+            <summary>Precipitevolissimevolmenteprecipitevolissimevolmenteprecipitevolissimevolmente <small>1.284.567.890</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>amministrazione.coordinamento.interprovinciale@associazione-di-volontariato.example</p></div>
+          </details>
+          <details class="sezione">
+            <summary>Note <small>0</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Nessuna nota.</p></div>
+          </details>
+          <details class="sezione">
+            <summary>A <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Una voce sola.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Parti che servono di rado: dettagli, opzioni, note.</li>
+        <li>Elenchi lunghi divisi per argomento.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per ciò che serve sempre: sta nella pagina.</li>
+        <li>Per andare a un’altra pagina: la riga che si tocca.</li>
+        <li>Per cambiare vista: le linguette.</li>
+        <li>Per le azioni su un oggetto: il menu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>sezione</dt><dd>il <code>details</code>: da solo ha la sua superficie, in una <code>card</code> è una riga</dd></div>
+        <div><dt>summary</dt><dd>il titolo che si tocca; dentro non ci vanno altri comandi. Un titolo con <code>strong</code> o <code>em</code> va tutto in uno <code>span</code> o in un <code>h3</code></dd></div>
+        <div><dt>h2, h3</dt><dd>il titolo, se conta fra i titoli della pagina</dd></div>
+        <div><dt>small</dt><dd>il conto o lo stato, dopo il titolo</dd></div>
+        <div><dt>chev</dt><dd>la freccia, scritta nel <code>summary</code>: senza, non si vede che si apre</dd></div>
+        <div><dt>sezione-c</dt><dd>il contenuto</dd></div>
+        <div><dt>name</dt><dd>uguale su più sezioni: una sola aperta. Con <code>pindot.js</code> il titolo toccato resta sullo schermo</dd></div>
+        <div><dt>open</dt><dd>aperta già all’arrivo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;details class="sezione"&gt;
+  &lt;summary&gt;Documenti &lt;small&gt;12&lt;/small&gt;
+    &lt;svg class="ic ic-media chev" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-down"/&gt;&lt;/svg&gt;&lt;/summary&gt;
+  &lt;div class="sezione-c"&gt;&lt;p&gt;Statuto, verbali e bilanci.&lt;/p&gt;&lt;/div&gt;
+&lt;/details&gt;
+
+&lt;div class="card"&gt;
+  &lt;details class="sezione" name="sede" open&gt;
+    &lt;summary&gt;&lt;h3&gt;Orari&lt;/h3&gt;
+      &lt;svg class="ic ic-media chev" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-down"/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class="sezione-c"&gt;&lt;p&gt;Lunedì dalle 18 alle 20.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class="sezione" name="sede"&gt;
+    &lt;summary&gt;&lt;h3&gt;Indirizzo&lt;/h3&gt;
+      &lt;svg class="ic ic-media chev" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-down"/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class="sezione-c"&gt;&lt;p&gt;Via Roma 12.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab arriva al titolo, Invio e Spazio aprono e chiudono.</li>
+        <li>Il lettore di schermo dice il titolo, il conto e se è aperta o chiusa.</li>
+        <li>Chiusa, ciò che sta dentro non si raggiunge con Tab.</li>
+        <li>Alcuni lettori di schermo non contano fra i titoli un <code>h3</code> scritto nel <code>summary</code>.</li>
+        <li>Un campo obbligatorio dentro una sezione vuole <code>data-errori</code> sul modulo: senza, il browser non dice dov’è.</li>
+        <li>Tutto si apre e si chiude anche senza JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

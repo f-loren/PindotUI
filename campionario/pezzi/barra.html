@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Barra galleggiante · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Barra galleggiante</h1>
+    <p>In cima alla schermata: dove si è, come si torna indietro e i comandi.</p>
+  </header>
+
+  <section class="cam-sez" id="esempi">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Sul telefono i comandi stanno in basso; su uno schermo medio a destra; su uno largo al centro. Ogni riquadro fa da finestra: si può scorrere.</p>
+      <div class="cam-ruolo">
+        <strong>Con Indietro</strong>
+        <span class="cam-nota">Indietro e nome in una pillola; i comandi in un’altra.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: con indietro" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Soci</span></a></div>
+              <div class="acts">
+              <button type="button" class="btn pri">Nuovo socio</button>
+              <button type="button" class="btn ib" aria-label="Cerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Senza Indietro</strong>
+        <span class="cam-nota">La prima schermata: solo il nome.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: senza indietro" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><div class="bar-l"><span class="bar-title">Circolo</span></div></div>
+              <div class="acts">
+              <button type="button" class="btn pri"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#plus"/></svg>Nuova attività</button>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con il comando Home</strong>
+        <span class="cam-nota">Quando Indietro non porta già alla Home.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: con il comando home" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Scheda del socio</span></a><a class="bar-home" href="#esempi" aria-label="Home"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg></a></div>
+              <div class="acts">
+              <button type="button" class="btn">Modifica</button>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Nome lunghissimo</strong>
+        <span class="cam-nota">Finisce con i puntini solo quando non ci sta. Per intero lo legge il lettore di schermo, e si vede col mouse sopra.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: nome lunghissimo" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Assemblea straordinaria del coordinamento interprovinciale delle associazioni di volontariato</span></a></div>
+              <div class="acts">
+              <button type="button" class="btn pri">Iscrivi</button>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Cinque comandi</strong>
+        <span class="cam-nota">Se non stanno su una riga vanno a capo.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: cinque comandi" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Iscrizioni</span></a></div>
+              <div class="acts">
+              <button type="button" class="btn pri">Nuovo socio</button>
+              <button type="button" class="btn">Scarica</button>
+              <button type="button" class="btn">Promemoria</button>
+              <button type="button" class="btn ib" aria-label="Cerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+              <button type="button" class="btn ib pericolo" aria-label="Elimina"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></button>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Tre comandi con la parola</strong>
+        <span class="cam-nota">Sul telefono lasciano l’icona, per stare su una riga. La conferma compare accanto e niente si sposta.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: tre comandi con la parola" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Timer</span></a></div>
+              <div class="acts">
+              <button type="button" class="btn"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pause"/></svg>Pausa</button>
+              <button type="button" class="btn"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-right"/></svg>Salta fase</button>
+              <button type="button" class="btn" data-conferma="Sì, termina"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg>Termina</button>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Sviluppo, 9 minuti</div>
+            <div class="cam-finestra-riga">Arresto, 1 minuto</div>
+            <div class="cam-finestra-riga">Fissaggio, 5 minuti</div>
+            <div class="cam-finestra-riga">Lavaggio, 10 minuti</div>
+            <div class="cam-finestra-riga">Imbibente, 1 minuto</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Passi</strong>
+        <span class="cam-nota">Il numero in un tondo. In corso col contorno scuro, fatto con la spunta, non ancora raggiungibile attenuato.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: passi" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Nuova iscrizione</span></a></div>
+              <div class="acts">
+              <a class="btn passo" href="#esempi"><b><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg><span class="sr">fatto</span></b>Dati</a>
+              <a class="btn passo" href="#esempi" aria-current="step"><b>2</b>Verifica</a>
+              <span class="btn passo" role="link" aria-disabled="true" tabindex="0"><b>3</b>Invio</span>
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con lo stato</strong>
+        <span class="cam-nota">Informazioni a destra: non si nasconde mai. Sul telefono resta in alto, i comandi scendono.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: con lo stato" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Nuova iscrizione</span></a></div>
+              <div class="acts">
+              <a class="btn passo" href="#esempi" aria-current="step"><b>1</b>Dati</a>
+              <span class="btn passo" role="link" aria-disabled="true" tabindex="0"><b>2</b>Invio</span>
+              <button type="button" class="btn pri">Invia<svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#arrow-right"/></svg></button>
+              </div>
+              <div class="bar-stato"><span><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg>Salvato</span><span class="av tinta-azzurro" role="img" aria-label="Ada Neri">AN</span></div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Stato senza comandi</strong>
+        <span class="cam-nota">Nome lungo: cede coi puntini.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: stato senza comandi" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Assemblea straordinaria del coordinamento provinciale</span></a></div>
+              <div class="bar-stato"><span><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg>Salvato</span><span class="av tinta-azzurro" role="img" aria-label="Ada Neri">AN</span></div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Nessun comando</strong>
+        <span class="cam-nota">La seconda pillola non c’è.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: nessun comando" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Informazioni</span></a></div>
+              <div class="acts">
+              </div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>In cima a ogni schermata, una volta sola.</li>
+        <li>Per i comandi che riguardano tutta la schermata.</li>
+        <li>Per i passi di un lavoro in ordine, e per lo stato del salvataggio.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per il comando di una sola voce: sta nella sua riga o nella sua scheda.</li>
+        <li>Per passare fra due o tre viste: la scelta a pillola.</li>
+        <li>Per più di cinque comandi: quelli rari vanno in un menu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>bar</dt><dd>la barra: resta in cima mentre la pagina scorre</dd></div>
+        <div><dt>bar-nav</dt><dd>la parte sinistra: il nome e il comando Home</dd></div>
+        <div><dt>bar-l</dt><dd>la pillola bianca col nome</dd></div>
+        <div><dt>bar-back</dt><dd>la stessa pillola quando torna indietro</dd></div>
+        <div><dt>bar-title</dt><dd>il nome della schermata: è il suo titolo</dd></div>
+        <div><dt>bar-home</dt><dd>il tondo che porta alla Home, se serve</dd></div>
+        <div><dt>acts</dt><dd>la pillola dei comandi: dentro solo <code>btn</code>, anche in un modulo</dd></div>
+        <div><dt>passo</dt><dd>un comando che è un passo: il numero sta in <code>b</code>, quello in corso ha <code>aria-current="step"</code></dd></div>
+        <div><dt>bar-stato</dt><dd>la terza pillola, a destra: informazioni, non comandi</dd></div>
+        <div><dt>av</dt><dd>il tondo con le iniziali di chi è entrato</dd></div>
+        <div><dt>lunga</dt><dd>lo mette lo script quando il nome non ci sta coi comandi al centro</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;header class="bar"&gt;
+  &lt;div class="bar-nav"&gt;
+    &lt;a class="bar-l bar-back" href="elenco.html" title="Indietro"&gt;
+      &lt;span class="sr"&gt;Indietro, &lt;/span&gt;
+      &lt;svg class="ic ic-grande" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-left"/&gt;&lt;/svg&gt;
+      &lt;h1 class="bar-title"&gt;Soci&lt;/h1&gt;
+    &lt;/a&gt;
+    &lt;a class="bar-home" href="index.html" aria-label="Home"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#home"/&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="acts"&gt;
+    &lt;button type="button" class="btn pri"&gt;Nuovo socio&lt;/button&gt;
+    &lt;button type="button" class="btn ib" aria-label="Cerca"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#search"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;!-- passi: fatto, in corso, non ancora raggiungibile. Lo stato dopo i comandi --&gt;
+&lt;header class="bar"&gt;
+  &lt;div class="bar-nav"&gt;&lt;div class="bar-l"&gt;&lt;h1 class="bar-title"&gt;Iscrizione&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="acts"&gt;
+    &lt;a class="btn passo" href="dati.html"&gt;&lt;b&gt;&lt;svg class="ic ic-piccola" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#check"/&gt;&lt;/svg&gt;&lt;span class="sr"&gt;fatto&lt;/span&gt;&lt;/b&gt;Dati&lt;/a&gt;
+    &lt;a class="btn passo" href="verifica.html" aria-current="step"&gt;&lt;b&gt;2&lt;/b&gt;Verifica&lt;/a&gt;
+    &lt;span class="btn passo" role="link" aria-disabled="true" tabindex="0"&gt;&lt;b&gt;3&lt;/b&gt;Invio&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="bar-stato"&gt;
+    &lt;span role="status"&gt;Salvato&lt;/span&gt;
+    &lt;span class="av" role="img" aria-label="Ada Neri"&gt;AN&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;!-- senza Indietro --&gt;
+&lt;div class="bar-l"&gt;&lt;h1 class="bar-title"&gt;Circolo&lt;/h1&gt;&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab passa da Indietro a Home e poi ai comandi.</li>
+        <li>Scorrendo con Tab, il comando scelto nella pagina non finisce sotto la barra.</li>
+        <li>Il lettore di schermo dice «Indietro» e il nome della schermata, sempre per intero.</li>
+        <li>La parola «Indietro» sta in un testo nascosto e in <code>title</code>: si possono cambiare.</li>
+        <li>I comandi solo icona vogliono il nome in <code>aria-label</code>.</li>
+        <li>Del passo il lettore di schermo dice numero e nome; di quello fatto, «fatto» (parola che si può cambiare) e nome.</li>
+        <li>Il passo non ancora raggiungibile si raggiunge col Tab e risulta non disponibile.</li>
+        <li>Uno stato che cambia da solo si legge se sta in un elemento con <code>role="status"</code> già nella pagina.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

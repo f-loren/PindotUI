@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Finestra · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina" data-schermo>
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Finestra</h1>
+    <p>Un riquadro sopra la pagina, per un compito breve o una domanda.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <p class="cam-nota">Al centro sullo schermo grande, dal basso sul telefono. Qui «Salva» chiude soltanto: non manda niente.</p>
+      <div class="cam-ruolo">
+        <strong>Modulo</strong>
+        <span class="cam-nota">Chiuso con Esc conserva il testo scritto. «Annulla» lo butta.</span>
+        <p><button type="button" class="btn" data-foglio="nuovo" command="show-modal" commandfor="nuovo">Nuovo socio</button></p>
+        <dialog class="foglio" id="nuovo" aria-labelledby="nuovo-t">
+    <form method="dialog">
+      <h2 class="sh-t" id="nuovo-t">Nuovo socio</h2>
+      <div class="sh-body">
+        <div class="fld"><label class="fld-l" for="nuovo-nome">Nome</label>
+          <input class="inp" id="nuovo-nome" name="nome" type="text" autocomplete="off"></div>
+        <div class="fld"><label class="fld-l" for="nuovo-data">Data di iscrizione</label>
+          <input class="inp" id="nuovo-data" name="data" type="date"></div>
+        <div class="fld"><label class="fld-l" for="nuovo-note">Note (facoltativo)</label>
+          <textarea class="inp" id="nuovo-note" name="note" rows="3"></textarea></div>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn ib" data-chiudi command="close" commandfor="nuovo" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        <button type="submit" class="btn pri ib" aria-label="Salva"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></button>
+      </div>
+    </form>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Più alta dello schermo</strong>
+        <span class="cam-nota">Scorre solo la parte centrale. Da qui si apre una seconda finestra.</span>
+        <p><button type="button" class="btn" data-foglio="sede" command="show-modal" commandfor="sede">Modifica sede</button></p>
+        <dialog class="foglio" id="sede" aria-labelledby="sede-t">
+    <form method="dialog">
+      <h2 class="sh-t" id="sede-t">Modifica sede</h2>
+      <div class="sh-body">
+        <div class="fld"><label class="fld-l" for="sede-nome">Nome</label>
+          <input class="inp" id="sede-nome" name="nome" type="text" value="Circolo di lettura"></div>
+        <div class="fld"><label class="fld-l" for="sede-cognome">Referente</label>
+          <input class="inp" id="sede-cognome" name="cognome" type="text" value="Segreteria"></div>
+        <div class="fld"><label class="fld-l" for="sede-via">Via</label>
+          <input class="inp" id="sede-via" name="via" type="text" value="Via Roma 1"></div>
+        <div class="fld"><label class="fld-l" for="sede-cap">CAP</label>
+          <input class="inp" id="sede-cap" name="cap" type="text" value="00100"></div>
+        <div class="fld"><label class="fld-l" for="sede-citta">Città</label>
+          <input class="inp" id="sede-citta" name="citta" type="text" value="Roma"></div>
+        <div class="fld"><label class="fld-l" for="sede-tel">Telefono</label>
+          <input class="inp" id="sede-tel" name="tel" type="text" value="06 000000"></div>
+        <div class="fld"><label class="fld-l" for="sede-mail">Email</label>
+          <input class="inp" id="sede-mail" name="mail" type="text" value="segreteria@esempio.example"></div>
+        <div class="fld"><label class="fld-l" for="sede-sito">Sito</label>
+          <input class="inp" id="sede-sito" name="sito" type="text" value="esempio.example"></div>
+        <div class="fld"><label class="fld-l" for="sede-iban">IBAN</label>
+          <input class="inp" id="sede-iban" name="iban" type="text"></div>
+        <div class="fld"><label class="fld-l" for="sede-quota">Quota annuale</label>
+          <input class="inp" id="sede-quota" name="quota" type="text" value="20"></div>
+        <button type="button" class="btn" data-foglio="referente" command="show-modal" commandfor="referente">Aggiungi referente</button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn pericolo" data-conferma="Sì, elimina" data-chiudi command="close" commandfor="sede">Elimina</button>
+        <button type="button" class="btn ib" data-chiudi command="close" commandfor="sede" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        <button type="submit" class="btn pri ib" aria-label="Salva"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></button>
+      </div>
+    </form>
+        </dialog>
+        <dialog class="foglio" id="referente" aria-labelledby="referente-t">
+    <form method="dialog">
+      <h2 class="sh-t" id="referente-t">Nuovo referente</h2>
+      <div class="sh-body">
+        <div class="fld"><label class="fld-l" for="referente-nome">Nome</label>
+          <input class="inp" id="referente-nome" name="nome" type="text"></div>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn ib" data-chiudi command="close" commandfor="referente" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        <button type="submit" class="btn pri ib" aria-label="Salva"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></button>
+      </div>
+    </form>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con errore</strong>
+        <span class="cam-nota">Salvando senza compilare, l’elenco degli errori compare in cima.</span>
+        <p><button type="button" class="btn" data-foglio="quota" command="show-modal" commandfor="quota">Registra quota</button></p>
+        <dialog class="foglio" id="quota" aria-labelledby="quota-t">
+    <form method="dialog" data-errori="La quota non è stata salvata">
+      <h2 class="sh-t" id="quota-t">Registra quota</h2>
+      <div class="sh-body">
+        <div class="fld"><label class="fld-l" for="quota-socio">Socio</label>
+          <input class="inp" id="quota-socio" name="socio" type="text" required></div>
+        <div class="fld"><label class="fld-l" for="quota-importo">Importo in euro</label>
+          <input class="inp" id="quota-importo" name="importo" type="text" required inputmode="decimal"></div>
+        <div class="fld"><label class="fld-l" for="quota-giorno">Data</label>
+          <input class="inp" id="quota-giorno" name="giorno" type="date" required></div>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn ib" data-chiudi command="close" commandfor="quota" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        <button type="submit" class="btn pri ib" aria-label="Salva"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></button>
+      </div>
+    </form>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Solo testo</strong>
+        <span class="cam-nota">Non c’è niente da perdere: si chiude anche toccando fuori.</span>
+        <p><button type="button" class="btn" data-foglio="orari" command="show-modal" commandfor="orari">Orari della sede</button></p>
+        <dialog class="foglio" id="orari" aria-labelledby="orari-t">
+      <h2 class="sh-t" id="orari-t">Orari della sede</h2>
+      <div class="sh-body">
+        <p>Martedì e giovedì dalle 18 alle 20.</p>
+        <p>Il primo sabato del mese dalle 10 alle 12.</p>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn" data-chiudi command="close" commandfor="orari">Chiudi</button>
+      </div>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Conferma</strong>
+        <span class="cam-nota">Per ciò che non si può annullare. Il fuoco parte da «Annulla».</span>
+        <p><button type="button" class="btn pericolo" data-foglio="elimina" command="show-modal" commandfor="elimina">Elimina verbale</button></p>
+        <dialog class="foglio" id="elimina" aria-labelledby="elimina-t" role="alertdialog" aria-describedby="elimina-d">
+    <form method="dialog">
+      <h2 class="sh-t" id="elimina-t">Eliminare il verbale?</h2>
+      <div class="sh-body">
+        <p id="elimina-d">Il verbale di dicembre viene cancellato. Non si può recuperare.</p>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn" data-chiudi command="close" commandfor="elimina" autofocus>Annulla</button>
+        <button type="submit" class="btn pericolo">Elimina</button>
+      </div>
+    </form>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Larga</strong>
+        <span class="cam-nota">Su uno schermo grande è più larga. Sul telefono è uguale alle altre.</span>
+        <p><button type="button" class="btn" data-foglio="regole" command="show-modal" commandfor="regole">Regolamento</button></p>
+        <dialog class="foglio largo" id="regole" aria-labelledby="regole-t">
+      <h2 class="sh-t" id="regole-t">Regolamento della sede</h2>
+      <div class="sh-body">
+        <p>Le chiavi si ritirano in segreteria e si riportano entro la sera.</p>
+        <p>Chi prenota la sala la lascia in ordine e chiude le finestre.</p>
+        <p>Il materiale in prestito si segna sul registro all’ingresso.</p>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn" data-chiudi command="close" commandfor="regole">Chiudi</button>
+      </div>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Testi lunghissimi</strong>
+        <span class="cam-nota">Titolo, parole e numeri che non finiscono.</span>
+        <p><button type="button" class="btn" data-foglio="lunghi" command="show-modal" commandfor="lunghi">Testi lunghi</button></p>
+        <dialog class="foglio" id="lunghi" aria-labelledby="lunghi-t">
+    <form method="dialog">
+      <h2 class="sh-t" id="lunghi-t">Rinnovo dell’iscrizione annuale al coordinamento interprovinciale delle associazioni di volontariato Precipitevolissimevolmenteprecipitevolissimevolmente</h2>
+      <div class="sh-body">
+        <p>PrecipitevolissimevolmenteprecipitevolissimevolmentePrecipitevolissimevolmenteprecipitevolissimevolmente</p>
+        <p>1.284.567.890.123.456.789,45&nbsp;€</p>
+        <div class="fld"><label class="fld-l" for="lunghi-nome">Nome per esteso Precipitevolissimevolmenteprecipitevolissimevolmente</label>
+          <input class="inp" id="lunghi-nome" name="nome" type="text" value="PrecipitevolissimevolmenteprecipitevolissimevolmentePrecipitevolissimevolmenteprecipitevolissimevolmente"></div>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn ib" data-chiudi command="close" commandfor="lunghi" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        <button type="submit" class="btn pri">Salva e manda la richiesta al coordinamento interprovinciale</button>
+      </div>
+    </form>
+        </dialog>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Un modulo breve: aggiungere o cambiare una cosa.</li>
+        <li>Una conferma, prima di ciò che non si può annullare.</li>
+        <li>Un testo da leggere senza lasciare la pagina.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un esito («Salvato»): l’avviso breve.</li>
+        <li>Per ciò che si può annullare con ↶: niente conferma.</li>
+        <li>Per un elenco di azioni su una riga: il menu.</li>
+        <li>Per un modulo lungo a più parti: una pagina sua.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>foglio</dt><dd>la finestra, su un <code>dialog</code>. Se si apre da fuori, sta fuori da pannelli di linguette e sezioni che si aprono</dd></div>
+        <div><dt>largo</dt><dd>più larga sullo schermo grande</dd></div>
+        <div><dt>sh-t, sh-body, sh-foot</dt><dd>titolo, contenuto che scorre, comandi</dd></div>
+        <div><dt>data-foglio</dt><dd>il pulsante che la apre; con <code>command</code> si apre anche senza JavaScript</dd></div>
+        <div><dt>data-chiudi</dt><dd>«Annulla»: chiude e rimette i valori salvati</dd></div>
+        <div><dt>data-aperto</dt><dd>aperta appena la pagina si carica, per esempio dopo un errore</dd></div>
+        <div><dt>role="alertdialog"</dt><dd>una conferma</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;button type="button" class="btn" data-foglio="socio"
+  command="show-modal" commandfor="socio"&gt;Nuovo socio&lt;/button&gt;
+
+&lt;dialog class="foglio" id="socio" aria-labelledby="socio-t"&gt;
+  &lt;form method="post" data-errori="Il socio non è stato salvato"&gt;
+    &lt;h2 class="sh-t" id="socio-t"&gt;Nuovo socio&lt;/h2&gt;
+    &lt;div class="sh-body"&gt;
+      &lt;div class="fld"&gt;
+        &lt;label class="fld-l" for="socio-nome"&gt;Nome&lt;/label&gt;
+        &lt;input class="inp" id="socio-nome" name="nome" required&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sh-foot"&gt;
+      &lt;button type="button" class="btn ib" data-chiudi
+        command="close" commandfor="socio" aria-label="Annulla"&gt;
+        &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#x"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button type="submit" class="btn pri ib" aria-label="Salva"&gt;
+        &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#check"/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;button type="button" class="btn pericolo" data-foglio="via"
+  command="show-modal" commandfor="via"&gt;Elimina verbale&lt;/button&gt;
+
+&lt;dialog class="foglio" id="via" role="alertdialog"
+  aria-labelledby="via-t" aria-describedby="via-d"&gt;
+  &lt;form method="post"&gt;
+    &lt;h2 class="sh-t" id="via-t"&gt;Eliminare il verbale?&lt;/h2&gt;
+    &lt;div class="sh-body"&gt;
+      &lt;p id="via-d"&gt;Non si può recuperare.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="sh-foot"&gt;
+      &lt;button type="button" class="btn" data-chiudi
+        command="close" commandfor="via" autofocus&gt;Annulla&lt;/button&gt;
+      &lt;button type="submit" class="btn pericolo"&gt;Elimina&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Aprendola con la tastiera o il mouse il fuoco va al primo campo; col dito alla finestra, senza aprire la tastiera.</li>
+        <li>Tab gira dentro la finestra. La pagina sotto non risponde.</li>
+        <li>Esc, e Indietro su Android, la chiudono. Il testo scritto resta.</li>
+        <li>Alla chiusura il fuoco torna al comando che l’ha aperta.</li>
+        <li>Il lettore di schermo dice il titolo; in una conferma anche la domanda.</li>
+        <li>I nomi «Annulla» e «Salva» si cambiano in <code>aria-label</code>.</li>
+        <li>Senza JavaScript si apre e si chiude; «Annulla» però non rimette i valori.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>
