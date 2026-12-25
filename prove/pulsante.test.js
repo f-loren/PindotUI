@@ -719,7 +719,8 @@ test("colori delle varianti: a riposo, sopra, premuto; dopo un tocco torna quell
   const mouse = await dito.page.evaluate(() => matchMedia("(hover:hover) and (pointer:fine)").matches);
   for (const sel of Object.keys(riposo)) {
     await dito.page.locator(sel).tap();
-    await dopo(dito.page);
+    await dito.page.waitForFunction((s) => !document.querySelector(s).matches(":active"), sel);
+    await dito.page.locator(sel).evaluate((e) => Promise.allSettled(e.getAnimations().map((a) => a.finished)));
     assert.deepEqual(await stile(dito.page, sel, ["backgroundColor", "color"]), mouse ? [sopra[sel], riposo[sel][1]] : riposo[sel], `${sel}: il passaggio resta attaccato al dito`);
   }
   await dito.contesto.close();
@@ -970,4 +971,16 @@ test("role=radio con aria-checked=true ha l'aspetto di aria-pressed=true: da sol
     assert.notDeepEqual(await di("solo-r"), await di("liscio"));
     await contesto.close();
   }
+});
+
+test("disarma() non cancella un annuncio aria-live diverso da quello della conferma", async () => {
+  const { page, contesto } = await banco(misure(1440), '<button type="button" class="btn" id="del" data-conferma="Sicuro?">Elimina</button>');
+  await page.locator("#del").click();
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.avviso("Esportazione finita"));
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator("[aria-live]").textContent(), "Esportazione finita");
+  await page.evaluate(() => window.pindot.disarma());
+  assert.equal(await page.locator("[aria-live]").textContent(), "Esportazione finita");
+  await contesto.close();
 });

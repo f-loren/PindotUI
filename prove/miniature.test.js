@@ -49,7 +49,8 @@ test("col mouse: il clic sceglie solo quella, Ctrl e ⌘ aggiungono o tolgono, �
   assert.deepEqual(await gesti(page), ["b0", "b2"]);
   await b(2).click();
   assert.deepEqual(await gesti(page), [], "nessun cambio, nessun evento");
-  await b(4).click({ modifiers: ["Control"] });
+  const modCtrl = process.platform === "darwin" ? "Meta" : "Control";
+  await b(4).click({ modifiers: [modCtrl] });
   await b(2).click({ modifiers: ["Meta"] });
   assert.equal(await scelte(page), "b4");
   await b(1).click({ modifiers: ["Shift"] });
@@ -62,6 +63,18 @@ test("col mouse: il clic sceglie solo quella, Ctrl e ⌘ aggiungono o tolgono, �
   await b(8).click();
   assert.equal(await scelte(page), "b8");
   assert.equal(await detto(page), "1 scelta");
+  if (process.platform === "darwin") {
+    await b(4).evaluate((el) => {
+      el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "mouse" }));
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true, detail: 1 }));
+    });
+    assert.equal(await scelte(page), "b4 b8", "ctrlKey aggiunge");
+    await b(4).evaluate((el) => {
+      el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "mouse" }));
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true, detail: 1 }));
+    });
+    assert.equal(await scelte(page), "b8", "ctrlKey toglie");
+  }
   await page.locator("#b30").click();
   assert.equal(await page.locator("#b30").getAttribute("aria-pressed"), "false", "senza data-scelta decide l'app");
   await page.locator("#a0").click();
@@ -133,7 +146,7 @@ test("tastiera: Spazio e Invio, frecce secondo la griglia vera, ⌘A e Ctrl+A, E
 test("con la casella: stessi gesti, il modulo la invia, Invio non lo invia, reset torna com'era", async () => {
   const { page, contesto } = await banco();
   await page.locator("#l0").click();
-  await page.locator("#l3").click({ modifiers: ["Control"] });
+  await page.locator("#l3").click({ modifiers: [process.platform === "darwin" ? "Meta" : "Control"] });
   assert.equal(await spuntate(page), "0 3");
   await page.locator("#l1").click();
   assert.equal(await spuntate(page), "1");
@@ -266,5 +279,19 @@ test("con la casella: dopo il clic del mouse Ctrl+A, Esc e frecce valgono, senza
   await page.keyboard.press("Space");
   await page.keyboard.press("Enter");
   assert.equal(await spuntate(page), "");
+  await contesto.close();
+});
+
+test("taglio: in contenitore più stretto di --mini-lato + --spazio-6 segue l'altezza della miniatura", async () => {
+  const { page, contesto } = await banco();
+  const r = await page.evaluate(() => {
+    document.body.innerHTML = '<div style="width:140px"><div class="miniature in-fila" style="--mini-lato:160px">' +
+      `<button type="button" class="miniatura" aria-pressed="false">${document.querySelector(".miniatura")?.innerHTML || ""}</button>` +
+      '<button type="button" class="taglio" aria-pressed="true" aria-label="Taglio"></button></div></div>';
+    const img = document.querySelector(".miniatura img");
+    const tag = document.querySelector(".taglio");
+    return [Math.round(img.getBoundingClientRect().height), Math.round(tag.getBoundingClientRect().height)];
+  });
+  assert.equal(r[0], r[1]);
   await contesto.close();
 });

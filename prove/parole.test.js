@@ -59,8 +59,8 @@ test("incollare «a, b, c» ne fa tre; Backspace a campo vuoto e «Togli» ne to
   const { page, contesto } = await banco(misure(1440, { permissions: ["clipboard-read", "clipboard-write"] }));
   const p = page.locator("#p");
   await page.evaluate(() => navigator.clipboard.writeText("alba, molo, vela"));
-  await p.focus();
-  await page.keyboard.press("Control+v");
+  await page.locator("#p").focus();
+  await page.keyboard.press("ControlOrMeta+v");
   assert.deepEqual(await pillole(page), ["porto", "sera", "alba", "molo", "vela"]);
   assert.equal(await p.evaluate((e) => Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").get.call(e)), "");
   await cambi(page);
@@ -172,6 +172,7 @@ test("obbligatorio: i soli spazi non valgono, e required cambiato dall'app vale"
   const ob = page.locator("#ob");
   await ob.pressSequentially("   ");
   await ob.press("Enter");
+  await page.locator("#o .fld .err").waitFor({ timeout: 3000 });
   assert.deepEqual(await inviati(page), []);
   assert.equal(await ob.getAttribute("aria-invalid"), "true");
   await ob.pressSequentially("mare");
@@ -245,5 +246,20 @@ test("tornando con Indietro ci sono le parole di prima, e il reset riparte da qu
   await page.locator("[type=reset]").click();
   await page.waitForTimeout(50);
   assert.equal(await page.locator("#p").evaluate((e) => e.value), "porto, sera");
+  await contesto.close();
+});
+
+test("nodo data-parole rimosso nello stesso giro: nessun errore e il campo accanto si monta", async () => {
+  const { page, contesto, errori } = await banco();
+  const montato = await page.evaluate(async () => {
+    const a = document.createElement("input"); a.dataset.parole = "";
+    const b = document.createElement("input"); b.dataset.parole = ""; b.id = "vicino"; b.value = "alfa, beta";
+    document.body.append(a, b);
+    a.remove();
+    await new Promise((ok) => setTimeout(ok, 50));
+    return [...document.querySelectorAll(".parole:has(>#vicino) > .pill")].map((p) => p.textContent);
+  });
+  assert.deepEqual(montato, ["alfa", "beta"]);
+  assert.deepEqual(errori, []);
   await contesto.close();
 });

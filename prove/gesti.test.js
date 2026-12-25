@@ -1444,3 +1444,47 @@ test("campionario: un filtro dell'esempio ricarica la pagina e il posto resta", 
   assert.deepEqual(errori, []);
   await contesto.close();
 });
+
+test("gesti.invia: POST e DELETE sullo stesso URL senza corpo mandano X-Gettone diversi", async () => {
+  const { page, contesto } = await apri("/banco", misure(1440));
+  const visti = [];
+  await page.route("**/salva", (r) => {
+    visti.push([r.request().method(), r.request().headers()["x-gettone"]]);
+    r.fulfill({ status: 500, body: "errore" });
+  });
+  await page.evaluate(async () => {
+    await window.gesti.invia("/salva", { method: "POST" });
+    await window.gesti.invia("/salva", { method: "DELETE" });
+    await window.gesti.invia("/salva", { method: "POST" });
+  });
+  assert.equal(visti.length, 3);
+  assert.ok(visti[0][1] && visti[1][1] && visti[0][1] !== visti[1][1], `${visti[0][1]} vs ${visti[1][1]}`);
+  assert.equal(visti[2][1], visti[0][1], "stesso metodo e URL riusa il gettone dopo 500");
+  await contesto.close();
+});
+
+test("gettone: due campi data-cambia omonimi (RadioNodeList) si ignorano; select sensibile genera gettone nuovo", async () => {
+  const { page, contesto } = await apri("/banco", misure(1440), { attributi: "data-gettone" });
+  await page.evaluate(() => {
+    const f = document.getElementById("f");
+    for (const v of ["1", "2"]) f.insertAdjacentHTML("beforeend", `<input type="hidden" name="csrf" value="${v}" data-cambia>`);
+  });
+  await perso(page, contesto, "Anna");
+  const primo = await sospeso(page);
+  await page.evaluate(() => {
+    const f = document.getElementById("f");
+    for (const v of ["3", "4"]) f.insertAdjacentHTML("beforeend", `<input type="hidden" name="csrf" value="${v}" data-cambia>`);
+  });
+  stato.ricevuti = [];
+  await invii(page, "Anna");
+  assert.deepEqual(gettoni(), [primo], "due data-cambia omonimi non cambiano l'impronta");
+
+  await page.goto(base + "/banco");
+  await page.evaluate(() => {
+    document.getElementById("f").insertAdjacentHTML("beforeend", '<select name="scad" autocomplete="cc-exp"><option selected>12/28</option></select>');
+  });
+  await perso(page, contesto, "Anna");
+  const senzaSegreto = await page.evaluate(() => sessionStorage.getItem("pindot-gettoni"));
+  assert.equal(senzaSegreto, null, "select autocomplete=cc-exp non salva l'impronta");
+  await contesto.close();
+});

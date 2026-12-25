@@ -251,7 +251,11 @@ test("con ctrl, cmd, maiusc, alt o col tasto centrale il collegamento resta del 
     window.presi = [];
     window.addEventListener("click", (e) => { window.presi.push(e.defaultPrevented); e.preventDefault(); }); // e non si apre niente
   });
-  for (const m of ["Control", "Meta", "Shift", "Alt"]) await tab(page, "Quote").click({ modifiers: [m] });
+  const mods = process.platform === "darwin" ? ["Meta", "Shift", "Alt"] : ["Control", "Meta", "Shift", "Alt"];
+  for (const m of mods) await tab(page, "Quote").click({ modifiers: [m] });
+  if (process.platform === "darwin") {
+    await tab(page, "Quote").evaluate((a) => a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true })));
+  }
   await tab(page, "Quote").click({ button: "middle" });
   assert.deepEqual(await page.evaluate(() => window.presi), [false, false, false, false]);
   assert.deepEqual([await aperte(page), (await dove(page))[0]], [["p1"], ""]);
@@ -623,4 +627,22 @@ test("Indietro non ruba il fuoco a chi stava altrove", async () => {
     assert.deepEqual(await aperte(page), ["p1"]);
     await fine();
   }
+});
+
+test("collegamenti spenti, in attesa, con conferma o annullati dall'app non aprono il pannello", async () => {
+  const html = SEMPLICE +
+    '<a class="btn" id="spento" href="#p2" aria-disabled="true">Spento</a>' +
+    '<a class="btn" id="attesa" href="#p2" aria-busy="true">Attesa</a>' +
+    '<a class="btn" id="conferma" href="#p2" data-conferma="Sicuro?">Conferma</a>' +
+    '<a class="btn" id="bloccato" href="#p2">Bloccato</a>';
+  const { page, fine } = await banco(html);
+  await page.evaluate(() => document.getElementById("bloccato").addEventListener("click", (e) => e.preventDefault()));
+  for (const id of ["spento", "attesa", "bloccato", "conferma"]) {
+    await page.locator(`#${id}`).click({ force: true });
+    assert.deepEqual(await aperte(page), ["p1"], id);
+  }
+  await page.waitForTimeout(550);
+  await page.locator("#conferma").click();
+  assert.deepEqual(await aperte(page), ["p2"], "secondo clic sulla conferma");
+  await fine();
 });

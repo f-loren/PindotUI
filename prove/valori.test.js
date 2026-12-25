@@ -64,3 +64,13 @@ test("ogni var(--x) usata è definita", () => {
     assert.deepEqual(testi.flatMap(([f, t]) => [...t.matchAll(/var\(\s*(--[\w-]+)/g)].filter((m) => !note.has(m[1])).map((m) => `${f}: ${m[1]}`)), []);
   }
 });
+
+test("misura.py --severo ignora i commenti CSS anche su più righe", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "misura-comm-"));
+  try {
+    fs.writeFileSync(path.join(dir, "esempio.css"), "/* height: 37px;\n   background: #ff0000; !important\n   @media (max-width: 666px) {} */\n.a { color: var(--inchiostro); }\n");
+    python("strumenti/misura.py", dir, "--token", "tokens.json", "--severo", "--json");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

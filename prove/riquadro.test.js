@@ -601,3 +601,50 @@ test("360 px: nei riquadri aperti del campionario i bersagli sono da 44 px", asy
   }
   await contesto.close();
 });
+
+test("senza Popover (iOS 16): il clic su un errore verso un campo nel riquadro non dà errori", async () => {
+  const { page, contesto, errori } = await apri(amb.browser, amb.url(PAGINA), {
+    ...misure(390),
+    prima: (ctx) => ctx.addInitScript(() => {
+      for (const n of ["showPopover", "hidePopover", "togglePopover", "popover"]) delete HTMLElement.prototype[n];
+      for (const C of [Element, Document]) for (const n of ["matches", "closest", "querySelector", "querySelectorAll"]) {
+        const nat = C.prototype[n];
+        if (nat) C.prototype[n] = function (s) {
+          if (String(s).includes(":popover-open")) throw new DOMException(`'${s}' is not a valid selector.`, "SyntaxError");
+          return nat.call(this, s);
+        };
+      }
+    }),
+  });
+  await page.evaluate(() => {
+    document.body.innerHTML = '<form data-errori><div class="err blocco"><a id="go" href="#in-riq">Manca</a></div>' +
+      '<button type="button" popovertarget="rx">Apri</button>' +
+      '<div class="riquadro" id="rx" popover><input id="in-riq" required></div></form>';
+  });
+  await page.locator("#go").click();
+  await page.waitForTimeout(50);
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});
+
+test("doppio tocco su Chiudi del riquadro non attiva ciò che sta sotto", async () => {
+  const { page, contesto, errori } = await vai(390);
+  await page.evaluate(() => {
+    document.body.innerHTML = '<button type="button" class="btn" id="apri" popovertarget="rq" style="position:fixed;top:10px;left:10px">Apri</button>' +
+      '<button type="button" class="btn" id="sotto" style="position:fixed;top:80px;left:10px;width:200px;height:120px">Sotto</button>' +
+      '<div class="riquadro" id="rq" popover><button type="button" class="btn" id="chiudi-rq" popovertarget="rq" popovertargetaction="hide">Chiudi</button></div>';
+    window.sottoClic = 0;
+    document.getElementById("sotto").addEventListener("click", () => window.sottoClic++);
+  });
+  await page.locator("#apri").tap();
+  await fermo(page);
+  const box = await page.locator("#chiudi-rq").boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.touchscreen.tap(x, y);
+  await page.waitForTimeout(100);
+  await page.touchscreen.tap(x, y);
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => window.sottoClic), 0);
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});

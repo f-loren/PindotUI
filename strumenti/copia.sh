@@ -10,7 +10,11 @@ errore() { printf '%s\n' "$@" >&2; exit 1; }
 
 # tutto ciò che non è una cartella, con percorsi relativi e in ordine stabile; .DS_Store e ._* li crea il Mac (i secondi sui dischi exFAT)
 elenco() { (cd -- "$1" && find . ! -type d ! -name .DS_Store ! -name '._*' ! -path ./IMPRONTE | sed 's|^\./||' | sort); }
-impronte() { elenco "$1" | while IFS= read -r f; do (cd -- "$1" && shasum -a 256 -- "$f") || exit 1; done; }
+sha256() {
+  if command -v shasum >/dev/null 2>&1; then shasum -a 256 -- "$1"
+  else sha256sum -- "$1"; fi
+}
+impronte() { elenco "$1" | while IFS= read -r f; do (cd -- "$1" && sha256 "$f") || exit 1; done; }
 
 [ $# -eq 1 ] && [ -d "$1" ] || errore "Uso: strumenti/copia.sh <cartella dell'app>" \
   "La cartella deve esistere: la libreria viene copiata in <cartella>/pindot."

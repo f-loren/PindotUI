@@ -1,4 +1,14 @@
-2026.12.9
+2026.12.10
+
+2026.12.10
+- Corretto: il doppio tocco sul pulsante Chiudi di un riquadro non attiva più ciò che sta sotto.
+- Corretto: su Safari 16 senza Popover, l'etichetta di un pulsante solo icona resta visibile dentro una finestra modale e il clic su un errore verso un campo nel riquadro non genera errori.
+- Corretto: disarma() non cancella annunci aria-live di altri avvisi; i nomi dei campi negli errori leggono anche aria-labelledby.
+- Corretto: la misura della barra considera la prima barra visibile, non aggiunge lunga a bar fissa da 760 px in su e filtra le mutazioni non pertinenti.
+- Corretto: showModal() non lascia attributi o scrollbarGutter sporchi se fallisce e delega al nativo sui dialog staccati; il menu gestisce getSelection() nullo; data-parole ignora nodi rimossi nello stesso giro.
+- Corretto: i collegamenti ad ancore verso i pannelli delle linguette rispettano aria-disabled, aria-busy, data-conferma e preventDefault() dell'app, anche se l'ascoltatore rimuove il collegamento.
+- Corretto: in gesti.js il gettone distingue il metodo HTTP (es. POST e DELETE sullo stesso indirizzo), riconosce select e textarea sensibili e gestisce gruppi di campi data-cambia omonimi.
+- Corretto: in miniature in-fila il segno di taglio segue l'altezza della foto anche in contenitori stretti.
 
 2026.12.9
 - Aggiunto: miniature, griglia di foto con la scelta (mouse, dito e tastiera con data-scelta; casella, collegamento o invio anche senza script). Togli la griglia, la spunta e i gesti di scelta dell'app.

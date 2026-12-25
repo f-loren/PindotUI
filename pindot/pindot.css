@@ -186,7 +186,7 @@
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
-[hidden]{display:none !important} /* nasconde [hidden] anche sopra display flex o grid */
+[hidden]{display:none !important} /* ui-ok: nasconde [hidden] anche sopra display flex o grid */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--tela);overscroll-behavior-y:none} /* niente «tira per ricaricare» di Android */
 body{margin:0;min-height:100dvh;display:flow-root; /* flow-root: il margine alto della barra resta dentro, se no la pagina scorre di quello */
   background:var(--tela) radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) var(--spazio-3) var(--spazio-3)/var(--spazio-6) var(--spazio-6);
@@ -1400,7 +1400,7 @@ html:not(:has(.bar)) .pannello{--sopra:var(--spazio-3)} /* senza barra sta in ci
    così resta con lei quando la riga va a capo, e accendendosi non sposta niente */
 .miniature.in-fila{display:flex;flex-wrap:wrap;column-gap:0;padding-inline-end:var(--spazio-3);container-type:inline-size}
 .in-fila .miniatura{flex:none;width:var(--mini-lato);max-width:calc(100% - var(--spazio-6));margin-inline-end:var(--spazio-6)}
-.taglio{--largo:var(--spazio-6);appearance:none;-webkit-appearance:none;position:relative;z-index:var(--livello-fisso);flex:none;width:var(--largo);height:calc(var(--mini-lato) / (var(--mini-forma)));
+.taglio{--largo:var(--spazio-6);appearance:none;-webkit-appearance:none;position:relative;z-index:var(--livello-fisso);flex:none;width:var(--largo);height:calc(min(var(--mini-lato),100cqi - var(--spazio-6)) / (var(--mini-forma)));
   margin-block:0;margin-inline:calc((var(--spazio-6) + var(--largo)) / -2) calc((var(--spazio-6) - var(--largo)) / 2);padding:0;border:0;border-radius:var(--segno-angolo);background:none;cursor:pointer;touch-action:manipulation}
 .taglio::before{content:"";position:absolute;inset:0 auto 0 50%;width:0;margin-left:-1px;border-left:2px solid var(--bordo-controllo);border-radius:var(--segno-angolo);opacity:0;transition:opacity var(--durata-rapida) ease}
 .taglio:focus-visible::before{opacity:1}

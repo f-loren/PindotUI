@@ -4,7 +4,7 @@
 //      [--scene 390,1440,...] [--dati nome=http://127.0.0.1:8081] [--token docs/tokens.json] [--salta REGEX] [--max 100] [--out cartella]
 // Serve Playwright (require('playwright')).
 const fs = require('fs'), path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.PW || 'playwright');
 
 const SCENE = {
   '390': { w: 390, h: 844, tocco: true },

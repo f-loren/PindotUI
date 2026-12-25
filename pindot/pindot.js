@@ -57,7 +57,7 @@
     // lontano dal clic di prima il gesto è un altro: il suo primo clic si è perso, perché l'app ha riscritto il comando alla pressione
     if (ultimo && Math.hypot(e.clientX - ultimo.x, e.clientY - ultimo.y) >= DOPPIO_PX) ultimo = null;
     e.pindotDoppio = e.detail > 1 || tipo !== "mouse" && !!ultimo && e.timeStamp - ultimo.t < DOPPIO_MS;
-    var dove = e.target.closest && e.target.closest("dialog,.toast,.bar"), comando = e.target.closest && e.target.closest(COMANDI);
+    var dove = e.target.closest && e.target.closest("dialog,.toast,.bar,.riquadro"), comando = e.target.closest && e.target.closest(COMANDI);
     var barra = !!dove && dove.matches(".bar"), altrove = false, nome = comando && nomeComando(comando), cera = new Map();
     if (barra) dove = "barra";
     if (e.pindotDoppio && ultimo) {
@@ -95,10 +95,10 @@
     e.setAttribute("aria-hidden", "true");
     e.textContent = testo;
     if (e.showPopover) e.popover = "manual"; // nel livello più alto: si vede anche sopra una finestra aperta
-    document.body.appendChild(e);
+    ((!e.showPopover && window.pindot.inCima && window.pindot.inCima()) || document.body).appendChild(e);
     etichetta = { el: e, da: da, nome: nome, t: ms && setTimeout(togliEtichetta, ms) };
     // chiudendo un menu il browser ridà il fuoco mentre ancora non lascia aprire un popover: si riprova un giro dopo
-    if (e.popover) try { e.showPopover(); } catch (x) { setTimeout(function () { if (e.isConnected) { e.showPopover(); piazza(); } }); }
+    if (e.popover) try { e.showPopover(); } catch (x) { setTimeout(function () { if (e.isConnected) try { e.showPopover(); piazza(); } catch (y) {} }); }
     piazza();
   }
 
@@ -165,7 +165,7 @@
     });
     STILI.forEach(function (nome, i) { el.style[nome] = a.stile[i]; });
     if (etichetta && etichetta.da === el) togliEtichetta();
-    voce.textContent = "";
+    if (voce.textContent === a.testo) voce.textContent = "";
   }
 
   function arma(el) {
@@ -407,7 +407,14 @@
     var l = gruppo ? gruppo.querySelector("legend") : el.labels && el.labels[0];
     var copia = l && l.cloneNode(true);
     if (copia) copia.querySelectorAll("select,textarea,.hint,.err,.sr,.parole").forEach(function (x) { x.remove(); });
-    return copia && copia.textContent.replace(PAROLE.facoltativo, "").trim() || el.getAttribute("aria-label") || el.name;
+    var daEtichetta = copia && copia.textContent.replace(PAROLE.facoltativo, "").trim();
+    if (daEtichetta) return daEtichetta;
+    var lb = el.getAttribute("aria-labelledby");
+    if (lb) {
+      var daId = lb.split(/\s+/).map(function (id) { var n = id && document.getElementById(id); return n ? n.textContent.trim() : ""; }).filter(Boolean).join(" ").replace(PAROLE.facoltativo, "").trim();
+      if (daId) return daId;
+    }
+    return el.getAttribute("aria-label") || el.name;
   }
 
   // split e join: nel nome «$&» resta com'è
@@ -639,14 +646,15 @@
   // ========== barra: «lunga» quando il nome non ci sta coi comandi al centro, il nome intero nel title se restano i puntini, le altezze per velo e fuoco ==========
   var giroBarre = 0;
   function misuraBarre() {
-    var radice = document.documentElement.style;
-    document.querySelectorAll(".bar").forEach(function (barra, n) {
+    var radice = document.documentElement.style, prima = false;
+    document.querySelectorAll(".bar").forEach(function (barra) {
       var nome = barra.querySelector(".bar-title"), comandi = barra.querySelector(":scope > .acts");
+      var fissaGrande = barra.matches(".fissa") && matchMedia("(min-width:760px)").matches;
       if (nome) {
         // a conferma armata la barra non si riordina: il secondo tocco deve cadere dove è caduto il primo
         if (!barra.querySelector(".conferma")) {
           barra.classList.remove("lunga");
-          if (nome.scrollWidth > nome.clientWidth) barra.classList.add("lunga");
+          if (!fissaGrande && nome.scrollWidth > nome.clientWidth) barra.classList.add("lunga");
         }
         // un title scritto dall'app resta com'è
         if (nome.scrollWidth > nome.clientWidth && (!nome.title || nome.dataset.tagliato)) {
@@ -665,9 +673,10 @@
       }).length >= 3);
       var alti = comandi && comandi.offsetHeight;
       if (alti) barra.style.setProperty("--comandi-alti", alti + "px");
-      if (n) return; // per la pagina vale la prima barra
+      if (prima || !barra.offsetHeight) return; // per la pagina vale la prima barra visibile
+      prima = true;
       // la zona sicura in alto la aggiunge chi usa --barra-alta: nella barra fissa sta dentro (padding: 8 e la zona sopra, 7 e il filo sotto)
-      var st = getComputedStyle(barra), sicura = barra.matches(".fissa") && matchMedia("(min-width:760px)").matches
+      var st = getComputedStyle(barra), sicura = fissaGrande
         ? parseFloat(st.paddingTop) - parseFloat(st.paddingBottom) - parseFloat(st.borderBottomWidth) : 0;
       radice.setProperty("--barra-alta", barra.offsetHeight - sicura + "px");
       if (alti) radice.setProperty("--comandi-alti", alti + "px");
@@ -686,7 +695,16 @@
     pianificaBarre();
   }
   // anche le barre nate dopo e i comandi cambiati
-  new MutationObserver(guardaBarre).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+  var SELB = ".bar,.riepilogo";
+  function toccaBarra(n) { return n.nodeType === 1 && (n.matches(SELB) || !!n.querySelector(SELB)); }
+  new MutationObserver(function (cambi) {
+    if (cambi.some(function (c) {
+      var el = c.target.nodeType === 1 ? c.target : c.target.parentElement;
+      if (el && el.closest(SELB)) return true;
+      if (c.type === "attributes") return !!el && toccaBarra(el);
+      return c.type === "childList" && (Array.from(c.addedNodes).some(toccaBarra) || Array.from(c.removedNodes).some(toccaBarra));
+    })) guardaBarre();
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
   guardaBarre();
   document.fonts.ready.then(pianificaBarre);
 
@@ -785,7 +803,7 @@
   var apriNativo = Finestra.prototype.showModal;
   Finestra.prototype.showModal = function () {
     var d = this;
-    if (!d.classList.contains("foglio") || d.open) return apriNativo.apply(d, arguments);
+    if (!d.classList.contains("foglio") || d.open || !d.isConnected) return apriNativo.apply(d, arguments);
     var prima = document.activeElement;
     var da = origine(comando || (prima && prima !== document.body ? prima : cliccato), d);
     var catena = [];
@@ -795,7 +813,11 @@
     var fermo = !scelto && dito && !tasti;
     if (fermo) { d.tabIndex = -1; d.setAttribute("autofocus", ""); }
     if (innerWidth > radice.clientWidth) radice.style.scrollbarGutter = "stable"; // la pagina non si sposta quando si blocca
-    apriNativo.apply(d, arguments);
+    try { apriNativo.apply(d, arguments); } catch (e) {
+      if (fermo) d.removeAttribute("autofocus");
+      if (!document.querySelector("dialog.foglio:modal")) radice.style.scrollbarGutter = "";
+      throw e;
+    }
     sepolte(d);
     aperte.set(d, { da: da, prima: prima, catena: catena });
     var su = da && da.closest && da.closest("dialog.foglio");
@@ -1028,7 +1050,7 @@
     eraAperto = c && aperto && aperto.m.id === c.getAttribute("popovertarget") ? c : null;
     // si guarda ora: sul Mac il clic destro seleziona la parola prima di «contextmenu»
     var s = getSelection();
-    scelto = !s.isCollapsed && s.rangeCount > 0 && Array.from(s.getRangeAt(0).getClientRects()).some(function (r) { return dentro(r, e.clientX, e.clientY); });
+    scelto = !!s && !s.isCollapsed && s.rangeCount > 0 && Array.from(s.getRangeAt(0).getClientRects()).some(function (r) { return dentro(r, e.clientX, e.clientY); });
     if (modo === "mouse" || e.isPrimary === false) return;
     var og = oggetto(e.target);
     if (!og || iconaDentro(e.target, og)) return;
@@ -1605,12 +1627,16 @@
   });
   document.addEventListener("pointerdown", function (e) { if (filo && !filo.contains(e.target)) filo = null; }, true); // è andato altrove
 
-  // un collegamento a qualcosa in un pannello chiuso (anche dall'elenco degli errori) lo apre prima di tutti gli altri ascoltatori
-  window.addEventListener("click", function (e) {
+  // un collegamento a qualcosa in un pannello chiuso: quelli dell'elenco degli errori lo aprono subito (prima di campi),
+  // gli altri dopo pulsante e app (in risalita), così valgono aria-disabled, aria-busy, data-conferma e preventDefault()
+  function apriPerAncora(e, soloErrori) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || a.parentNode.matches(GRUPPO) || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!a || !a.parentNode || !a.parentNode.matches || a.parentNode.matches(GRUPPO) || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (soloErrori ? !a.closest(".err.blocco") || a.closest('[aria-disabled="true"],[aria-busy="true"]') : e.defaultPrevented || a.closest(".err.blocco")) return;
     if (svela(meta(a.getAttribute("href")))) setTimeout(annota); // dopo il salto, nella voce nuova: quella di prima resta com'era
-  }, true);
+  }
+  window.addEventListener("click", function (e) { apriPerAncora(e, true); }, true);
+  window.addEventListener("click", function (e) { apriPerAncora(e, false); });
 
   // un campo non valido in un pannello chiuso non può prendere il fuoco, e l'invio si fermerebbe in silenzio: si apre quello del primo.
   // shortcut: anche checkValidity() chiamato dall'app apre il pannello (come l'elenco degli errori); per chiedere senza aprire, form.matches(":invalid")
@@ -1644,7 +1670,16 @@
     annota();
   });
 
-  new MutationObserver(sistema).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-viste", "href", "aria-disabled"] });
+  function toccaViste(n) { return n.nodeType === 1 && (n.matches(GRUPPO) || !!n.querySelector(GRUPPO)); }
+  new MutationObserver(function (cambi) {
+    var ci = !!document.querySelector(GRUPPO);
+    if (cambi.some(function (c) {
+      var el = c.target.nodeType === 1 ? c.target : c.target.parentElement;
+      if (el && el.closest("[aria-live],.toast,.etichetta")) return false;
+      if (ci) return true;
+      return c.type === "attributes" && c.attributeName === "data-viste" || Array.from(c.addedNodes).some(toccaViste);
+    })) sistema();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-viste", "href", "aria-disabled"] });
   sistema();
 })();
 
@@ -1711,7 +1746,7 @@
     m.pindotPrima = document.activeElement; // al clic WebKit dà il fuoco a chi contiene il comando: se è ancora lì, nessuno l'ha spostato
     m.pindotDa = e.source || comandoDi(m); // subito: «toggle» arriva dopo, e intanto si può già aprire una finestra
   }, true);
-  function comandoDi(m) { return document.querySelector('[popovertarget="' + CSS.escape(m.id) + '"]:not([popovertargetaction=hide])'); }
+  function comandoDi(m) { return m.id && document.querySelector('[popovertarget="' + CSS.escape(m.id) + '"]:not([popovertargetaction=hide])'); }
   document.addEventListener("toggle", function (e) {
     var m = riquadro(e);
     if (!m) return;
@@ -1735,7 +1770,7 @@
     var a = e.target.closest && e.target.closest('.err.blocco a[href^="#"]');
     var meta = a && document.getElementById(window.pindot.decodifica(a.getAttribute("href").slice(1)));
     var m = meta && meta.closest(".riquadro[popover]");
-    var c = m && !m.matches(":popover-open") && comandoDi(m);
+    var c = m && m.showPopover && !m.matches(":popover-open") && comandoDi(m);
     if (!c) return;
     c.scrollIntoView({ block: "nearest" }); // il riquadro sta col comando: in vista ci va lui
     c.click();
@@ -1911,6 +1946,7 @@
   }
 
   function monta(el) {
+    if (!el.parentNode || el.parentNode.nodeType !== 1) return;
     if (el.pindotVoci) return el.parentNode === el.pindotBox ? undefined : disegna(el);
     var box = document.createElement("div"), fuoco = document.activeElement === el, l = el.closest("label"), testo = leggi(el);
     var vecchia = el.parentNode.matches(".parole") && el.parentNode; // campo clonato, o messo al posto di un altro

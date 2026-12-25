@@ -2,8 +2,6 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
-const { chromium } = require(process.env.PW || "playwright");
-
 const RADICE = path.resolve(__dirname, "..");
 const TIPI = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const LARGHEZZE = [360, 390, 900, 1440];
@@ -21,7 +19,9 @@ async function avvia() {
     });
   });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-  const browser = await chromium.launch();
+  const { chromium } = require(process.env.PW || "playwright");
+  let browser;
+  try { browser = await chromium.launch(); } catch (e) { server.close(); throw e; }
   return {
     browser,
     url: (p) => `http://127.0.0.1:${server.address().port}/${p}`,

@@ -236,18 +236,39 @@ def _python(righe, rel, trovate, con_nome, var):
     _css(senza, rel, trovate, con_nome, False, var)  # setStyleSheet("padding: 8px; …") e QSS nelle stringhe
 
 
+def _togli_commenti_css(r, aperto):
+    """Rimuove /* ... */ da una riga CSS, restituendo (riga pulita, commento ancora aperto)."""
+    out, i = [], 0
+    while i < len(r):
+        if aperto:
+            fine = r.find("*/", i)
+            if fine < 0: return "".join(out), True
+            i, aperto = fine + 2, False
+        else:
+            inizio = r.find("/*", i)
+            if inizio < 0: out.append(r[i:]); break
+            out.append(r[i:inizio])
+            i, aperto = inizio + 2, True
+    return "".join(out), aperto
+
+
 def _css(righe, rel, trovate, con_nome, e_html, var):
-    in_style = not e_html
+    in_style, commento = not e_html, False
     for n, r in enumerate(righe, 1):
         if e_html:
             if "<style" in r: in_style = True
-            if "</style" in r: in_style = False
-            if not in_style and "<style" not in r: continue
+            if not in_style: continue
+            chiude = "</style" in r
+        else:
+            chiude = False
+        r_orig = r
+        r, commento = _togli_commenti_css(r, commento)
+        if chiude: in_style, commento = False, False
         con_nome["!important"] += len(IMPORTANTE.findall(r))
         if "@media" in r:
             for lato, x, un in MEDIA.findall(r):
                 px = float(x) * (16 if un != "px" else 1)
-                trovate.append(("breakpoint", f"{lato} {fmt(px)}px", rel, n, r.strip()))
+                trovate.append(("breakpoint", f"{lato} {fmt(px)}px", rel, n, r_orig.strip()))
         for m in CSS_DECL.finditer(r):
             prop, val = m.group(1).lower(), m.group(2)
             if r[m.end():m.end() + 1] == "{": continue  # è un selettore (li:not(#fab){…}), non una dichiarazione
@@ -258,30 +279,30 @@ def _css(righe, rel, trovate, con_nome, e_html, var):
                 cat = css_cat(prop) or ("durate" if prop.startswith(("transition", "animation")) else
                                         "colonne" if prop == "grid-template-columns" else None)
                 if cat: con_nome[cat] += 1
-                var["usi"].append((cat, VAR.findall(val), rel, n, r.strip()))
+                var["usi"].append((cat, VAR.findall(val), rel, n, r_orig.strip()))
             if prop == "grid-template-columns":
                 if PX.search(re.sub(r"var\([^)]*\)", "", val)):
-                    trovate.append(("colonne", " ".join(IMPORTANTE.sub("", val).split()), rel, n, r.strip()))
+                    trovate.append(("colonne", " ".join(IMPORTANTE.sub("", val).split()), rel, n, r_orig.strip()))
                 continue
             if prop.startswith(("transition", "animation")):
                 for x, u in MS.findall(val):
-                    trovate.append(("durate", float(x) / (1000 if u == "ms" else 1), rel, n, r.strip()))
+                    trovate.append(("durate", float(x) / (1000 if u == "ms" else 1), rel, n, r_orig.strip()))
                 continue
             if "url(" not in val:
                 for h in HEX.findall(val) + FUNZ_COLORE.findall(val):
-                    if "var(" not in h: trovate.append(("colori", colore(h), rel, n, r.strip()))
+                    if "var(" not in h: trovate.append(("colori", colore(h), rel, n, r_orig.strip()))
             pulito = " ".join(IMPORTANTE.sub("", val).split()).lower()
             if prop in ("box-shadow", "text-shadow") and "var(" not in val and pulito not in ("none", "inherit", "initial", "unset"):
-                trovate.append(("ombre", pulito, rel, n, r.strip()))
+                trovate.append(("ombre", pulito, rel, n, r_orig.strip()))
             if prop == "z-index" and re.fullmatch(r"-?\d+", pulito):
-                trovate.append(("livelli", float(pulito), rel, n, r.strip()))
+                trovate.append(("livelli", float(pulito), rel, n, r_orig.strip()))
             if prop == "font-family" and "var(" not in val:
-                trovate.append(("font", pulito.replace("'", '"'), rel, n, r.strip()))
+                trovate.append(("font", pulito.replace("'", '"'), rel, n, r_orig.strip()))
             cat = css_cat(prop)
             if cat:
                 for x in PX.findall(val):
                     if float(x) == 0: continue
-                    trovate.append((cat, float(x), rel, n, r.strip()))
+                    trovate.append((cat, float(x), rel, n, r_orig.strip()))
 
 
 def scala(u):

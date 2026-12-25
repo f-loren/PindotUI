@@ -978,3 +978,14 @@ for (const [come, larghezza] of [["clic", 1440], ["tocco", 390], ["tocco senza c
     await contesto.close();
   });
 }
+
+test("una prima .bar nascosta non azzera --barra-alta della barra visibile", async () => {
+  const { page, contesto } = await apre(1440);
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML("afterbegin", '<header class="bar fissa" hidden><div class="bar-nav"><div class="bar-l"><span class="bar-title">Nascosta</span></div></div></header>');
+  });
+  await fermo(page);
+  const barraAlta = await page.evaluate(() => parseFloat(document.documentElement.style.getPropertyValue("--barra-alta")));
+  assert.ok(barraAlta >= 44, `barraAlta=${barraAlta}`);
+  await contesto.close();
+});
