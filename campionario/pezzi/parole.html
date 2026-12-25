@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<script>
+// solo per il campionario: ciò che il modulo invierebbe, e i duecento valori
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "prova") return;
+  e.preventDefault();
+  document.getElementById("inviato").textContent = "Inviato: «" + new FormData(e.target).get("parole") + "»";
+});
+document.addEventListener("click", (e) => {
+  if (e.target.id !== "mostra-200") return;
+  document.getElementById("p-tante").value = Array.from({ length: 200 }, (_, i) => "parola " + (i + 1)).join(", ");
+  e.target.disabled = true;
+});
+</script>
+<title>Ricerca con le parole · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Ricerca con le parole</h1>
+    <p>Un campo dove ogni parola confermata diventa una pillola che si toglie da sola.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <div class="cam-ruolo">
+        <strong>In un modulo</strong>
+        <span class="cam-nota">Invio o la virgola confermano una parola. A campo vuoto Invio invia il modulo.</span>
+        <form id="prova">
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-modulo">Parole</label><input class="inp" id="p-modulo" type="text" name="parole" data-parole value="porto, sera" autocomplete="off" placeholder="Parola"></div>
+        <div class="cam-fila" style="margin-top:var(--spazio-3)"><button type="submit" class="btn pri">Cerca</button><button type="reset" class="btn">Annulla le modifiche</button></div>
+        </form>
+        <p class="cam-nota" id="inviato" role="status"></p>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Vuoto</strong>
+        <span class="cam-nota">È un campo come gli altri, col suo segnaposto.</span>
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-vuoto">Parole</label><input class="inp" id="p-vuoto" type="text" name="vuoto" data-parole value="" autocomplete="off" placeholder="Aggiungi una parola"></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Obbligatorio, con errore</strong>
+        <span class="cam-nota">Senza nemmeno una parola il modulo non parte.</span>
+        <form id="obbligo" data-errori="Il modulo non è stato inviato">
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-obbligo">Parole</label><input class="inp" id="p-obbligo" type="text" name="obbligo" data-parole value="" autocomplete="off" required data-vuoto="Aggiungi almeno una parola."></div>
+        <button type="submit" class="btn">Salva</button>
+        </form>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Parole lunghissime</strong>
+        <span class="cam-nota">Vanno a capo dentro la pillola, e il campo cresce.</span>
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-lunghe">Parole</label><input class="inp" id="p-lunghe" type="text" name="lunghe" data-parole value="Precipitevolissimevolmenteprecipitevolissimevolmentesenzaspazi, assemblea straordinaria del coordinamento interprovinciale delle associazioni, mare" autocomplete="off"></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Spento e in sola lettura</strong>
+        <span class="cam-nota">Le parole si vedono e non si tolgono.</span>
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-spento">Spento</label><input class="inp" id="p-spento" type="text" name="spento" data-parole value="porto, sera" autocomplete="off" disabled></div>
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-lettura">Sola lettura</label><input class="inp" id="p-lettura" type="text" name="lettura" data-parole value="porto, sera" autocomplete="off" readonly></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Tante</strong>
+        <span class="cam-nota">Per provare il campo con duecento parole.</span>
+        <div class="cam-fila"><button type="button" class="btn" id="mostra-200">Metti 200 parole</button></div>
+        <div class="fld" style="margin-top:var(--spazio-2)"><label class="fld-l" for="p-tante">Parole</label><input class="inp" id="p-tante" type="text" name="tante" data-parole value="" autocomplete="off"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per cercare o segnare con più parole, una per volta.</li>
+        <li>Quando le parole le scrive la persona, senza un elenco fisso.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per scegliere fra voci già note: le voci da accendere (chips).</li>
+        <li>Per una parola sola: un campo o la <a class="link" href="filtri.html">ricerca</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt><code>data-parole</code></dt><dd>Sul campo <code>inp</code>, col suo <code>name</code>.</dd></div>
+        <div><dt><code>parole, parole-x</code></dt><dd>La scatola, le pillole e il «Togli»: li scrive lo script.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;form&gt;
+  &lt;div class="fld"&gt;
+    &lt;label class="fld-l" for="parole"&gt;Parole&lt;/label&gt;
+    &lt;input class="inp" id="parole" name="parole" data-parole value="porto, sera" autocomplete="off"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn pri"&gt;Cerca&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Invio o la virgola confermano la parola; Backspace a campo vuoto toglie l’ultima.</li>
+        <li>Ogni pillola ha il suo pulsante, «Togli «…»»; dopo, il fuoco torna al campo.</li>
+        <li>Si sente la parola aggiunta o tolta.</li>
+        <li>Senza JavaScript è un campo con le parole separate da virgola.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

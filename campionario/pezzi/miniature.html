@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<script>
+// solo per il campionario: il conto delle scelte, il taglio che si accende e le duecento foto
+document.addEventListener("scelta", (e) => {
+  const dove = document.getElementById("conto");
+  if (dove && e.target.id === "scegli") dove.textContent = e.detail.scelte.length + " scelte";
+});
+document.addEventListener("click", (e) => {
+  const t = e.target.closest(".taglio");
+  if (t && !t.disabled) t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true"));
+  if (e.target.id !== "mostra-200") return;
+  const griglia = document.getElementById("duecento"), foto = document.querySelector("#scegli img").src;
+  griglia.replaceChildren(...Array.from({ length: 200 }, (_, i) => {
+    const b = document.createElement("button"), img = document.createElement("img");
+    b.type = "button"; b.className = "miniatura"; b.setAttribute("aria-pressed", "false");
+    img.src = foto; img.alt = "Foto " + (i + 1); img.loading = "lazy"; b.append(img);
+    return b;
+  }));
+  e.target.disabled = true;
+});
+</script>
+<title>Miniature · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Miniature</h1>
+    <p>Le foto in griglia: da guardare, da aprire o da scegliere, con i segni sopra e il taglio fra due.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <div class="cam-scheda cam-ruoli">
+      <div class="cam-ruolo">
+        <strong>Da scegliere</strong>
+        <span class="cam-nota">Col mouse il clic sceglie una foto sola; ⌘ o Ctrl aggiunge, ⇧ prende fino a lì. Al dito ogni tocco aggiunge o toglie.</span>
+        <div class="miniature" id="scegli" data-scelta style="margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23f2e8c7'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Porto di notte"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23ffffff'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23efede7'/%3E%3Cpath%20fill='%23f4f4f2'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Neve sul passo"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23b7c9c0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='60'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%2324382f'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Bosco di abeti"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23f0d27a'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%238a5a1c'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Grano maturo"></button>
+        </div>
+        <p class="cam-nota" id="conto">2 scelte</p>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con la casella</strong>
+        <span class="cam-nota">La scelta sta in una casella vera: si invia col modulo, anche senza JavaScript.</span>
+        <form>
+        <div class="miniature" data-scelta style="margin-top:var(--spazio-2)">
+          <label class="miniatura"><input type="checkbox" name="foto" value="0" checked><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></label>
+          <label class="miniatura"><input type="checkbox" name="foto" value="1"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"></label>
+          <label class="miniatura"><input type="checkbox" name="foto" value="2"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"></label>
+          <label class="miniatura"><input type="checkbox" name="foto" value="3" disabled><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"></label>
+        </div>
+        <div class="cam-fila" style="margin-top:var(--spazio-4)"><button type="reset" class="btn">Annulla le modifiche</button></div>
+        </form>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Da aprire o da inviare</strong>
+        <span class="cam-nota">Un collegamento, quello in corso segnato; o il pulsante d’invio di un modulo, che la segna il server.</span>
+        <div class="miniature" style="margin-top:var(--spazio-2)">
+          <a class="miniatura" href="#molo" aria-current="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"><span class="miniatura-t">Molo al mattino</span></a>
+          <a class="miniatura" href="#scale"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"><span class="miniatura-t">Scale del faro</span></a>
+          <form method="get"><button type="submit" class="miniatura" name="foto" value="2" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"><span class="miniatura-t">Campo di segale</span></button></form>
+          <form method="get"><button type="submit" class="miniatura" name="foto" value="3" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"><span class="miniatura-t">Tetti rossi</span></button></form>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Tagliata a riempire</strong>
+        <span class="cam-nota">Di norma la foto si vede intera. Con <code>piena</code> riempie il riquadro, qui in tre su due.</span>
+        <div class="miniature piena" data-scelta style="--mini-forma:3/2;margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"><span class="miniatura-t">Molo al mattino</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"><span class="miniatura-t">Scale del faro</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"><span class="miniatura-t">Campo di segale</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"><span class="miniatura-t">Tetti rossi</span></button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Gli stati</strong>
+        <span class="cam-nota">Scelta, spenta, spenta e scelta, senza foto. Poi usata ed esclusa: la foto si attenua, e la parola dice perché.</span>
+        <div class="miniature" style="margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"><span class="miniatura-t">Scelta</span></button>
+          <button type="button" class="miniatura" aria-pressed="false" disabled><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"><span class="miniatura-t">Spenta</span></button>
+          <button type="button" class="miniatura" aria-pressed="true" disabled><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"><span class="miniatura-t">Spenta e scelta</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><span class="miniatura-vuota">Foto non raggiungibile</span><span class="miniatura-t">Senza foto</span></button>
+          <button type="button" class="miniatura usata" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23f0d27a'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%238a5a1c'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Grano maturo"><span class="pill">Usata</span><span class="miniatura-n">2×</span><span class="miniatura-t">Usata</span></button>
+          <button type="button" class="miniatura esclusa" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23b7c9c0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='60'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%2324382f'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Bosco di abeti"><span class="pill">Esclusa</span><span class="miniatura-t">Esclusa</span></button>
+          <button type="button" class="miniatura esclusa" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23f2e8c7'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Porto di notte"><span class="pill">Esclusa</span><span class="miniatura-t">Esclusa e scelta</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23ffffff'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23efede7'/%3E%3Cpath%20fill='%23f4f4f2'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Neve sul passo"><span class="miniatura-t">Foto chiara, scelta</span></button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Sopra la foto, alla misura più piccola</strong>
+        <span class="cam-nota">Lato 85: la spunta, il conto e l’etichetta hanno ciascuno il suo angolo. Il testo lungo si ferma a due righe; in un riquadro basso ne resta una.</span>
+        <div class="miniature" style="--mini-lato:85px;margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23f2e8c7'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Porto di notte"><span class="pill">Usata</span><span class="miniatura-n">2×</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23ffffff'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23efede7'/%3E%3Cpath%20fill='%23f4f4f2'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Neve sul passo"><span class="pill tinta-verde">Già copiata</span><span class="miniatura-n">12×</span></button>
+          <button type="button" class="miniatura esclusa" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"><span class="pill tinta-arancio">Esclusa</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"><span class="pill tinta-azzurro">Precipitevolissimevolmente</span><span class="miniatura-n">1.284×</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"><span class="pill tinta-viola">Senza data e senza autore</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><span class="miniatura-vuota">Manca</span><span class="pill tinta-rosa">Persa</span><span class="miniatura-n">3×</span></button>
+        </div>
+        <div class="miniature piena" style="--mini-lato:85px;--mini-forma:3/2;margin-top:var(--spazio-4)">
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"><span class="pill">Già copiata</span><span class="miniatura-n">12×</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"><span class="pill">Precipitevolissimevolmente</span></button>
+          <button type="button" class="miniatura usata" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"><span class="pill tinta-giallo">Senza data e senza autore</span><span class="miniatura-n">2×</span></button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Didascalie lunghissime</strong>
+        <span class="cam-nota">Vanno a capo sotto la foto; le altre della riga restano allineate in alto.</span>
+        <div class="miniature" style="margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt=""><span class="miniatura-t">IMG_20261224_183455_panorama_notturno_del_porto_vecchio_ritocco_definitivo.jpg</span></button>
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"><span class="miniatura-t"><b>Associazione fotografica del quartiere di ponente</b> 24 dic</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"><span class="miniatura-t">12 nov</span></button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Nessuna foto</strong>
+        <span class="cam-nota">La griglia vuota non si vede: al suo posto il pezzo «Vuoto».</span>
+        <div class="miniature" data-scelta></div>
+        <div class="empty"><p class="empty-t">Nessuna foto</p></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Duecento foto</strong>
+        <span class="cam-nota">Per provare il lavoro con tante.</span>
+        <div class="cam-fila"><button type="button" class="btn" id="mostra-200">Mostra 200 foto</button></div>
+        <div class="miniature" id="duecento" data-scelta style="--mini-lato:85px;margin-top:var(--spazio-2)"></div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Il taglio fra due foto</strong>
+        <span class="cam-nota">In fila le foto hanno la larghezza fissa e vanno a capo. Il segno resta con la foto che precede.</span>
+        <div class="miniature in-fila" data-scelta style="--mini-lato:104px;margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 1"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"></button>
+          <button type="button" class="taglio" aria-pressed="true" aria-label="Taglio dopo la foto 2"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 3"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 4"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23f2e8c7'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Porto di notte"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 5"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23ffffff'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23efede7'/%3E%3Cpath%20fill='%23f4f4f2'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Neve sul passo"></button>
+          <button type="button" class="taglio" aria-pressed="true" aria-label="Taglio dopo la foto 6" disabled></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23b7c9c0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='60'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%2324382f'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Bosco di abeti"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 7"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23f0d27a'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%238a5a1c'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Grano maturo"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 8"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>In fila, tre su due</strong>
+        <span class="cam-nota">Lo stesso con un’altra proporzione: il segno è alto quanto la foto.</span>
+        <div class="miniature in-fila piena" style="--mini-forma:3/2;margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 1"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"></button>
+          <button type="button" class="taglio" aria-pressed="true" aria-label="Taglio dopo la foto 2"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='75'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Campo di segale"></button>
+          <button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 3"></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per foto da guardare tutte insieme, aprire o scegliere.</li>
+        <li>Il taglio: per dividere una fila di foto in gruppi, dove l’ordine conta.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per una foto sola: basta l’immagine.</li>
+        <li>Per cose con più testo che immagine: le righe o le schede.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt><code>miniature</code></dt><dd>La griglia. <code>--mini-lato</code> è il lato minimo, <code>--mini-forma</code> la proporzione. <code>piena</code> taglia le foto a riempire; <code>data-scelta</code> aggiunge i gesti.</dd></div>
+        <div><dt><code>miniatura</code></dt><dd>Una foto: <code>button</code> con <code>aria-pressed</code>, <code>label</code> con la casella, <code>a</code>. <code>usata</code> ed <code>esclusa</code> la attenuano.</dd></div>
+        <div><dt><code>pill</code></dt><dd>Lo stato scritto, sopra la foto in basso.</dd></div>
+        <div><dt><code>miniatura-n</code></dt><dd>Il conto, in alto a destra.</dd></div>
+        <div><dt><code>miniatura-t</code></dt><dd>La didascalia sotto.</dd></div>
+        <div><dt><code>miniatura-vuota</code></dt><dd>Le parole al posto di una foto che manca.</dd></div>
+        <div><dt><code>in-fila, taglio</code></dt><dd>La fila a larghezza fissa e il segno di taglio fra due foto.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="miniature" data-scelta&gt;
+  &lt;button type="button" class="miniatura" aria-pressed="false"&gt;
+    &lt;img src="data:," alt="Molo al mattino"&gt;
+    &lt;span class="pill"&gt;Usata&lt;/span&gt;
+    &lt;span class="miniatura-n"&gt;2×&lt;/span&gt;
+    &lt;span class="miniatura-t"&gt;24 dic&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;label class="miniatura esclusa"&gt;
+    &lt;input type="checkbox" name="foto" value="2"&gt;
+    &lt;img src="data:," alt="Scale del faro"&gt;
+    &lt;span class="pill"&gt;Esclusa&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;button type="button" class="miniatura usata" aria-pressed="false"&gt;
+    &lt;span class="miniatura-vuota"&gt;Foto non raggiungibile&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="miniature in-fila piena" style="--mini-lato:104px;--mini-forma:3/2"&gt;
+  &lt;button type="button" class="miniatura" aria-pressed="false"&gt;&lt;img src="data:," alt="Foto 1"&gt;&lt;/button&gt;
+  &lt;button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 1"&gt;&lt;/button&gt;
+  &lt;button type="button" class="miniatura" aria-pressed="false"&gt;&lt;img src="data:," alt="Foto 2"&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Ogni foto si raggiunge con Tab e si chiama col suo <code>alt</code>, l’etichetta, il conto e la didascalia.</li>
+        <li>Con <code>data-scelta</code>: Spazio e Invio aggiungono o tolgono, le frecce spostano il fuoco, ⌘A o Ctrl+A sceglie tutte, Esc nessuna.</li>
+        <li>A ogni cambio si sente quante sono scelte.</li>
+        <li>Dentro una finestra Esc la chiude, e la scelta resta.</li>
+        <li>Il taglio è un pulsante premuto o no, col suo nome.</li>
+        <li>Senza JavaScript restano caselle, collegamenti e moduli.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

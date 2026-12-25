@@ -32,9 +32,12 @@ test("nessun colore scritto a mano (fuori da tema.css)", () => {
     ...PAGINE.map((f) => [f, stili(senzaCommenti(f))]),
   ];
   assert.ok(testi.length >= 4);
-  // l'unica eccezione: la freccia delle tendine, un data URI dove var() non entra. Vale solo lì, una volta, col colore di --colore-grigio
-  const grigio = senzaCommenti("pindot/tema.css").match(/--colore-grigio: #([0-9a-f]{6});/i)[1];
-  assert.deepEqual(testi.flatMap(([f, t]) => (t.match(colore) || []).map((c) => `${f}: ${c}`)), [`pindot/pindot.css: %23${grigio}`]);
+  // le eccezioni sono due data URI, dove var() non entra, ognuno una volta e coi colori dei token: la freccia delle tendine (grigio)
+  // e la spunta delle miniature (filo e segno color superficie, tondo inchiostro)
+  const token = (n) => senzaCommenti("pindot/tema.css").match(new RegExp(`--colore-${n}: #([0-9a-f]{3,6});`, "i"))[1];
+  const bianco = token("superficie").replace(/^(.)\1(.)\2(.)\3$/, "$1$2$3");
+  assert.deepEqual(testi.flatMap(([f, t]) => (t.match(colore) || []).map((c) => `${f}: ${c}`)),
+    [token("grigio"), bianco, token("inchiostro")].map((c) => `pindot/pindot.css: %23${c}`));
 });
 
 test("ogni :hover sta dentro (hover:hover) and (pointer:fine): dopo un tocco non resta attaccato", () => {

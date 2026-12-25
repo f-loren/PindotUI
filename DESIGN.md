@@ -225,6 +225,10 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Avanzamento**: barra da 8 px, inchiostro o una tinta su `tasto`, con la quantità scritta sopra.
 - **Avviso breve**: pillola bianca, con una tinta sopra il velo se serve, in basso al centro, con ↶ quando l'azione si può disfare. Uno alla volta.
 - **Errore di un campo**: riga in `errore` sotto il campo; errore di tutto il modulo in un riquadro sopra i campi.
+- **Miniature**: griglia che riempie, foto intera nel riquadro. La scelta è un anello inchiostro staccato dalla foto con la spunta in un tondo, mai solo un colore; il fuoco sta più in fuori. Sopra la foto, etichetta su fondo pieno in basso a sinistra e conto in alto a destra.
+- **Ricerca con le parole**: un campo su `velo` con le parole in pillole bianche davanti a ciò che si scrive.
+- **Riepilogo che resta in alto**: scheda galleggiante sotto la barra, testo a sinistra e comandi a destra, al più quattro decimi dello schermo.
+- **Taglio**: linea verticale inchiostro nello spazio fra due foto; spenta, si vede al passaggio e al fuoco (al dito sempre, chiara). Le foto non si spostano.
 
 ## Do's and Don'ts
 ### Do:

@@ -1,4 +1,12 @@
-2026.12.8
+2026.12.9
+
+2026.12.9
+- Aggiunto: miniature, griglia di foto con la scelta (mouse, dito e tastiera con data-scelta; casella, collegamento o invio anche senza script). Togli la griglia, la spunta e i gesti di scelta dell'app.
+- Aggiunto: sopra la foto, pill in basso a sinistra, miniatura-n in alto a destra, usata ed esclusa. Togli le etichette dell'app sopra le foto.
+- Aggiunto: ricerca con le parole, un inp con data-parole; il modulo manda «a, b, c». Togli il campo a pillole dell'app.
+- Aggiunto: riepilogo, una card che resta in alto sotto la barra. Togli il riquadro fisso dell'app e il suo margine per il fuoco.
+- Aggiunto: taglio, un segno fra due foto in una griglia in-fila. Togli il segno di taglio dell'app.
+- Aggiunto: in window.pindotParole le parole togli, aggiunta, tolta, nessunaScelta, unaScelta, scelte.
 
 2026.12.8
 - Corretto: in WebKitGTK (le app su Linux) lo stato nella barra e l'errore dell'avanzamento prendono l'aspetto giusto anche quando cambia solo il testo: pindot.js commuta data-mosso sul figlio. Togli la classe che l'app commutava per ridisegnarli.

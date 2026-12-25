@@ -1339,4 +1339,131 @@ html:not(:has(.bar)) .pannello{--sopra:var(--spazio-3)} /* senza barra sta in ci
 @media (prefers-reduced-transparency:reduce){.pannello{background:var(--superficie);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (forced-colors:active){.pannello{border:1px solid CanvasText}}
 
+/* ========== miniature ========== */
+/* griglia che riempie; --mini-lato è il lato minimo (di norma --miniatura-larghezza, e sul telefono almeno due per riga), --mini-forma la proporzione
+   del riquadro. .miniatura è un button, un a, una label con la casella o il button d'invio di un form */
+/* :where perché ciò che l'app scrive sulla griglia vinca sempre */
+:where(.miniature){--mini-lato:min(var(--miniatura-larghezza),50% - var(--spazio-2));--mini-forma:1}
+:where(.miniature.in-fila){--mini-lato:min(var(--miniatura-larghezza),50cqi - var(--spazio-6))}
+.miniature{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--mini-lato)),1fr));align-items:start;gap:var(--spazio-4);
+  margin:0;padding:0;list-style:none;isolation:isolate} /* isolation: i segni sopra le foto non passano sopra ciò che sta fermo */
+.miniature form{display:contents}
+.miniatura{appearance:none;-webkit-appearance:none;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;width:100%;min-width:0;margin:0;padding:0;border:0;
+  border-radius:var(--miniatura-angolo);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.miniatura>*{grid-area:1/1/2/2} /* foto e segni nello stesso posto, la didascalia sotto. La fine va scritta: un segno assoluto senza arriverebbe in fondo */
+.miniatura>input{position:absolute;width:1px;height:1px;margin:0;clip-path:inset(50%)} /* si vede la spunta; la casella resta per tastiera e lettori di schermo */
+.miniatura>:is(img,.miniatura-vuota){display:block;width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:var(--mini-forma);object-fit:contain;border-radius:var(--miniatura-angolo);background:var(--tasto);
+  pointer-events:none;transition:transform var(--durata-rapida) var(--movimento-curva)}
+.miniature.piena .miniatura>img{object-fit:cover}
+.miniatura>.miniatura-vuota{display:grid;place-content:center;padding:var(--spazio-2);overflow:hidden;color:var(--grigio);font-size:var(--corpo-didascalia);line-height:var(--interlinea-didascalia);text-align:center;overflow-wrap:anywhere}
+.miniatura>.miniatura-vuota:has(~.pill){padding-bottom:var(--spazio-8)}
+.miniatura>.miniatura-t{grid-area:2/1/3/2;min-width:0;padding-top:var(--spazio-2);color:var(--grigio);font-size:var(--corpo-didascalia);line-height:var(--interlinea-didascalia);font-weight:var(--peso-didascalia);overflow-wrap:anywhere}
+/* scelta: anello staccato dalla foto e spunta in un tondo. La spunta è un disegno intero (tondo, filo bianco): si vede su ogni foto e nei colori forzati */
+.miniatura:is([aria-pressed="true"],[aria-current]:not([aria-current="false"]),:has(>input:checked))>:is(img,.miniatura-vuota){outline:2px solid var(--inchiostro);outline-offset:2px}
+.miniatura:is([aria-pressed="true"],[aria-current]:not([aria-current="false"]),:has(>input:checked))::after{content:"";position:absolute;grid-area:1/1/2/2;z-index:var(--livello-fisso);top:var(--spazio-1);left:var(--spazio-1);width:var(--casella-altezza);height:var(--casella-altezza);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231c1b19'/%3E%3Cpath d='m7 12.5 3.5 3.5 6.5-7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+/* il fuoco sta più in fuori dell'anello della scelta: si vedono tutti e due */
+.miniatura:focus-visible{outline-offset:calc(var(--spazio-1) + 2px)}
+.miniatura:has(>input:focus-visible){outline:3px solid var(--focus);outline-offset:calc(var(--spazio-1) + 2px)}
+.miniatura:is(:disabled,[aria-disabled="true"],:has(>input:disabled)){opacity:var(--spento);cursor:default}
+/* sopra la foto: .pill in basso a sinistra su fondo pieno, .miniatura-n il conto in alto a destra; la spunta ha l'angolo in alto a sinistra */
+.miniatura>.pill{position:absolute;grid-area:1/1/2/2;z-index:var(--livello-fisso);left:var(--spazio-1);bottom:var(--spazio-1);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  max-width:calc(100% - var(--spazio-2));min-height:0;padding:0 var(--spazio-2);border:0;border-radius:min(var(--pillola-angolo),var(--interlinea-didascalia) / 2);background:var(--superficie);
+  font-size:var(--corpo-didascalia);line-height:var(--interlinea-didascalia);pointer-events:none;
+  /* solo righe intere: in un riquadro basso ne resta una, e non arriva alla spunta */
+  max-height:max(var(--interlinea-didascalia),round(down,100% - var(--casella-altezza) - var(--spazio-3),var(--interlinea-didascalia)))}
+.miniatura>.pill[class*="tinta-"]{background:var(--tinta-pastello)} /* sotto c'è una foto: opaco */
+.miniatura>.miniatura-n{position:absolute;grid-area:1/1/2/2;z-index:var(--livello-fisso);top:var(--spazio-1);right:var(--spazio-1);max-width:calc(100% - var(--casella-altezza) - var(--spazio-3));overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  padding:0 var(--spazio-1);border-radius:var(--pillola-angolo);background:var(--velo-foto);color:var(--superficie);font-size:var(--corpo-didascalia);line-height:var(--interlinea-didascalia);font-variant-numeric:tabular-nums;pointer-events:none}
+/* usata e esclusa: un velo sulla foto (l'anello e le parole restano pieni); esclusa è anche sbarrata, con un filo chiaro ai lati per le foto scure */
+.miniatura:is(.usata,.esclusa)::before{content:"";position:absolute;grid-area:1/1/2/2;z-index:var(--livello-fisso);inset:0;border-radius:var(--miniatura-angolo);pointer-events:none;
+  background:color-mix(in srgb,var(--superficie) calc((1 - var(--spento)) * 100%),transparent)}
+.miniatura.esclusa::before{background:linear-gradient(to top right,transparent calc(50% - 2px),var(--superficie) 0 calc(50% - 1px),var(--errore) 0 calc(50% + 1px),var(--superficie) 0 calc(50% + 2px),transparent 0),
+  color-mix(in srgb,var(--superficie) calc((1 - var(--spento)) * 100%),transparent)}
+@media (hover:hover) and (pointer:fine){
+  .miniatura:where(:not([aria-pressed="true"],[aria-current]:not([aria-current="false"]),:has(>input:checked),:disabled,[aria-disabled="true"],:has(>input:disabled))):hover>:is(img,.miniatura-vuota){outline:2px solid var(--linea);outline-offset:2px}
+}
+.miniatura:where(:not(:disabled,[aria-disabled="true"],:has(>input:disabled))):active>:is(img,.miniatura-vuota){transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  .miniatura>:is(img,.miniatura-vuota){transition:none}
+  .miniatura:active>:is(img,.miniatura-vuota){transform:none !important} /* ui-ok: blocca la scala alla pressione */
+}
+@media (forced-colors:active){
+  .miniatura>:is(img,.miniatura-vuota){border:1px solid CanvasText}
+  .miniatura:is([aria-pressed="true"],[aria-current]:not([aria-current="false"]),:has(>input:checked))>:is(img,.miniatura-vuota){outline:3px solid Highlight}
+  .miniatura>:is(.pill,.miniatura-n){border:1px solid CanvasText}
+  .miniatura:is(.usata,.esclusa)::before{forced-color-adjust:none}
+}
+
+/* ========== taglio ========== */
+/* .miniature.in-fila: foto di larghezza fissa che vanno a capo. .taglio, dopo una foto, sta nello spazio alla sua destra e non ne occupa:
+   così resta con lei quando la riga va a capo, e accendendosi non sposta niente */
+.miniature.in-fila{display:flex;flex-wrap:wrap;column-gap:0;padding-inline-end:var(--spazio-3);container-type:inline-size}
+.in-fila .miniatura{flex:none;width:var(--mini-lato);max-width:calc(100% - var(--spazio-6));margin-inline-end:var(--spazio-6)}
+.taglio{--largo:var(--spazio-6);appearance:none;-webkit-appearance:none;position:relative;z-index:var(--livello-fisso);flex:none;width:var(--largo);height:calc(var(--mini-lato) / (var(--mini-forma)));
+  margin-block:0;margin-inline:calc((var(--spazio-6) + var(--largo)) / -2) calc((var(--spazio-6) - var(--largo)) / 2);padding:0;border:0;border-radius:var(--segno-angolo);background:none;cursor:pointer;touch-action:manipulation}
+.taglio::before{content:"";position:absolute;inset:0 auto 0 50%;width:0;margin-left:-1px;border-left:2px solid var(--bordo-controllo);border-radius:var(--segno-angolo);opacity:0;transition:opacity var(--durata-rapida) ease}
+.taglio:focus-visible::before{opacity:1}
+.taglio[aria-pressed="true"]::before{margin-left:calc(var(--spazio-1) / -2);border-left:var(--spazio-1) solid var(--inchiostro);opacity:1}
+.taglio:is(:disabled,[aria-disabled="true"]){opacity:var(--spento);cursor:default}
+@media (hover:hover) and (pointer:fine){.taglio:not(:disabled,[aria-disabled="true"]):hover::before{opacity:1}}
+/* al dito: 44, e senza il passaggio del mouse un filo chiaro dice dove si può tagliare */
+@media (pointer:coarse){
+  .taglio{--largo:var(--tocco-minimo)}
+  .taglio:not([aria-pressed="true"])::before{opacity:1;border-left-color:var(--linea)}
+  .taglio:not([aria-pressed="true"]):active::before{border-left-color:var(--bordo-controllo)}
+}
+@media (forced-colors:active){
+  .taglio[aria-pressed="true"]::before{border-left-color:Highlight}
+}
+
+/* ========== ricerca con le parole ========== */
+/* input.inp[data-parole]: pindot.js lo mette in un div.parole con le pillole davanti. La scatola fa da campo, come fld-u */
+.parole{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:var(--spazio-1);min-width:0;min-height:var(--inp-altezza);padding:calc((var(--inp-altezza) - var(--etichetta-altezza)) / 2) var(--spazio-1);
+  border-radius:var(--campo-angolo);background-color:var(--velo);cursor:text}
+.parole>.pill{min-width:0;background:var(--superficie);cursor:default}
+.parole-x{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:var(--spazio-6);height:var(--spazio-6);margin:0 calc(var(--spazio-2) * -1) 0 calc(var(--spazio-1) * -1);padding:0;border:0;border-radius:50%;
+  background:none;color:var(--grigio);cursor:pointer}
+.parole-x:active:enabled{background:var(--tasto)}
+.parole-x:disabled{display:none} /* spento o in sola lettura: niente da togliere */
+@media (hover:hover) and (pointer:fine){.parole-x:enabled:hover{background:var(--tasto)}}
+.parole>.inp{flex:1 1 calc(var(--spazio-12) * 2);width:auto;height:var(--etichetta-altezza);padding:0 var(--spazio-2);border-radius:var(--segno-angolo);background:none;box-shadow:none;opacity:1}
+.parole>input.inp:focus-within{outline:0} /* l'anello va attorno alla scatola */
+.parole:has(>.pill)>.inp::placeholder{color:transparent}
+.parole:has(>.inp:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.parole:has(>[readonly]){background-color:transparent;box-shadow:inset 0 0 0 1px var(--linea)}
+.parole:has(>[aria-invalid="true"]){background-color:color-mix(in srgb,var(--errore) 8%,var(--velo));box-shadow:inset 0 0 0 2px var(--errore)}
+.parole:has(>.inp:disabled){opacity:var(--spento);cursor:default}
+.fld-riga>.parole{flex:1}
+/* al dito: campo e «Togli» si toccano su 44 senza alzare la pillola; fra due righe lo spazio perché i bersagli non si tocchino */
+@media (pointer:coarse){
+  .parole{row-gap:var(--spazio-4)}
+  .parole>.inp,.parole-x{height:var(--tocco-minimo);margin-block:calc((var(--etichetta-altezza) - var(--tocco-minimo)) / 2)}
+  .parole-x{width:var(--tocco-minimo);margin-inline:calc(var(--spazio-2) * -1) calc(var(--spazio-3) * -1)}
+}
+@media (forced-colors:active){
+  .parole{border:1px solid CanvasText}
+  .parole>.inp{border:0}
+  .parole:has(>[aria-invalid="true"]){border-width:2px}
+}
+
+/* ========== riepilogo che resta in alto ========== */
+/* .card.riepilogo: sotto la barra, sopra ciò che scorre. --riepilogo-alto la misura pindot.js (senza script vale una riga);
+   scroll-padding: col Tab ciò che riceve il fuoco non resta sotto */
+html{--riepilogo-alto:var(--riga-altezza);--riepilogo-sopra:calc(var(--barra-alta) + var(--spazio-6))}
+html:not(:has(.bar)){--riepilogo-sopra:var(--spazio-3)}
+.card.riepilogo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spazio-3) var(--spazio-4);padding:var(--spazio-4) var(--scheda-spazio);overflow-wrap:anywhere}
+.riepilogo-t{flex:1 1 calc(var(--spazio-12) * 4);min-width:0}
+.riepilogo-t>.hint{margin:0}
+.riepilogo-az{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--spazio-2);max-width:100%;margin-inline-start:auto}
+/* su uno schermo bassissimo (telefono coricato) e in stampa scorre con la pagina */
+@media screen and (min-height:420.02px){
+  .card.riepilogo{position:sticky;top:calc(var(--riepilogo-sopra) + env(safe-area-inset-top));z-index:var(--livello-fisso);
+    max-height:40dvh;overflow:hidden auto;overscroll-behavior:contain;box-shadow:var(--ombra-alta)} /* non si prende lo schermo: oltre scorre da sé */
+  html:has(.riepilogo:not([hidden],[hidden] *)){--riepilogo-sotto:calc(var(--riepilogo-sopra) + var(--riepilogo-alto) + var(--spazio-3) + env(safe-area-inset-top));scroll-padding-top:var(--riepilogo-sotto)}
+  html:has(.riepilogo .inp:focus){scroll-padding-top:0} /* mentre si scrive, come nella barra */
+  /* il riepilogo e la barra stanno già dentro quel margine: senza toglierlo, il fuoco su un loro comando farebbe scorrere la pagina */
+  .riepilogo :is(a,button,input,select,summary,[tabindex]),html:has(.riepilogo:not([hidden],[hidden] *)) .bar :is(.bar-l,.bar-home,.acts>.btn,.acts>form>.btn){scroll-margin-top:calc(var(--riepilogo-sotto,0px) * -1)}
+}
+
 /* ========== riduzioni di fine foglio ========== */

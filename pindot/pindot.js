@@ -23,7 +23,13 @@
     errore: "Errore: ",
     nonInviato: "Il modulo non è stato inviato",
     azioni: "Azioni",
-    annulla: "Annulla"
+    annulla: "Annulla",
+    togli: "Togli «{nome}»",
+    aggiunta: "Aggiunta «{nome}»",
+    tolta: "Tolta «{nome}»",
+    nessunaScelta: "Nessuna scelta",
+    unaScelta: "1 scelta",
+    scelte: "{n} scelte"
   }, window.pindotParole);
 
   var voce = document.createElement("div"); // l'unica regione che parla ai lettori di schermo
@@ -349,7 +355,9 @@
     if (!el.validity || !TESTI.test(el.type)) return;
     var mio = messi.get(el);
     if (el.validity.customError && el.validationMessage !== mio) return;
-    if (el.required && el.value && !el.value.trim()) {
+    // nella ricerca con le parole value non dice gli spazi: ci sono se al browser il campo non sembra vuoto
+    var pieno = el.value || el.pindotVoci && el.willValidate && !el.validity.valueMissing;
+    if (el.required && pieno && !el.value.trim()) {
       var m = testo(el, "data-vuoto") || PAROLE.spazi;
       el.setCustomValidity(m);
       messi.set(el, m);
@@ -398,7 +406,7 @@
     var gruppo = el.type === "radio" && el.closest("fieldset");
     var l = gruppo ? gruppo.querySelector("legend") : el.labels && el.labels[0];
     var copia = l && l.cloneNode(true);
-    if (copia) copia.querySelectorAll("select,textarea,.hint,.err,.sr").forEach(function (x) { x.remove(); });
+    if (copia) copia.querySelectorAll("select,textarea,.hint,.err,.sr,.parole").forEach(function (x) { x.remove(); });
     return copia && copia.textContent.replace(PAROLE.facoltativo, "").trim() || el.getAttribute("aria-label") || el.name;
   }
 
@@ -424,7 +432,7 @@
       riga.id = "pd-errore-" + ++numero; // non dall'id del campo: con uno spazio non si potrebbe citare
       riga.dataset.nostra = "";
       var fld = el.closest(".fld");
-      if (!fld) (el.closest(".fld-u,.fld-riga,label") || el).after(riga);
+      if (!fld) (el.closest(".fld-u,.parole,.fld-riga,label") || el).after(riga);
       else if (fld.tagName === "LABEL") fld.after(riga);
       else fld.append(riga);
     }
@@ -664,6 +672,9 @@
       radice.setProperty("--barra-alta", barra.offsetHeight - sicura + "px");
       if (alti) radice.setProperty("--comandi-alti", alti + "px");
     });
+    // il riepilogo che resta in alto: lo spazio che copre, per il fuoco
+    var fermo = Array.prototype.find.call(document.querySelectorAll(".riepilogo"), function (r) { return r.offsetHeight; });
+    if (fermo) document.documentElement.style.setProperty("--riepilogo-alto", fermo.offsetHeight + "px");
   }
   // una volta per fotogramma, senza rimandare: chi cambia la pagina a ogni fotogramma non la ferma
   function pianificaBarre() {
@@ -671,7 +682,7 @@
   }
   var occhioBarre = new ResizeObserver(pianificaBarre);
   function guardaBarre() {
-    document.querySelectorAll(".bar, .bar > .acts, .bar-title").forEach(function (el) { occhioBarre.observe(el); });
+    document.querySelectorAll(".bar, .bar > .acts, .bar-title, .riepilogo").forEach(function (el) { occhioBarre.observe(el); });
     pianificaBarre();
   }
   // anche le barre nate dopo e i comandi cambiati
@@ -1729,4 +1740,308 @@
     c.scrollIntoView({ block: "nearest" }); // il riquadro sta col comando: in vista ci va lui
     c.click();
   }, true);
+})();
+
+// ========== miniature: la scelta ==========
+// .miniature[data-scelta]: lo stato sta in aria-pressed o nella casella, come senza script; qui i gesti del computer, del dito e della
+// tastiera, e a ogni gesto che cambia qualcosa un evento «scelta» che risale dalla griglia
+(function () {
+  "use strict";
+  var PAROLE = window.pindot.parole;
+  var VOCE = ".miniature[data-scelta] .miniatura";
+  var tipo = "", da = new WeakMap(); // di ogni griglia, l'ultima scelta senza ⇧
+  var mia = false; // le caselle che cambio io non sono un gesto in più
+
+  function casella(m) { return m.localName === "label" ? m.querySelector("input[type=checkbox]") : null; }
+  // si sceglie un pulsante con aria-pressed che non invia un modulo, o un'etichetta con la casella
+  function adatta(m) { return m.localName === "label" ? !!casella(m) : m.localName === "button" && m.hasAttribute("aria-pressed") && !(m.type === "submit" && m.form); }
+  function scelta(m) { var c = casella(m); return c ? c.checked : m.getAttribute("aria-pressed") === "true"; }
+  function spenta(m) { return (casella(m) || m).matches(":disabled") || m.getAttribute("aria-disabled") === "true"; }
+  function tutte(g) { return Array.from(g.querySelectorAll(".miniatura")).filter(function (m) { return m.closest(".miniature") === g; }); }
+  function libere(g) { return tutte(g).filter(function (m) { return adatta(m) && !spenta(m) && m.getClientRects().length; }); }
+
+  function finito(g) {
+    var scelte = tutte(g).filter(function (m) { return adatta(m) && scelta(m); }), n = scelte.length;
+    g.dispatchEvent(new CustomEvent("scelta", { bubbles: true, detail: { scelte: scelte } }));
+    window.pindot.parla(g, n === 0 ? PAROLE.nessunaScelta : n === 1 ? PAROLE.unaScelta : PAROLE.scelte.split("{n}").join(n));
+  }
+  // porta ogni voce allo stato voluto e avvisa una volta sola
+  function applica(g, lista, voluta) {
+    var cambiata = false;
+    lista.forEach(function (m) {
+      var si = voluta(m), c = casella(m);
+      if (scelta(m) === si) return;
+      cambiata = true;
+      if (!c) return m.setAttribute("aria-pressed", String(si));
+      c.checked = si;
+      mia = true;
+      ["input", "change"].forEach(function (t) { c.dispatchEvent(new Event(t, { bubbles: true })); });
+      mia = false;
+    });
+    if (cambiata) finito(g);
+  }
+
+  // Safari può chiamare «mouse» il clic nato da un tocco: vale come si è appoggiato
+  document.addEventListener("pointerdown", function (e) { tipo = e.pointerType; }, true);
+  document.addEventListener("click", function (e) {
+    var m = e.target.closest && e.target.closest(VOCE);
+    if (!m || e.defaultPrevented || !adatta(m)) return;
+    if (e.target === casella(m)) return spenta(m) ? e.preventDefault() : undefined; // la casella fa da sé, e lo dice «change»
+    if (casella(m)) e.preventDefault(); // se no il clic sull'etichetta la commuta
+    if (spenta(m)) return;
+    if (!m.contains(document.activeElement)) (casella(m) || m).focus({ preventScroll: true, focusVisible: !e.detail }); // per i tasti: l'etichetta fermata e Safari non lo danno
+    var g = m.closest(".miniature"), mouse = e.detail && tipo === "mouse"; // detail 0: tastiera, lettore di schermo, script
+    if (mouse && e.shiftKey) {
+      var lista = libere(g), primo = lista.indexOf(da.get(g)), qui = lista.indexOf(m);
+      if (primo >= 0) return applica(g, lista.slice(Math.min(primo, qui), Math.max(primo, qui) + 1), function () { return true; });
+    }
+    da.set(g, m);
+    if (mouse && !e.ctrlKey && !e.metaKey) applica(g, tutte(g).filter(function (x) { return adatta(x) && !spenta(x); }), function (x) { return x === m; });
+    else applica(g, [m], function () { return !scelta(m); });
+  });
+  document.addEventListener("change", function (e) {
+    var c = e.target, m = !mia && c.type === "checkbox" && c.closest(VOCE);
+    if (!m) return;
+    var g = m.closest(".miniature");
+    da.set(g, m);
+    finito(g);
+  });
+
+  // con un menu, un riquadro o una finestra aperti Esc è loro
+  function aperto() {
+    try { return !!document.querySelector("dialog:modal,[popover]:not([popover=manual]):popover-open"); } catch (x) { return false; }
+  }
+  document.addEventListener("keydown", function (e) {
+    var g = !e.defaultPrevented && e.target.closest && e.target.closest(".miniature[data-scelta]");
+    if (!g || e.altKey || e.target.matches("textarea,select,input:not([type=checkbox])")) return;
+    var comando = e.ctrlKey || e.metaKey;
+    if (comando && !e.shiftKey && e.key.toLowerCase() === "a") {
+      e.preventDefault();
+      return applica(g, libere(g), function () { return true; });
+    }
+    if (comando || e.shiftKey) return;
+    if (e.key === "Escape") {
+      // dentro una finestra o un riquadro Esc chiude, e la scelta resta
+      if (g.closest("dialog,[popover]") || aperto()) return;
+      var via = tutte(g).filter(function (m) { return adatta(m) && !spenta(m) && scelta(m); });
+      if (via.length) e.preventDefault();
+      return applica(g, via, function () { return false; });
+    }
+    var m = e.target.closest(".miniatura");
+    if (!m) return;
+    if (e.key === "Enter" && e.target === casella(m)) { // Invio sulla casella invierebbe il modulo
+      e.preventDefault();
+      if (!e.repeat) e.target.click();
+      return;
+    }
+    var passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key], verso = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!passo && !verso) return;
+    var lista = tutte(g).filter(function (x) { return x.getClientRects().length && !(casella(x) || x).matches(":disabled"); });
+    var meta = lista[lista.indexOf(m) + (passo || 0)];
+    if (verso) {
+      // la riga più vicina da quella parte, com'è disposta davvero; lì la foto più vicina di lato
+      var r = m.getBoundingClientRect(), meglio = null;
+      lista.forEach(function (x) {
+        var q = x.getBoundingClientRect(), giu = (q.top - r.top) * verso, lato = Math.abs(q.left - r.left);
+        if (giu > 2 && (!meglio || giu < meglio.giu - 2 || giu < meglio.giu + 2 && lato < meglio.lato)) meglio = { x: x, giu: giu, lato: lato };
+      });
+      meta = meglio && meglio.x;
+    }
+    if (!meta) return;
+    e.preventDefault();
+    (casella(meta) || meta).focus();
+  });
+})();
+
+// ========== ricerca con le parole ==========
+// input[data-parole]: le parole confermate diventano pillole davanti al campo, che resta quello della pagina (name, etichetta, errori).
+// Il suo value è tutto, «a, b, c», e si legge e si scrive come sempre. Nel modulo lo mette «formdata»; reset riparte dal value della pagina
+(function () {
+  "use strict";
+  var PAROLE = window.pindot.parole;
+  var NATIVO = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  // x di icone.svg, in linea come sopra
+  var ICONA = '<svg class="ic ic-piccola" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  var numero = 0;
+
+  function leggi(el) { return NATIVO.get.call(el); }
+  function scrivi(el, v) { NATIVO.set.call(el, v); }
+  // aggiunge le parole di «testo», senza vuoti né doppioni (maiuscole comprese); torna quelle nuove
+  function aggiungi(lista, testo) {
+    return testo.split(",").map(function (p) { return p.trim(); }).filter(function (p) {
+      if (!p || lista.some(function (q) { return q.toLowerCase() === p.toLowerCase(); })) return false;
+      lista.push(p);
+      return true;
+    });
+  }
+  function nomina(frase, p) { return frase.split("{nome}").join(p); }
+
+  // spento e sola lettura valgono per «Togli»; obbligatorio solo finché non c'è una parola
+  function stato(el) {
+    var fermo = el.matches(":disabled") || el.readOnly;
+    el.pindotBox.querySelectorAll(".parole-x").forEach(function (b) { if (b.disabled !== fermo) b.disabled = fermo; });
+    el.toggleAttribute("required", el.pindotObbligo && !el.pindotVoci.length);
+    el.dataset.parole = el.pindotObbligo ? "pronto obbligo" : "pronto"; // una copia del campo riparte da qui
+  }
+  function obbligo(el, si) { el.pindotObbligo = si; stato(el); }
+  function disegna(el) {
+    var box = el.pindotBox;
+    if (el.parentNode !== box) {
+      if (!el.parentNode) return; // staccato: si ridisegna quando torna nella pagina
+      el.before(box); // l'app ha spostato solo il campo: la scatola lo segue
+      box.appendChild(el);
+    }
+    box.querySelectorAll(":scope > .pill").forEach(function (p) { p.remove(); });
+    el.pindotVoci.forEach(function (p) {
+      var pill = document.createElement("span"), x = document.createElement("button");
+      pill.className = "pill";
+      pill.textContent = p;
+      x.type = "button";
+      x.className = "parole-x";
+      x.setAttribute("aria-label", nomina(PAROLE.togli, p));
+      x.innerHTML = ICONA;
+      pill.appendChild(x);
+      box.insertBefore(pill, el);
+    });
+    stato(el);
+  }
+  function cambiato(el, eventi, frase, p) {
+    if (frase) window.pindot.parla(el, nomina(frase, p));
+    eventi.forEach(function (t) { el.dispatchEvent(new Event(t, { bubbles: true })); });
+  }
+
+  function monta(el) {
+    if (el.pindotVoci) return el.parentNode === el.pindotBox ? undefined : disegna(el);
+    var box = document.createElement("div"), fuoco = document.activeElement === el, l = el.closest("label"), testo = leggi(el);
+    var vecchia = el.parentNode.matches(".parole") && el.parentNode; // campo clonato, o messo al posto di un altro
+    el.pindotVoci = [];
+    el.pindotObbligo = el.required || el.dataset.parole === "pronto obbligo";
+    el.pindotBox = box;
+    if (!el.enterKeyHint) el.enterKeyHint = "enter"; // se no con un altro campo dopo il tasto del telefono è «Avanti», e la parola non si conferma
+    box.className = "parole";
+    if (vecchia && el.dataset.parole && (!testo || testo === el.defaultValue)) { // clonato: le sue parole sono le pillole, se l'app non ne ha scritte altre
+      testo = "";
+      vecchia.querySelectorAll(":scope > .pill").forEach(function (p) { aggiungi(el.pindotVoci, p.textContent); });
+    }
+    (vecchia || el).before(box);
+    box.appendChild(el);
+    if (vecchia) vecchia.remove();
+    if (l) l.htmlFor = el.id || (el.id = "pd-parole-" + ++numero); // se no il clic sull'etichetta andrebbe al primo «Togli»
+    aggiungi(el.pindotVoci, testo);
+    scrivi(el, "");
+    var partenza = []; // dalla pagina, non da ciò che c'è: dopo Indietro il browser ci ha già rimesso le parole di prima
+    aggiungi(partenza, el.defaultValue);
+    el.defaultValue = partenza.join(", "); // nella stessa forma di value: se no «a,b» scritto dal server sembra già cambiato
+    Object.defineProperty(el, "value", {
+      configurable: true,
+      get: function () { var l = el.pindotVoci.slice(); aggiungi(l, leggi(el)); return l.join(", "); },
+      set: function (v) { el.pindotVoci = []; aggiungi(el.pindotVoci, v == null ? "" : String(v)); scrivi(el, ""); disegna(el); }
+    });
+    Object.defineProperty(el, "required", {
+      configurable: true,
+      get: function () { return el.pindotObbligo; },
+      set: function (si) { obbligo(el, !!si); }
+    });
+    disegna(el);
+    if (fuoco) el.focus();
+  }
+  function cerca(dove) { dove.querySelectorAll("input[data-parole]").forEach(monta); }
+
+  // la virgola: dal tasto, dalla tastiera del telefono (che non dice quale tasto è) o incollando
+  function digita(e) {
+    var el = e.target;
+    if (!el.pindotVoci || e.isComposing || el.readOnly || leggi(el).indexOf(",") < 0) return;
+    var pezzi = leggi(el).split(","), resto = /^insertFrom/.test(e.inputType) ? "" : pezzi.pop();
+    var nuove = aggiungi(el.pindotVoci, pezzi.join(","));
+    scrivi(el, resto.replace(/^\s+/, ""));
+    disegna(el);
+    if (nuove.length) cambiato(el, ["change"], PAROLE.aggiunta, nuove.join(", "));
+  }
+  document.addEventListener("input", digita, true); // in cattura: l'app legge già il valore a posto
+  document.addEventListener("compositionend", digita, true);
+  function togli(el, i) {
+    var p = el.pindotVoci.splice(i, 1)[0];
+    disegna(el);
+    cambiato(el, ["input", "change"], PAROLE.tolta, p);
+  }
+  document.addEventListener("keydown", function (e) {
+    var el = e.target;
+    // le tastiere dei telefoni compongono ogni parola: lì Invio la conferma. Col 229 Invio è della composizione (giapponese, cinese)
+    if (!el.pindotVoci || e.keyCode === 229 || e.isComposing && e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || el.readOnly) return;
+    if (e.key === "Enter") {
+      if (e.repeat) return e.preventDefault(); // tenuto giù, il secondo invierebbe il modulo
+      if (!leggi(el).trim()) return; // a campo vuoto Invio fa quello di sempre
+      e.preventDefault();
+      var nuove = aggiungi(el.pindotVoci, leggi(el));
+      scrivi(el, "");
+      disegna(el);
+      if (nuove.length) cambiato(el, ["input", "change"], PAROLE.aggiunta, nuove.join(", "));
+    } else if (e.key === "Backspace" && !leggi(el) && !e.repeat && el.pindotVoci.length) {
+      e.preventDefault();
+      togli(el, el.pindotVoci.length - 1);
+    }
+  });
+  // premendo una pillola o il bordo il fuoco resta nel campo: sul telefono la tastiera non va giù e su
+  document.addEventListener("mousedown", function (e) {
+    var box = e.target.closest && e.target.closest(".parole"), el = box && box.querySelector(":scope > input");
+    if (!el || e.target === el) return;
+    e.preventDefault();
+    if (e.target === box) el.focus();
+  });
+  document.addEventListener("click", function (e) {
+    var x = e.target.closest && e.target.closest(".parole-x");
+    if (!x || x.disabled) return;
+    var pill = x.parentNode, el = pill.parentNode.querySelector(":scope > input");
+    e.preventDefault();
+    if (!el) return;
+    togli(el, Array.from(pill.parentNode.querySelectorAll(":scope > .pill")).indexOf(pill));
+    el.focus({ preventScroll: true });
+  });
+  // quante voci manda un altro campo del modulo
+  function quante(c) {
+    if (c.matches(":disabled,fieldset,output,object,button,input:is([type=submit],[type=button],[type=reset],[type=image])")) return 0;
+    if (/^(checkbox|radio)$/.test(c.type)) return +c.checked;
+    if (c.localName === "select") return Array.from(c.selectedOptions).filter(function (o) { return !o.matches(":disabled"); }).length;
+    return c.type === "file" ? c.files.length || 1 : 1;
+  }
+  document.addEventListener("formdata", function (e) {
+    Array.from(e.target.elements).forEach(function (el, qui, tutti) {
+      if (!el.pindotVoci || !el.name || el.matches(":disabled")) return;
+      // altri campi possono avere lo stesso name: si cambia solo la voce di questo, al suo posto
+      var voci = e.formData.getAll(el.name);
+      var i = tutti.slice(0, qui).reduce(function (n, c) { return c.name === el.name ? n + quante(c) : n; }, 0);
+      if (voci[i] !== leggi(el)) i = voci.indexOf(leggi(el));
+      voci[i < 0 ? voci.length : i] = el.value;
+      e.formData.delete(el.name);
+      voci.forEach(function (v) { e.formData.append(el.name, v); });
+    });
+  });
+  // con Indietro il browser rimette ciò che c'era scritto nel campo: uscendo ci si scrive tutto, con una virgola in fondo che fa da segno
+  function campi() { return Array.from(document.querySelectorAll(".parole > input")).filter(function (el) { return el.pindotVoci; }); }
+  window.addEventListener("pagehide", function () { campi().forEach(function (el) { scrivi(el, el.value + ","); }); });
+  window.addEventListener("pageshow", function () {
+    campi().forEach(function (el) { if (leggi(el).indexOf(",") >= 0) el.value = leggi(el); });
+  });
+  document.addEventListener("reset", function (e) {
+    var form = e.target;
+    if (e.defaultPrevented) return;
+    setTimeout(function () { Array.from(form.elements).forEach(function (el) { if (el.pindotVoci) el.value = leggi(el); }); }); // l'evento arriva prima dei valori
+  });
+  // anche i campi nati dopo, e chi viene spento o messo in sola lettura
+  new MutationObserver(function (cambi) {
+    cambi.forEach(function (c) {
+      if (c.type === "attributes") {
+        var el = c.target;
+        if (c.attributeName !== "required") { if (el.matches("input,fieldset")) campi().forEach(stato); }
+        else if (el.pindotVoci && el.hasAttribute("required") !== (el.pindotObbligo && !el.pindotVoci.length)) obbligo(el, el.hasAttribute("required"));
+        return;
+      }
+      c.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.matches("input[data-parole]")) monta(n);
+        cerca(n);
+      });
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "readonly", "required"] });
+  cerca(document);
 })();

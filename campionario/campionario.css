@@ -158,3 +158,8 @@ html{overscroll-behavior-y:auto}
 
 /* gesti di pagina: filtri, frecce e ricerca staccati fra loro */
 .cam-pila{display:flex;flex-direction:column;gap:var(--spazio-3)}
+
+/* riepilogo: il riquadro che scorre ha il suo margine del fuoco, come la pagina */
+.cam-finestra-scorre:has(.riepilogo){scroll-padding-top:var(--riepilogo-sotto)}
+.cam-finestra-scorre>.card{margin:var(--spazio-3) var(--spazio-4)}
+.cam-finestra-scorre>.card.riepilogo{margin-block:var(--spazio-3)}
