@@ -175,7 +175,7 @@
       </div>
       <div class="cam-ruolo">
         <strong>Con lo stato</strong>
-        <span class="cam-nota">Informazioni a destra: non si nasconde mai. Sul telefono resta in alto, i comandi scendono.</span>
+        <span class="cam-nota">Informazioni a destra: non si nasconde mai. Il nome cede prima dei comandi. Sul telefono resta in alto, i comandi scendono.</span>
         <div class="cam-finestra">
           <div class="cam-finestra-scorre" role="region" aria-label="Esempio: con lo stato" tabindex="0">
             <header class="bar">
@@ -187,6 +187,30 @@
               </div>
               <div class="bar-stato"><span><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg>Salvato</span><span class="av tinta-azzurro" role="img" aria-label="Ada Neri">AN</span></div>
             </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con un menu</strong>
+        <span class="cam-nota">Il menu si apre fuori dalla pillola, allineato al comando.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: con un menu" tabindex="0">
+            <header class="bar">
+              <div class="bar-nav"><div class="bar-l"><span class="bar-title">Soci</span></div></div>
+              <div class="acts">
+              <button type="button" class="btn" popovertarget="m-barra" aria-haspopup="menu">Esporta<svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></button>
+              </div>
+            </header>
+            <dialog class="menu" id="m-barra" popover aria-label="Esporta l’elenco">
+              <button type="button" class="menu-v">Foglio di calcolo</button>
+              <button type="button" class="menu-v">Documento PDF</button>
+            </dialog>
             <div class="cam-finestra-riga">Iscrizioni aperte</div>
             <div class="cam-finestra-riga">Quota annuale</div>
             <div class="cam-finestra-riga">Ritrovo di gennaio</div>

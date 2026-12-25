@@ -188,7 +188,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none !important} /* nasconde [hidden] anche sopra display flex o grid */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--tela);overscroll-behavior-y:none} /* niente «tira per ricaricare» di Android */
-body{margin:0;min-height:100dvh;background:var(--tela) radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) var(--spazio-3) var(--spazio-3)/var(--spazio-6) var(--spazio-6);
+body{margin:0;min-height:100dvh;display:flow-root; /* flow-root: il margine alto della barra resta dentro, se no la pagina scorre di quello */
+  background:var(--tela) radial-gradient(circle,var(--puntini) 1px,transparent 1.3px) var(--spazio-3) var(--spazio-3)/var(--spazio-6) var(--spazio-6);
   /* interlinea senza unità (28 su 18, come il ruolo «testo»): chi cambia corpo la eredita in proporzione */
   color:var(--inchiostro);font:var(--peso-testo) var(--corpo-testo)/calc(28/18) var(--font);overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
@@ -263,9 +264,9 @@ strong,b{font-weight:var(--peso-risalto)}
 .btn.nero.conferma:not(.pericolo){background:var(--superficie);color:var(--inchiostro);box-shadow:inset 0 0 0 2px var(--inchiostro)}
 .btn.pericolo:where(:not(:disabled,[aria-disabled="true"],[aria-busy="true"])):active,
 .btn.pericolo.conferma,.btn.pericolo.conferma:hover{background:var(--errore);color:var(--superficie)}
-/* acceso (aria-pressed, lo cambia l'app): come le voci scelte. :is pesa come «.acts .btn», così vale anche nella barra */
-:is(.btn,.acts .btn):is([aria-pressed="true"],.passo[aria-current="step"]):not(.conferma):where(:not(.pericolo:active:not(:disabled,[aria-disabled="true"],[aria-busy="true"]))){background:var(--superficie);box-shadow:inset 0 0 0 2px var(--inchiostro)}
-.btn.nero:is([aria-pressed="true"],.passo[aria-current="step"]):not(.conferma){color:var(--inchiostro)} /* il fondo è diventato bianco */
+/* acceso (aria-pressed, o role="radio" con aria-checked in un gruppo a scelta unica; li cambia l'app): come le voci scelte. :is pesa come «.acts .btn», così vale anche nella barra */
+:is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):not(.conferma):where(:not(.pericolo:active:not(:disabled,[aria-disabled="true"],[aria-busy="true"]))){background:var(--superficie);box-shadow:inset 0 0 0 2px var(--inchiostro)}
+.btn.nero:is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):not(.conferma){color:var(--inchiostro)} /* il fondo è diventato bianco */
 .btn:disabled,.btn[aria-disabled="true"]{opacity:var(--spento);cursor:default}
 /* col fuoco si sbiadisce meno: l'opacità vale anche per l'anello, che così (inchiostro al 70%) è quello normale */
 .btn[aria-disabled="true"]:focus-visible{opacity:max(.7,var(--spento));outline-color:var(--inchiostro)}
@@ -299,10 +300,10 @@ strong,b{font-weight:var(--peso-risalto)}
   .btn[aria-busy="true"]::before{border-width:2px;border-right-color:ButtonFace}
   .btn.nero.conferma:not(.pericolo){forced-color-adjust:none;background:Highlight;color:HighlightText;box-shadow:none}
   /* in attesa nella barra «fitta»: col testo ridipinto dal browser la parola resterebbe sotto l'anello */
-  .bar.fitta>.acts .btn[data-parola][aria-busy="true"]:not([aria-pressed="true"]){forced-color-adjust:none;background:ButtonFace;color:ButtonText}
+  .bar.fitta>.acts .btn[data-parola][aria-busy="true"]:not([aria-pressed="true"],:where([role="radio"])[aria-checked="true"]){forced-color-adjust:none;background:ButtonFace;color:ButtonText}
   /* acceso: pieno del colore di selezione, come le voci scelte; spento e acceso insieme, bordo doppio e testo di sempre */
-  :is(.btn,.acts .btn):is([aria-pressed="true"],.passo[aria-current="step"]):not(.conferma){forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:CanvasText}
-  :is(.btn,.acts .btn):is([aria-pressed="true"],.passo[aria-current="step"]):is(:disabled,[aria-disabled="true"]){background:Canvas;color:GrayText;border:2px solid GrayText}
+  :is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):not(.conferma){forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:CanvasText}
+  :is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):is(:disabled,[aria-disabled="true"]){background:Canvas;color:GrayText;border:2px solid GrayText}
 }
 /* passo: il numero in un tondo, in <b>, concentrico alla punta della pillola. Il passo in corso (aria-current="step") è come acceso, col tondo pieno */
 /* sopra e sotto mai più di quanto lascia il tondo, se no in un pulsante basso lo farebbe crescere */
@@ -341,7 +342,7 @@ html:has(.bar){scroll-padding-top:calc(var(--barra-alta) + var(--spazio-6) + env
 /* la ricerca nella barra: mentre si scrive il browser tiene in vista il cursore, e il margine tolto al solo campo non basta */
 html:has(.bar .inp:focus){scroll-padding-top:0}
 .bar .cerca>.inp{scroll-margin-top:0}
-.bar{position:sticky;top:calc(var(--spazio-3) + env(safe-area-inset-top));z-index:var(--livello-barra);display:flex;align-items:center;gap:var(--spazio-3);min-height:var(--campo-altezza);
+.bar{--nome-minimo:var(--larghezza-scheda);position:sticky;top:calc(var(--spazio-3) + env(safe-area-inset-top));z-index:var(--livello-barra);display:flex;align-items:center;gap:var(--spazio-3);min-height:var(--campo-altezza);
   width:100%;max-width:calc(var(--larghezza-pagina) + var(--spazio-8));margin:calc(var(--spazio-3) + env(safe-area-inset-top)) auto 0;
   padding:0 calc(var(--spazio-4) + env(safe-area-inset-right)) 0 calc(var(--spazio-4) + env(safe-area-inset-left));pointer-events:none}
 .bar>*{pointer-events:auto}
@@ -367,7 +368,9 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
   .bar .bar-back:hover,.bar .bar-home:hover,
   .acts .btn:where(:not(.pri,.nero,.conferma,:active,:disabled,[aria-disabled="true"],[aria-busy="true"])):hover{background:var(--indietro-sopra)}
 }
-/* informazioni, non comandi. Terza colonna: dove la barra ne ha due, la griglia ne aggiunge una; il nome cede coi puntini */
+/* informazioni, non comandi. Terza colonna: dove la barra ne ha due, la griglia ne aggiunge una; il nome cede coi puntini,
+   e il posto che gli è tenuto scende, se no i comandi vanno a capo */
+.bar:has(>.bar-stato){--nome-minimo:var(--miniatura-larghezza)}
 .bar-stato{grid-column:3;flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--spazio-1) var(--spazio-3);max-width:60%;min-height:var(--campo-altezza);
   margin-inline-start:auto;padding:var(--spazio-1) var(--spazio-3);border-radius:var(--pannello-angolo);color:var(--grigio);font-size:var(--corpo-secondario);line-height:var(--interlinea-secondario);overflow-wrap:anywhere}
 :where(.bar-stato>*){display:inline-flex;align-items:center;gap:var(--spazio-2);min-width:0} /* non pesa: il tondo av resta una griglia */
@@ -377,7 +380,7 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
 @media (min-width:760px){ /* non 760.02: a 760 esatti resterebbe un buco */
   .bar>.bar-stato{max-width:var(--larghezza-scheda)} /* in griglia una percentuale si riferirebbe alla sua stessa colonna */
   /* il nome ha sempre un posto suo: se i comandi sono tanti vanno a capo loro */
-  .bar:where(:not(.fissa)):has(>.acts .btn:not([hidden],[hidden] *)){display:grid;grid-template-columns:minmax(min(var(--larghezza-scheda),50%),1fr) minmax(0,auto)}
+  .bar:where(:not(.fissa)):has(>.acts .btn:not([hidden],[hidden] *)){display:grid;grid-template-columns:minmax(min(var(--nome-minimo),50%),1fr) minmax(0,auto)}
   .bar-nav{justify-self:start}
   .bar>.acts{justify-self:end}
 }
@@ -385,7 +388,7 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
   .bar:where(:not(.fissa)):has(>.acts .btn:not([hidden],[hidden] *)){grid-template-columns:minmax(min(var(--miniatura-larghezza),50%),1fr) minmax(0,auto) minmax(min(var(--miniatura-larghezza),50%),1fr)}
   .bar>.acts{justify-self:center;margin:0}
   /* «lunga» (pindot.js): il nome non ci sta coi comandi al centro */
-  .bar.lunga:where(:not(.fissa)):has(>.acts .btn:not([hidden],[hidden] *)){grid-template-columns:minmax(min(var(--larghezza-scheda),50%),1fr) minmax(0,auto)}
+  .bar.lunga:where(:not(.fissa)):has(>.acts .btn:not([hidden],[hidden] *)){grid-template-columns:minmax(min(var(--nome-minimo),50%),1fr) minmax(0,auto)}
   .bar.lunga>.acts{justify-self:end}
 }
 @media (max-width:759.98px){
@@ -653,14 +656,18 @@ input.inp:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 /* si attenua solo il titolo: il motivo scritto resta a piena leggibilità */
 .opt:has(>input:disabled) strong{opacity:.55}
 .opt:has(>input:checked:disabled){background:var(--velo);box-shadow:var(--opt-spenta-ombra)}
-/* data-anello (pindot.js): in Safari il radio raggiunto con la freccia non ha :focus-visible */
-.opt>input[data-anello]:focus{outline:3px solid var(--focus);outline-offset:2px}
+/* l'anello sta attorno a tutta l'etichetta, anche della casella, non al controllo (in Safari quello del radio è quadrato).
+   data-anello (pindot.js): in Safari il radio raggiunto con la freccia non ha :focus-visible. 1: in cima a una finestra c'è posto solo per 4 px.
+   Senza :has il controllo tiene l'anello di sempre */
+:is(.opt,.casella):has(>input:focus-visible),:is(.opt,.casella):has(>input[data-anello]:focus){outline:3px solid var(--focus);outline-offset:1px}
+:is(.opt,.casella):has(>input:focus-visible)>input{outline:0}
+.casella:has(>input:focus-visible),.casella:has(>input[data-anello]:focus){border-radius:var(--campo-angolo)} /* solo col fuoco: gli angoli tondi toglierebbero un pezzo al bersaglio */
+.card:not(.pieno) :is(.opt,.casella):has(>input:focus){outline-offset:calc(var(--spazio-1) * -1)} /* dentro: la scheda taglia ciò che esce */
 .opt:has(>input:not(:disabled)):active{transform:scale(.98)}
 
 /* casella e pallino semplici: la riga è il bersaglio, senza scheda né bordo; il controllo di sistema sta sulla prima riga */
 .casella{display:flex;align-items:flex-start;gap:var(--spazio-3);min-height:var(--casella-riga);padding-block:max(0px,(var(--casella-riga) - var(--interlinea-testo)) / 2);line-height:var(--interlinea-testo);cursor:pointer}
 .casella>input{flex:none;width:var(--casella-lato);height:var(--casella-lato);margin:calc((var(--interlinea-testo) - var(--casella-lato)) / 2) 0 0;cursor:inherit}
-.casella>input[data-anello]:focus{outline:3px solid var(--focus);outline-offset:2px} /* come in .opt */
 .casella>span{min-width:0;overflow-wrap:anywhere}
 .casella:has(>input:disabled){opacity:var(--spento);cursor:default}
 /* dove lo spazio fra i pezzi lo dà il contenitore, fra due caselle non ce n'è */
@@ -725,7 +732,8 @@ input.inp:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 }
 
 /* ========== messaggio fisso ========== */
-/* neutro a fondo pieno; con una tinta, in vetro. --prima è l'altezza della prima riga: il testo sta al centro del primo comando */
+/* neutro a fondo pieno; con una tinta, in vetro. --prima è l'altezza della prima riga: un testo di una riga sta al centro del comando.
+   I comandi accanto al testo stanno al centro in verticale; l'icona resta sulla prima riga */
 .messaggio{--prima:var(--interlinea-testo);--lato:var(--spazio-5);position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--spazio-3) var(--spazio-4);min-width:0;padding:var(--spazio-4) var(--lato);
   border-radius:var(--scheda-angolo);background:var(--superficie);color:var(--inchiostro);box-shadow:var(--ombra-bassa);overflow-wrap:anywhere}
 .messaggio+.messaggio{margin-top:var(--spazio-3)}
@@ -738,11 +746,11 @@ input.inp:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 .messaggio-t{flex:1 1 calc(var(--spazio-12) * 5);min-width:0;padding-block:calc((var(--prima) - var(--interlinea-testo)) / 2)}
 .messaggio-t strong{display:block}
 .messaggio-t p{max-width:44ch}
-.messaggio-az{display:flex;flex-wrap:wrap;gap:var(--spazio-2);max-width:100%}
+.messaggio-az{display:flex;flex-wrap:wrap;align-self:center;gap:var(--spazio-2);max-width:100%}
 /* sul vetro il tasto si confonde col fondo: bianco con l'ombra, come le pillole */
-.messaggio[class*="tinta-"] .btn:where(:not(.pri,.nero,.conferma,.pericolo:active,[aria-pressed="true"])){background:var(--superficie);box-shadow:var(--ombra-bassa)}
+.messaggio[class*="tinta-"] .btn:where(:not(.pri,.nero,.conferma,.pericolo:active,[aria-pressed="true"],[role="radio"][aria-checked="true"])){background:var(--superficie);box-shadow:var(--ombra-bassa)}
 @media (hover:hover) and (pointer:fine){
-  .messaggio[class*="tinta-"] .btn:where(:not(.pri,.nero,.conferma,:active,[aria-pressed="true"],:disabled,[aria-disabled="true"],[aria-busy="true"])):hover{background:var(--riga-sopra)}
+  .messaggio[class*="tinta-"] .btn:where(:not(.pri,.nero,.conferma,:active,[aria-pressed="true"],[role="radio"][aria-checked="true"],:disabled,[aria-disabled="true"],[aria-busy="true"])):hover{background:var(--riga-sopra)}
 }
 @media (max-width:519.98px){
   .messaggio{--lato:var(--spazio-4)}
@@ -1066,6 +1074,8 @@ html:has(.menu[data-modo="foglio"][open]){overflow:hidden} /* il dito sul velo n
 .tab :is(th,td).n{text-align:right;font-variant-numeric:tabular-nums}
 .tab td.n{white-space:nowrap} /* una cifra non si spezza mai; il titolo della colonna sì, fra le parole */
 .tab :is(tbody,tfoot) :is(th,td){border-top:1px solid var(--linea)}
+/* senza thead non c'è niente da separare sopra la prima riga; sotto un titolo in vista il filo resta */
+.tab>:is(tbody:first-child,caption.sr+tbody)>tr:first-child>*{border-top:0}
 .tab tfoot :is(th,td){font-weight:var(--peso-risalto);border-top-color:var(--inchiostro)}
 /* un comando senza fondo dentro una cella non alza la riga: i margini negativi gli tolgono ciò che supera l'interlinea */
 .tab td>form:has(>.nudo){display:contents}
@@ -1312,7 +1322,7 @@ html:has(.menu[data-modo="foglio"][open]){overflow:hidden} /* il dito sul velo n
 /* aside.pannello: una colonna di lavoro di lato (le colonne le fa l'app). Sta ferma sotto la barra e, se è alta, scorre da sé; sotto i 760 è un blocco nel flusso.
    --barra-alta la misura pindot.js. align-self: in una griglia o in flex non si allunga, se no non avrebbe dove stare ferma */
 .pannello{--sopra:calc(var(--barra-alta) + var(--spazio-6));position:sticky;align-self:start;top:calc(var(--sopra) + env(safe-area-inset-top));
-  max-height:calc(100dvh - var(--sopra) - var(--spazio-3) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --massimo:calc(100dvh - var(--sopra) - var(--spazio-3) - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:var(--massimo);
   overflow:auto;overscroll-behavior:contain;scroll-padding-block:var(--spazio-2);display:flex;flex-direction:column;gap:var(--spazio-3);min-width:0;padding:var(--spazio-4);border-radius:var(--pannello-angolo);
   background:var(--velo-barra);-webkit-backdrop-filter:blur(var(--spazio-5));backdrop-filter:blur(var(--spazio-5));box-shadow:var(--ombra-alta)}
 html:not(:has(.bar)) .pannello{--sopra:var(--spazio-3)} /* senza barra sta in cima */
@@ -1320,6 +1330,8 @@ html:not(:has(.bar)) .pannello{--sopra:var(--spazio-3)} /* senza barra sta in ci
 .pannello>form{display:contents}
 .pannello>:is(.fld,.err.blocco),.pannello>form>:is(.fld,.err.blocco){margin-bottom:0}
 .pannello .fld+.err{margin:calc(var(--spazio-1) * -1) 0 0}
+/* alto: a tutta altezza anche con poco dentro */
+@media screen and (min-width:760px){.pannello.alto{height:var(--massimo)}}
 @media print,(max-width:759.98px){.pannello{position:static;max-height:none;overflow:visible}}
 @media (prefers-reduced-transparency:reduce){.pannello{background:var(--superficie);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (forced-colors:active){.pannello{border:1px solid CanvasText}}

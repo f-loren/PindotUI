@@ -204,10 +204,10 @@ Con «trasparenza ridotta» le pillole diventano bianche piene.
 Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 26px, comandi e scelte a pillola. Un oggetto dentro un altro ha l'angolo più piccolo del contenitore.
 
 ## Components
-- **Barra galleggiante**: pillola alta 44px con Indietro e nome; i comandi in una seconda pillola al centro. Ciò che scorre svanisce nel colore della tela prima delle pillole: nessun comando si vede o si tocca dietro un altro.
-- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40% (65% in `compatta`). Chi è solo un'icona ha sempre il nome (`aria-label` e `title`). Dentro una riga o una cella il comando è `nudo`: senza fondo a riposo, col fondo di sempre al passaggio e alla pressione.
+- **Barra galleggiante**: pillola alta 44px con Indietro e nome; i comandi in una seconda pillola al centro. Ciò che scorre svanisce nel colore della tela prima delle pillole: nessun comando si vede o si tocca dietro un altro. Il margine alto della barra non fa scorrere la pagina. Da 760 px il nome ha un posto suo (240, o metà barra; 160 se c'è lo stato a destra): il resto va ai comandi.
+- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40% (65% in `compatta`). Chi è solo un'icona ha sempre il nome (`aria-label` e `title`). Dentro una riga o una cella il comando è `nudo`: senza fondo a riposo, col fondo di sempre al passaggio e alla pressione. In un gruppo a scelta unica (`role="radio"`) la voce scelta ha l'aspetto di un comando acceso.
 - **Barra fissa**: piena, su `superficie`, col filo `linea` sotto; niente pillole, ombre, velo né sfocatura. Un campo di ricerca dentro è su `velo`, senza ombra.
-- **Casella e pallino**: il controllo del sistema color inchiostro e la sua parola, senza scheda né bordo; si tocca tutta la riga. Per una scelta che non ha bisogno di spiegazione.
+- **Casella e pallino**: il controllo del sistema color inchiostro e la sua parola, senza scheda né bordo; si tocca tutta la riga. Per una scelta che non ha bisogno di spiegazione. L'anello del fuoco, qui e nell'opzione, sta attorno a tutta l'etichetta.
 - **Tendina in riga**: larga quanto la parola, senza fondo, la parola allineata alla colonna.
 - **Scheda a righe**: righe da 56px, testo a sinistra, cifre o miniature a destra, separatore `linea`.
 - **Schede affiancate**: colonne da almeno 272px, una sola sul telefono.
@@ -215,7 +215,10 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Scelta a pillola**: due o tre voci su `velo`, la scelta in bianco con ombra leggera.
 - **Voci da accendere (chips), tendina scelta**: bianco con contorno inchiostro da 2px, mai pieno nero.
 - **Opzione**: riga su `velo` con il pallino nativo color inchiostro, titolo e una riga di spiegazione; la scelta è bianca col contorno inchiostro (in `compatta` fondo `tasto`, le altre senza fondo); spenta, solo il titolo al 55% e il motivo scritto resta pieno.
-- **Menu**: tasto destro o ⋯ al computer (riquadro nel punto del mouse), pressione lunga o ⋯ al tocco (foglio dal basso). Ogni azione sta in un posto solo, nella barra o nel menu.
+- **Menu**: tasto destro o ⋯ al computer (riquadro nel punto del mouse), pressione lunga o ⋯ al tocco (foglio dal basso). Ogni azione sta in un posto solo, nella barra o nel menu. Aperto dalla barra, il riquadro sta fuori dalla pillola (o dalla barra fissa) e non ne copre il bordo.
+- **Messaggio fisso**: i comandi accanto al testo stanno al centro in verticale.
+- **Tabella di cifre**: senza intestazione, nessun filo sopra la prima riga.
+- **Pannello**: colonna di lavoro di lato, alta quanto il contenuto o, a richiesta, quanto lo schermo.
 - **Riquadro a comparsa**: si apre da un pulsante, accanto, galleggiante come il menu ma con campi e testo; non ferma la pagina.
 - **Linguette**: voci larghe quanto la parola su `velo`, l'aperta in bianco; vanno a capo.
 - **Sezione che si apre**: una riga con la freccia, da sola o dentro una scheda.

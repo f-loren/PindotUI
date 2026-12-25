@@ -949,3 +949,25 @@ test("window.pindot.disarma() toglie la conferma in attesa", async () => {
   }
   await contesto.close();
 });
+
+test("role=radio con aria-checked=true ha l'aspetto di aria-pressed=true: da solo, in barra, su tinta, da passo, in colori forzati", async () => {
+  const coppia = (id, classi = "btn", altro = "") => `<button type="button" class="${classi}" id="${id}-p" aria-pressed="true" ${altro}>Elenco</button><button type="button" class="${classi}" id="${id}-r" role="radio" aria-checked="true" ${altro}>Elenco</button>`;
+  const html = `<div>${coppia("solo")}</div><div>${coppia("nero", "btn nero")}</div><div>${coppia("spento", "btn", 'aria-disabled="true"')}</div><div>${coppia("passo", "btn passo")}</div>
+    <div class="acts">${coppia("barra")}</div><div class="messaggio tinta-verde"><div class="messaggio-az">${coppia("tinta")}</div></div>
+    <button type="button" class="btn" id="no" role="radio" aria-checked="false">Griglia</button><button type="button" class="btn" id="liscio">Griglia</button>`;
+  const nomi = ["backgroundColor", "boxShadow", "color", "borderTopWidth", "borderTopColor"];
+  for (const altro of [{}, { forcedColors: "active" }]) {
+    const { page, contesto } = await banco(misure(1440, altro), html);
+    const di = (id) => page.locator(`#${id}`).evaluate((e, nomi) => nomi.map((n) => getComputedStyle(e)[n]), nomi);
+    const sopra = async (id) => { await page.locator(`#${id}`).hover({ force: true }); await page.waitForTimeout(200); return di(id); };
+    for (const id of ["solo", "nero", "spento", "passo", "barra", "tinta"]) {
+      assert.deepEqual(await di(`${id}-r`), await di(`${id}-p`), id);
+      assert.deepEqual(await sopra(`${id}-r`), await sopra(`${id}-p`), `${id}, mouse sopra`);
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(200);
+    }
+    assert.deepEqual(await di("no"), await di("liscio"));
+    assert.notDeepEqual(await di("solo-r"), await di("liscio"));
+    await contesto.close();
+  }
+});

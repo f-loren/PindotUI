@@ -187,8 +187,8 @@ for (const pagina of PAGINE) {
       const f = await page.evaluate(() => {
         const el = document.activeElement;
         if (el === document.body) return { fuori: true };
-        // l'anello deve vedersi: su un input invisibile sta sulla voce accanto, in un campo con l'unità sulla scatola, di una tabella sulla sua scheda, di un collegamento steso sulla riga
-        const s = getComputedStyle(getComputedStyle(el).opacity === "0" ? el.nextElementSibling : el.closest(el.matches(".tab-w") ? ".card" : el.matches(".riga-link") ? ".drow, .srow" : ".fld-u") ?? el);
+        // l'anello deve vedersi: su un input invisibile sta sulla voce accanto, in un campo con l'unità sulla scatola, di un'opzione o casella sull'etichetta, di una tabella sulla sua scheda, di un collegamento steso sulla riga
+        const s = getComputedStyle(getComputedStyle(el).opacity === "0" ? el.nextElementSibling : el.closest(el.matches(".tab-w") ? ".card" : el.matches(".riga-link") ? ".drow, .srow" : el.matches(".opt>input, .casella>input") ? ".opt, .casella" : ".fld-u") ?? el);
         // l'opacità (anche di chi sta sopra) sbiadisce anche l'anello: col bianco dietro deve restare a 3:1
         let opacita = 1;
         for (let e = el; e; e = e.parentElement) opacita *= e === el && s.opacity === "0" ? 1 : Number(getComputedStyle(e).opacity);

@@ -751,3 +751,48 @@ test("fissa con lo stato vuoto: i comandi arrivano al margine", async () => {
   assert.equal((await scatole(page))[".acts"].r, 1200 - 24);
   await contesto.close();
 });
+
+test("il margine della barra non fa scorrere la pagina; un body flex o griglia dell'app resta com'è", async () => {
+  for (const larghezza of [390, 1440]) {
+    const { page, contesto } = await apre(larghezza);
+    await page.evaluate(() => { document.querySelector("main").innerHTML = "uno"; });
+    await fermo(page);
+    assert.deepEqual(await page.evaluate(() => [document.documentElement.scrollHeight - innerHeight, getComputedStyle(document.body).display, document.querySelector(".bar").getBoundingClientRect().top]), [0, "flow-root", 12], `${larghezza}`);
+    for (const display of ["flex", "grid"]) {
+      await page.evaluate((d) => { document.head.insertAdjacentHTML("beforeend", `<style>body{display:${d}}</style>`); }, display);
+      assert.equal(await page.evaluate(() => getComputedStyle(document.body).display), display);
+    }
+    await contesto.close();
+  }
+});
+
+test("con lo stato il nome tiene 160 invece di 240: fra 760 e 794 i comandi restano su una riga", async () => {
+  const ic = (n) => `<svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#${n}"/></svg>`;
+  const stato = `<div class="bar-stato"><span role="status">${ic("check")}Salvato</span><span class="av">L</span></div>`;
+  const acts = `<a class="btn passo" href="#su" aria-current="step"><b>1</b>Impagina</a><a class="btn passo" href="#su"><b>2</b>Esporta</a><a class="btn pri" href="#su">Esporta PDF ${ic("arrow-right")}</a>`;
+  for (const larghezza of [760, 794, 1100]) {
+    const { page, contesto } = await apre(larghezza, "#compatta");
+    await page.evaluate(([stato, acts]) => {
+      document.querySelector(".acts").innerHTML = acts;
+      document.querySelector(".bar").insertAdjacentHTML("beforeend", stato);
+    }, [stato, acts]);
+    await nome(page, "Sardegna, settembre");
+    const r = await rettangoli(page), s = await page.locator(".bar-stato").evaluate((e) => e.getBoundingClientRect().left);
+    assert.equal(r.comandi.h, 44, `${larghezza}: comandi su più righe`);
+    assert.ok(separati(r.nome, r.comandi) && r.comandi.r <= s, `${larghezza}: si sovrappongono`);
+    assert.equal(r.largo, r.vw);
+    await nome(page, LUNGO); // il nome cede, ma non sotto il suo posto
+    const l = await rettangoli(page);
+    assert.ok(l.nav.w >= 160 - 0.5 && l.comandi.h === 44, `${larghezza}: nome ${l.nav.w}, comandi ${l.comandi.h}`);
+    assert.equal(await page.locator(".bar").evaluate((e) => e.classList.contains("lunga")), true);
+    await contesto.close();
+  }
+});
+
+test("senza stato il nome tiene ancora 240", async () => {
+  const { page, contesto } = await apre(760);
+  await comandi(page, CINQUE);
+  await nome(page, LUNGO);
+  assert.match(await page.locator(".bar").evaluate((e) => getComputedStyle(e).gridTemplateColumns), /^2[4-9]\d(\.\d+)?px /);
+  await contesto.close();
+});

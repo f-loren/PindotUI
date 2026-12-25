@@ -631,3 +631,33 @@ test("date e ore: il testo sta a metà altezza, anche con l'unità", async () =>
     await contesto.close();
   }
 });
+
+test("window.pindotParole, anche solo in parte, cambia le parole della libreria; gli attributi vincono; il nome resta com'è scritto", async () => {
+  const parole = { spazi: "Spaces only.", spunta: "Tick {nome} here", compila: "“{nome}” is missing", controlla: "Check {nome}", facoltativo: "(optional)",
+    errore: "Error: ", nonInviato: "Not sent", attesa: "Loading", azioni: "Actions", annulla: "Undo" };
+  const html = `<form id="f" data-errori>
+    <div class="fld"><label class="fld-l" for="a">Price $& $' (optional)</label><input class="inp" id="a" required></div>
+    <div class="fld"><label class="fld-l" for="b">Email</label><input class="inp" id="b" type="email" value="x"></div>
+    <div class="fld"><label class="fld-l" for="c">Note</label><input class="inp" id="c" required value="  "></div>
+    <div class="fld"><label class="fld-l" for="d">City</label><select class="inp" id="d" required><option value=""></option></select></div>
+    <label class="casella"><input type="checkbox" id="e" required><span>Rules</span></label>
+    <div class="fld"><label class="fld-l" for="g">Year</label><input class="inp" id="g" required data-vuoto="Scrivi l’anno."></div>
+    <button type="submit" class="btn" id="salva" data-attesa="Attendi">Salva</button></form>
+    <button type="button" class="btn" id="lento" style="--durata-attesa:1ms">Lento</button>`;
+  const { page, contesto, errori } = await apri(amb.browser, amb.url(PAGINA), { ...misure(1440), prima: (c) => c.addInitScript((p) => { window.pindotParole = p; }, parole) });
+  await page.evaluate((h) => { document.querySelector("main").innerHTML = h; }, html);
+  await page.locator("#salva").click();
+  await page.waitForSelector(".err.blocco a");
+  assert.equal(await page.locator(".err.blocco strong").textContent(), "Not sent");
+  assert.deepEqual(await page.locator(".err.blocco a").allTextContents(),
+    ["“Price $& $'” is missing", "Check Email", "“Note” is missing", "Scegli una voce in «City».", "Tick Rules here", "Scrivi l’anno."]);
+  assert.equal(await page.locator("#c").evaluate((c) => c.validationMessage), "Spaces only.");
+  assert.match(await page.locator("#a ~ .err").textContent(), /^Error: /);
+  await page.locator("#lento").evaluate((b) => b.setAttribute("aria-busy", "true"));
+  await page.waitForFunction(() => document.querySelector("[aria-live]").textContent === "Loading");
+  await page.evaluate(() => { window.avviso("Removed", () => {}); window.menu.apri({ x: 10, y: 10 }, [{ testo: "Open", azione() {} }]); });
+  assert.equal(await page.locator(".toast .btn").getAttribute("aria-label"), "Undo");
+  assert.equal(await page.locator("dialog.menu[data-creato]").getAttribute("aria-label"), "Actions");
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});

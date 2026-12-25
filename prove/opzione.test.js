@@ -173,7 +173,7 @@ test("tastiera: Tab arriva a opzioni e interruttori, anche nati dopo, con l'anel
   await page.evaluate((h) => document.querySelector("main").insertAdjacentHTML("beforeend", h), `<div class="card">${riga("z", "Nata dopo")}</div>`);
   for (const id of ["a", "s", "z"]) {
     await page.keyboard.press("Tab");
-    assert.deepEqual(await page.evaluate(() => [document.activeElement.id, getComputedStyle(document.activeElement).outlineStyle]), [id, "solid"]);
+    assert.deepEqual(await page.evaluate(() => [document.activeElement.id, getComputedStyle(document.activeElement.closest(".opt") ?? document.activeElement).outlineStyle]), [id, "solid"]);
     await page.keyboard.press("Space");
     assert.equal(await acceso(page, `#${id}`), true, id);
   }
@@ -188,7 +188,7 @@ test("opzione a scelta unica: con le frecce il radio è segnato per Safari, e co
   await page.locator("#b").evaluate((e) => e.blur());
   await page.locator("#o-a").click();
   await page.locator("#a").evaluate((e) => e.setAttribute("data-anello", ""));
-  assert.deepEqual(await page.locator("#a").evaluate((e) => [e === document.activeElement && !e.matches(":focus-visible"), getComputedStyle(e).outlineStyle]), [true, "solid"]);
+  assert.deepEqual(await page.locator("#a").evaluate((e) => [e === document.activeElement && !e.matches(":focus-visible"), getComputedStyle(e.closest(".opt")).outlineStyle]), [true, "solid"]);
   await contesto.close();
 });
 
@@ -374,4 +374,49 @@ test("drow sola: una pillola larga quanto serve, alta come un pulsante; due di f
   const p = page.locator(".drow.sola").first();
   assert.deepEqual(await p.evaluate((e) => [getComputedStyle(e).borderTopWidth, e.offsetHeight]), ["1px", 36]);
   await contesto.close();
+});
+
+test("l'anello del fuoco sta attorno a tutta l'etichetta, mai tagliato in finestra, riquadro, pannello e cella; anche in colori forzati", async () => {
+  const casella = (id) => `<label class="casella"><input type="checkbox" id="${id}"><span>Gli avvisi</span></label>`;
+  const una = (id) => `<label class="opt"><input type="radio" name="${id}" id="${id}"><span><strong>Uno</strong></span></label>`;
+  const html = `<dialog class="foglio" id="f" aria-label="Scelte"><div class="sh-body">${una("in-finestra")}${casella("in-finestra-c")}</div></dialog>
+    <div class="riquadro">${casella("in-riquadro")}${una("in-riquadro-o")}</div>
+    <aside class="pannello">${una("in-pannello")}${casella("in-pannello-c")}</aside>
+    <div class="card"><div class="tab-w"><table class="tab"><tbody><tr><td><label class="casella"><input type="checkbox" id="sola" aria-label="Scegli la riga"></label></td><td>Riga</td></tr></tbody></table></div></div>`;
+  const guarda = (page, id) => page.locator(`#${id}`).evaluate((i) => {
+    const l = i.parentElement, s = getComputedStyle(l), q = l.getBoundingClientRect(), fuori = parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset);
+    const tagliato = [];
+    for (let e = l.parentElement; e && e !== document.body; e = e.parentElement) {
+      if (getComputedStyle(e).overflow === "visible") continue;
+      const r = e.getBoundingClientRect();
+      if (q.left - fuori < r.left - 0.5 || q.right + fuori > r.right + 0.5 || q.top - fuori < r.top - 0.5 || q.bottom + fuori > r.bottom + 0.5) tagliato.push(e.className);
+    }
+    return [s.outlineStyle, getComputedStyle(i).outlineStyle, tagliato];
+  });
+  for (const altro of [{}, { forcedColors: "active" }]) {
+    const { page, contesto } = await banco(misure(1440, altro), html);
+    for (const id of ["in-riquadro", "in-riquadro-o", "in-pannello", "in-pannello-c", "sola", "in-finestra", "in-finestra-c"]) {
+      if (id === "in-finestra") await page.locator("#f").evaluate((d) => d.showModal());
+      await page.keyboard.press("Shift"); // da tastiera: il fuoco dato da script vale come :focus-visible
+      await page.locator(`#${id}`).focus();
+      assert.deepEqual(await guarda(page, id), ["solid", "none", []], id);
+    }
+    await contesto.close();
+  }
+});
+
+test("in una scheda, che taglia ciò che esce, l'anello di opzione e casella sta dentro", async () => {
+  const html = `<div class="card"><label class="opt"><input type="checkbox" id="o"><span><strong>Uno</strong></span></label></div>
+    <div class="card"><form><fieldset class="fld"><label class="casella"><input type="checkbox" id="c"><span>Due</span></label></fieldset></form></div>
+    <div class="card pieno"><label class="opt"><input type="checkbox" id="p"><span><strong>Tre</strong></span></label></div>`;
+  for (const [cls, dentro] of [["o", true], ["c", true], ["p", false]]) {
+    const { page, contesto } = await banco(misure(1440), html);
+    await page.keyboard.press("Shift");
+    await page.locator(`#${cls}`).focus();
+    const [stile, fuori] = await page.locator(`#${cls}`).evaluate((i) => { const s = getComputedStyle(i.parentElement); return [s.outlineStyle, parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset)]; });
+    assert.equal(stile, "solid", cls);
+    assert.equal(fuori <= 0, dentro, `${cls} ${fuori}`);
+    assert.notEqual(await page.locator(`#${cls}`).evaluate((i) => getComputedStyle(i.parentElement).borderTopLeftRadius), "0px", cls);
+    await contesto.close();
+  }
 });

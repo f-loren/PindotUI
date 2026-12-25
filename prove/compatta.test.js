@@ -250,7 +250,7 @@ const MISURE = `<input class="inp" id="campo" aria-label="Campo"><select class="
   <div class="fld-u" id="unita"><input class="inp" id="quota" value="20"><label for="quota">€</label></div>
   <div class="cerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><input class="inp" type="search" aria-label="Cerca" placeholder="Cerca" value="Gdj"><button type="button" class="cerca-x" id="x" aria-label="Svuota">${ic("x")}</button></div>
   <div class="menu" role="group" style="display:flex"><button type="button" class="menu-v" id="voce">Voce</button></div>
-  <div class="card"><div class="tab-w"><table class="tab"><tbody><tr id="riga"><th scope="row">Anna</th><td class="n">1</td></tr></tbody></table></div></div>
+  <div class="card"><div class="tab-w"><table class="tab"><thead><tr><th scope="col">Voce</th></tr></thead><tbody><tr id="riga"><th scope="row">Anna</th><td class="n">1</td></tr></tbody></table></div></div>
   <label class="casella" id="casella"><input type="checkbox"><span>Avvisi</span></label>
   <header class="bar"><div class="bar-nav"><div class="bar-l"><span class="bar-title">Soci</span></div></div><div class="acts"><button type="button" class="btn">Nuovo</button></div></header>
   <div class="toast" data-resta><span>Fatto</span></div>
@@ -408,7 +408,7 @@ test("tabella coi comandi nudi: la riga non cresce, e nome e tendina stanno sull
   const nome = (dentro) => `<th scope="row">${dentro}</th>`;
   const comandi = `<td class="n">10</td><td>${tendina("")}</td><td>${nudo("", "ib piccolo", ic("pencil"), 'aria-label="Modifica"')}</td>`;
   const segno = `<span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;background:red"></i>HHHH</span>`;
-  const html = `<div class="card"><div class="tab-w"><table class="tab"><tbody><tr id="liscia">${nome("HHHH")}${comandi}</tr><tr id="segnata">${nome(segno)}${comandi}</tr><tr id="testo">${nome("HHHH")}<td class="n">1</td><td>a</td><td>b</td></tr></tbody></table></div></div>`;
+  const html = `<div class="card"><div class="tab-w"><table class="tab"><thead><tr><th scope="col">Voce</th></tr></thead><tbody><tr id="liscia">${nome("HHHH")}${comandi}</tr><tr id="segnata">${nome(segno)}${comandi}</tr><tr id="testo">${nome("HHHH")}<td class="n">1</td><td>a</td><td>b</td></tr></tbody></table></div></div>`;
   for (const [larghezza, classi, riga] of [[1440, "", 53], [1440, "compatta", tk("tabella-altezza") + 1], [390, "compatta", 49], [1440, "grande", null]]) {
     const { page, contesto } = await pagina(larghezza, classi, html, { deviceScaleFactor: 4 });
     const attesa = riga ?? await alto(page, "#testo"), dove = `${larghezza} «${classi}»`;
@@ -462,7 +462,7 @@ test("casella e pallino: controllo sulla prima riga, tutta la riga si tocca, in 
     assert.equal(await page.locator("#lunga input").isChecked(), true, "l'angolo della riga");
     await page.locator("#r1 input").focus();
     await page.keyboard.press("ArrowDown");
-    assert.deepEqual(await page.evaluate(() => [r2.querySelector("input").hasAttribute("data-anello"), getComputedStyle(r2.querySelector("input")).outlineStyle]), [true, "solid"]);
+    assert.deepEqual(await page.evaluate(() => [r2.querySelector("input").hasAttribute("data-anello"), getComputedStyle(r2).outlineStyle]), [true, "solid"]);
     assert.ok(parseFloat((await stile(page, "#r2 input", ["scrollMarginTop"]))[0]) > 0);
     await page.emulateMedia({ forcedColors: "active" });
     assert.deepEqual(await stile(page, "#spenta", ["opacity"]), ["1"]);

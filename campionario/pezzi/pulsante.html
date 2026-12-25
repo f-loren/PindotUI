@@ -98,6 +98,14 @@
         </div>
       </div>
       <div class="cam-ruolo">
+        <strong>Scelta unica</strong>
+        <span class="cam-nota">Voci <code>radio</code> in un gruppo: quella scelta è come un comando acceso.</span>
+        <div class="cam-fila" role="radiogroup" aria-label="Vista">
+          <button type="button" class="btn" role="radio" aria-checked="true" data-esempio-unico>Elenco</button>
+          <button type="button" class="btn" role="radio" aria-checked="false" data-esempio-unico>Griglia</button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
         <strong>In attesa</strong>
         <span class="cam-nota">Il comando è partito: non si può premere due volte. L’anello compare solo se l’attesa supera un secondo.</span>
         <div class="cam-fila">
@@ -175,6 +183,7 @@
         <div><dt>data-conferma</dt><dd>le parole della conferma a due tocchi</dd></div>
         <div><dt>disabled, aria-disabled</dt><dd>spento</dd></div>
         <div><dt>aria-pressed</dt><dd>acceso (<code>true</code>) o spento (<code>false</code>): lo cambia l’app</dd></div>
+        <div><dt>role="radio"</dt><dd>con <code>aria-checked</code>, in un <code>radiogroup</code>: la voce scelta ha l’aspetto di acceso</dd></div>
         <div><dt>aria-busy</dt><dd>in attesa: <code>aria-busy="true"</code>, lo mette e lo toglie l’app</dd></div>
         <div><dt>data-attesa</dt><dd>le parole dette dal lettore di schermo se l’attesa è lunga</dd></div>
         <div><dt>etichetta</dt><dd>il nome o la domanda di conferma che appaiono vicino al pulsante; lo crea lo script</dd></div>
@@ -232,6 +241,8 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-esempio-acceso]");
     if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    const u = e.target.closest("[data-esempio-unico]");
+    if (u) for (const v of u.parentElement.children) v.setAttribute("aria-checked", v === u);
   });
 </script>
 </body>

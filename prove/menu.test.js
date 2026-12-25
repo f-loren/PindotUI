@@ -955,3 +955,47 @@ test("colori forzati: contorno al menu, al ⋯ e alla voce scelta; trasparenza r
   assert.deepEqual(await r.page.locator("#m1").evaluate((m) => [getComputedStyle(m).backgroundColor, getComputedStyle(m).backdropFilter]), ["rgb(255, 255, 255)", "none"]);
   await r.contesto.close();
 });
+
+test("dalla barra il riquadro si stacca dal gruppo, o dalla barra fissa, ed è allineato al comando", async () => {
+  const cmd = (id) => `<button type="button" class="btn" id="c-${id}" popovertarget="${id}" aria-haspopup="menu">Menu</button>`;
+  const barra = (cls) => `<header class="bar ${cls}"><div class="bar-nav"><div class="bar-l"><h1 class="bar-title">Soci</h1></div></div><div class="acts">${cmd("m1")}</div><div class="bar-stato">${cmd("m2")}</div></header>
+    ${menu("m1", v("Uno") + v("Due"))}${menu("m2", v("Uno") + v("Due"))}`;
+  // [stacco verticale dal gruppo, scarto orizzontale dal comando]
+  const posto = (page, id, gruppo) => page.evaluate(([id, gruppo]) => {
+    const r = (s) => document.querySelector(s).getBoundingClientRect(), m = r(`#${id}`), c = r(`#c-${id}`), g = r(gruppo);
+    return [m.top >= g.bottom ? m.top - g.bottom : -(g.top - m.bottom), Math.min(Math.abs(m.left - c.left), Math.abs(m.right - c.right))];
+  }, [id, gruppo]);
+  for (const [larghezza, cls, gruppi, attesi] of [
+    [1200, "", [".acts", ".bar-stato"], 4],
+    [1200, "fissa", [".bar", ".bar"], 4],
+    [600, "", [".acts", ".bar-stato"], null], // col mouse in una finestra stretta i comandi stanno in basso: il menu va sopra
+    [600, "fissa", [".acts", ".bar-stato"], null],
+  ]) {
+    const { page, contesto } = await banco({ viewport: { width: larghezza, height: 844 } }, barra(cls));
+    for (const [i, id] of ["m1", "m2"].entries()) {
+      await page.locator(`#c-${id}`).click();
+      await un_attimo(page, 300);
+      const [stacco, scarto] = await posto(page, id, gruppi[i]);
+      assert.equal(stacco, attesi ?? (i ? 4 : -4), `${larghezza} ${cls} ${id}`);
+      assert.ok(scarto <= 0.5, `${larghezza} ${cls} ${id}: non allineato al comando (${scarto})`);
+      await page.keyboard.press("Escape");
+    }
+    await contesto.close();
+  }
+});
+
+test("da tastiera il fuoco parte dalla prima voce che si può usare; le spente restano raggiungibili", async () => {
+  const spenta = (t) => v(t, 'aria-disabled="true"');
+  const { page, contesto } = await banco(misure(1440), tre("m1") + tre("m2")
+    + menu("m1", spenta("Prima") + v("Seconda") + v("Terza")) + menu("m2", spenta("Uno") + spenta("Due")));
+  await page.locator("#c-m1").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await fuoco(page), "Seconda");
+  await page.keyboard.press("ArrowUp");
+  assert.equal(await fuoco(page), "Prima");
+  await page.keyboard.press("Escape");
+  await page.locator("#c-m2").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await fuoco(page), "Uno");
+  await contesto.close();
+});

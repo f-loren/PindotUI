@@ -143,3 +143,20 @@ test("«trasparenza ridotta» il pastello; colori forzati un contorno", async ()
   for (const id of ["#a", "#n"]) assert.deepEqual(await stile(page, id, ["borderTopWidth", "borderTopStyle"]), ["1px", "solid"]);
   await contesto.close();
 });
+
+test("i comandi accanto al testo stanno al centro in verticale; una riga resta allineata; sotto non cambia", async () => {
+  const az = [["Trova"]];
+  const misura = (page, id) => page.locator(`#${id}`).evaluate((m) => {
+    const r = (e) => e.getBoundingClientRect(), b = r(m.querySelector(".btn")), t = r(m.querySelector(".messaggio-t")), q = r(m);
+    return { centro: Math.abs(b.top + b.height / 2 - q.top - q.height / 2), sopra: b.top - t.top, sotto: b.top - t.bottom, alto: q.height };
+  });
+  const { page, contesto } = await banco(misure(1000), msg("una", { az }) + msg("due", { az, titolo: "Tre foto mancano" }));
+  assert.ok((await misura(page, "una")).centro <= 0.5);
+  assert.equal((await misura(page, "una")).sopra, 0);
+  const due = await misura(page, "due");
+  assert.ok(due.centro <= 0.5 && due.sopra > 0, JSON.stringify(due));
+  await contesto.close();
+  const stretto = await banco(misure(390), msg("due", { az, titolo: "Tre foto mancano" }));
+  assert.equal((await misura(stretto.page, "due")).sotto, 12);
+  await stretto.contesto.close();
+});

@@ -474,3 +474,14 @@ test("il campionario: ci stanno la tabella col totale e quella di una riga, scor
   assert.match(await page.locator(".tab-w").first().ariaSnapshot(), /rowheader "Affitto della sala"/);
   await contesto.close();
 });
+
+test("senza thead niente filo sopra la prima riga; sotto un titolo in vista resta", async () => {
+  const righe = `<tr><th scope="row">Iscritti</th>${n("1")}</tr><tr><th scope="row">Ritrovi</th>${n("2")}</tr>`;
+  const card = (id, prima) => `<div class="card"><div class="tab-w"><table class="tab" id="${id}">${prima}<tbody>${righe}</tbody><tbody>${righe}</tbody></table></div></div>`;
+  const { page, contesto } = await banco(misure(1440), card("nuda", "") + card("sr", '<caption class="sr">Dati</caption>') + card("titolo", "<caption>Dati</caption>")
+    + card("testa", '<thead><tr><th scope="col">Voce</th><th scope="col">Numero</th></tr></thead>'));
+  const fili = (id) => page.locator(`#${id} tbody tr`).evaluateAll((l) => l.map((tr) => [...new Set([...tr.children].map((c) => getComputedStyle(c).borderTopWidth))].join()));
+  for (const id of ["nuda", "sr"]) assert.deepEqual(await fili(id), ["0px", "1px", "1px", "1px"], id);
+  for (const id of ["titolo", "testa"]) assert.deepEqual(await fili(id), ["1px", "1px", "1px", "1px"], id);
+  await contesto.close();
+});

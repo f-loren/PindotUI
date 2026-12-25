@@ -102,3 +102,20 @@ test("in stampa il pannello esce tutto", async () => {
   assert.deepEqual(await stile(page, ["position", "maxHeight", "overflowY"]), ["static", "none", "visible"]);
   await contesto.close();
 });
+
+test("«alto»: a tutta altezza anche con poco dentro, da 760 px; sotto e in stampa resta un blocco", async () => {
+  for (const [larghezza, barra] of [[760, true], [1440, true], [1440, false]]) {
+    const { page, contesto } = await banco(larghezza, { barra, campi: 1 });
+    await page.locator(".pannello").evaluate((e) => e.classList.add("alto"));
+    const alto = (await rett(page, ".pannello")).h;
+    assert.equal(alto, 844 - (barra ? 44 + 24 : 12) - 12, `${larghezza} ${barra}`);
+    assert.equal(`${alto}px`, (await stile(page, ["maxHeight"]))[0]);
+    await page.emulateMedia({ media: "print" });
+    assert.ok((await rett(page, ".pannello")).h < 200, "in stampa");
+    await contesto.close();
+  }
+  const { page, contesto } = await banco(759, { campi: 1 });
+  await page.locator(".pannello").evaluate((e) => e.classList.add("alto"));
+  assert.ok((await rett(page, ".pannello")).h < 200, "sotto i 760");
+  await contesto.close();
+});
