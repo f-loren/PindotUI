@@ -377,6 +377,8 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
 /* role="status" vuoto: c'è per i lettori di schermo, ma non prende posto; se nel gruppo non c'è altro, il gruppo non si vede (non display:none, che toglierebbe l'annuncio) */
 .bar-stato>[role="status"]:empty{position:absolute}
 .bar>.bar-stato:not(:has(>:not([role="status"]:empty,[hidden]))){min-height:0;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+/* qui e nell'avanzamento, WebKitGTK rivede «:has(… :empty)» solo se cambia anche un attributo che un selettore nomina (pindot.js) */
+:is(.bar-stato,.avanzamento):has(>[data-mosso]){--mosso:1}
 @media (min-width:760px){ /* non 760.02: a 760 esatti resterebbe un buco */
   .bar>.bar-stato{max-width:var(--larghezza-scheda)} /* in griglia una percentuale si riferirebbe alla sua stessa colonna */
   /* il nome ha sempre un posto suo: se i comandi sono tanti vanno a capo loro */
@@ -423,8 +425,9 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
 }
 /* fissa: la barra piena delle app da computer, attaccata in alto, col filo sotto. Solo da 760: sotto è la barra di sempre.
    Il filo sta dentro l'altezza. :where: il passaggio del mouse su Indietro e Home resta più forte */
-/* al telefono il nome tiene la sua larghezza, fino a mezza barra, e la ricerca prende il resto */
-.bar.fissa>.bar-nav{flex:none;max-width:50%}
+/* al telefono, con la ricerca, il nome tiene la sua larghezza fino a mezza barra, e la ricerca prende il resto; senza, è la barra
+   di sempre. :where: da 760 vince la regola di sotto */
+.bar.fissa:where(:has(>.cerca:not([hidden])))>.bar-nav{flex:none;max-width:50%}
 .bar.fissa>.cerca{flex:1 1 0;min-width:var(--campo-altezza)}
 @media (min-width:760px){
   .bar.fissa{top:0;width:100%;max-width:none;margin:0;min-height:calc(var(--pulsante-altezza) + var(--spazio-2) * 2);pointer-events:auto;background:var(--superficie);border-bottom:1px solid var(--linea);

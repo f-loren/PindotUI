@@ -237,3 +237,21 @@ test("una classe dell'app, da sola, toglie rientro e fili", async () => {
   for (const sel of ["#b-a", "#dopo"]) assert.equal(await bordi(page, sel), "0px 0px 0px 0px", sel);
   await contesto.close();
 });
+
+test("a ogni testo nuovo il figlio dell'avanzamento commuta data-mosso, una volta sola per consegna", async () => {
+  const { page, contesto, errori } = await banco(misure(390), av("a", { dopo: '<p class="err" role="alert"></p>' }));
+  const mossi = () => page.locator(".avanzamento>*").evaluateAll((f) => f.map((e) => e.hasAttribute("data-mosso")));
+  assert.deepEqual(await mossi(), [false, false, false]);
+  // l'errore che si scrive e si toglie, il conto che cambia (due livelli sotto), due testi e due modifiche insieme
+  for (const [passo, attesi] of [
+    [() => { document.querySelector(".err").textContent = "Connessione persa."; }, [false, false, true]],
+    [() => { document.querySelector(".err").textContent = ""; }, [false, false, false]],
+    [() => { document.querySelector(".avanzamento-t>span").firstChild.data = "13 di 40"; }, [true, false, false]],
+    [() => { const e = document.querySelector(".err"); e.textContent = "No"; e.append("."); document.querySelector(".avanzamento-t>span").textContent = "14 di 40"; }, [false, false, true]],
+  ]) {
+    await page.evaluate(passo);
+    assert.deepEqual(await mossi(), attesi, String(passo));
+  }
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});

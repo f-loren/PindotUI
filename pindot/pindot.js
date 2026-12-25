@@ -35,17 +35,31 @@
 
   // e.pindotDoppio: il clic è il seguito di un gesto (doppio clic o tocco). Safari e Firefox col dito danno detail 1
   // a tutti e due: conta anche quanto è vicino al clic di prima. Col mouse il conto c'è e vale solo quello.
-  // detail 0 (tastiera, script) non conta mai. Il seguito che cade in un'altra finestra, menu o avviso (o ne esce) si ferma:
-  // il primo ha aperto o chiuso qualcosa, e lì sotto c'è ciò che non si è ancora visto.
+  // detail 0 (tastiera, script) non conta mai. Il seguito che cade in un'altra finestra, menu, avviso o nella barra (o ne esce) si ferma:
+  // il primo ha aperto o chiuso qualcosa, e lì sotto c'è ciò che non si è ancora visto. Le barre sono un posto solo, anche riscritte.
+  // Dentro la barra, che fra due schermate resta, il seguito preme solo un comando che all'inizio del gesto stava già lì con lo stesso
+  // nome, o uno col nome di quello premuto (l'app che la riscrive a ogni clic: ↶ o «Successiva» premuti svelti). Le cifre non contano:
+  // «Annulla (9)» e «Annulla (8)» sono lo stesso comando
   // Su window in cattura e per primo: lo leggono gli altri ascoltatori del clic
   var ultimo = null, tipo = ""; // tipo: di quando il dito si appoggia, perché Safari può chiamare «mouse» il clic di un tocco
+  var COMANDI = "a,button,summary,label,[role=button]";
+  function nomeComando(c) { return ((c.getAttribute("aria-label") || "") + c.textContent).replace(/[\s\d]+/g, ""); }
+  function fermoLi(r, c) { var o = c.getBoundingClientRect(); return Math.hypot(o.left - r.left, o.top - r.top) < SPOSTA_MAX; } // quello accanto può scivolare sotto il dito
   window.addEventListener("pointerdown", function (e) { tipo = e.pointerType; }, true);
   window.addEventListener("click", function (e) {
     if (!e.detail) return;
-    e.pindotDoppio = e.detail > 1 || tipo !== "mouse" && !!ultimo && e.timeStamp - ultimo.t < DOPPIO_MS && Math.hypot(e.clientX - ultimo.x, e.clientY - ultimo.y) < DOPPIO_PX;
-    var dove = e.target.closest && e.target.closest("dialog,.toast"), altrove = e.pindotDoppio && ultimo && dove !== ultimo.dove;
-    if (e.pindotDoppio && ultimo) dove = ultimo.dove; // tutto il gesto conta da dove è cominciato
-    ultimo = { t: e.timeStamp, x: e.clientX, y: e.clientY, dove: dove };
+    // lontano dal clic di prima il gesto è un altro: il suo primo clic si è perso, perché l'app ha riscritto il comando alla pressione
+    if (ultimo && Math.hypot(e.clientX - ultimo.x, e.clientY - ultimo.y) >= DOPPIO_PX) ultimo = null;
+    e.pindotDoppio = e.detail > 1 || tipo !== "mouse" && !!ultimo && e.timeStamp - ultimo.t < DOPPIO_MS;
+    var dove = e.target.closest && e.target.closest("dialog,.toast,.bar"), comando = e.target.closest && e.target.closest(COMANDI);
+    var barra = !!dove && dove.matches(".bar"), altrove = false, nome = comando && nomeComando(comando), cera = new Map();
+    if (barra) dove = "barra";
+    if (e.pindotDoppio && ultimo) {
+      var prima = ultimo.cera.get(comando);
+      altrove = dove !== ultimo.dove || barra && !!comando && ultimo.nome !== nome && !(prima && prima.nome === nome && fermoLi(prima.r, comando));
+      dove = ultimo.dove; nome = ultimo.nome; cera = ultimo.cera; // tutto il gesto conta da dove è cominciato
+    } else if (barra) document.querySelectorAll(".bar :is(" + COMANDI + ")").forEach(function (c) { if (c.getClientRects().length) cera.set(c, { nome: nomeComando(c), r: c.getBoundingClientRect() }); });
+    ultimo = { t: e.timeStamp, x: e.clientX, y: e.clientY, dove: dove, nome: nome, cera: cera };
     if (altrove) ferma(e);
   }, true);
 
@@ -664,6 +678,18 @@
   new MutationObserver(guardaBarre).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
   guardaBarre();
   document.fonts.ready.then(pianificaBarre);
+
+  // WebKitGTK 2.52 non ricalcola «:has(… :empty)» quando cambia il testo del figlio (lo stato nella barra, l'errore dell'avanzamento):
+  // a ogni testo nuovo il figlio commuta data-mosso, che pindot.css nomina, e i conti si rifanno. Sempre, non secondo vuoto o pieno
+  new MutationObserver(function (cambi) {
+    var figli = new Set(); // una volta per figlio: due commutazioni si annullerebbero
+    cambi.forEach(function (c) {
+      var el = c.target.nodeType === 1 ? c.target : c.target.parentElement;
+      var figlio = el && el.closest(".bar-stato>*,.avanzamento>*");
+      if (figlio) figli.add(figlio);
+    });
+    figli.forEach(function (f) { f.toggleAttribute("data-mosso"); });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 
 // ========== opzione e interruttore ==========

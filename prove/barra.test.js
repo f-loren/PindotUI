@@ -1,7 +1,7 @@
 // La barra galleggiante su una pagina vera: posizioni, veli, fuoco, nome lungo, zona sicura.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { LARGHEZZE, avvia, misure, apri } = require("./aiuto");
+const { LARGHEZZE, avvia, misure, apri, senzaConteggio } = require("./aiuto");
 
 const PAGINA = "prove/pagine/barra.html";
 const LUNGO = "Assemblea straordinaria del coordinamento interprovinciale delle associazioni di volontariato e promozione sociale";
@@ -796,3 +796,185 @@ test("senza stato il nome tiene ancora 240", async () => {
   assert.match(await page.locator(".bar").evaluate((e) => getComputedStyle(e).gridTemplateColumns), /^2[4-9]\d(\.\d+)?px /);
   await contesto.close();
 });
+
+test("fissa sotto i 760 senza ricerca: il nome è largo come nella barra di sempre; con la ricerca, al più mezza barra; da 760 niente cambia", async () => {
+  const larghi = (page) => page.evaluate(() => [".bar", ".bar-nav", ".bar-title"].map((s) => document.querySelector(s).getBoundingClientRect().width));
+  for (const larghezza of [320, 360, 390, 430]) for (const stato of [false, true]) {
+    const { page, contesto } = await apre(larghezza);
+    await comandi(page, ["Avanti"]);
+    if (stato) await page.locator(".bar").evaluate((b) => b.insertAdjacentHTML("beforeend", '<div class="bar-stato"><span role="status">Salvato</span></div>'));
+    await nome(page, "Vacanze in montagna 2026");
+    const normale = await larghi(page);
+    await page.locator(".bar").evaluate((b) => b.classList.add("fissa"));
+    await fermo(page);
+    assert.deepEqual(await larghi(page), normale, `${larghezza}, stato ${stato}`);
+    if (!stato) {
+      await page.locator(".acts").evaluate((a) => a.insertAdjacentHTML("beforebegin", '<div class="cerca"><input class="inp" type="search" aria-label="Cerca"></div>'));
+      await fermo(page);
+      const [barra, nav] = await larghi(page);
+      assert.ok(nav <= barra / 2 + 0.5, `${larghezza} con la ricerca: ${nav} di ${barra}`);
+      await page.locator(".cerca").evaluate((c) => { c.hidden = true; c.style.display = "none"; });
+      await fermo(page);
+      assert.deepEqual(await larghi(page), normale, `${larghezza}, ricerca nascosta`);
+    }
+    await contesto.close();
+  }
+  for (const cerca of [false, true]) {
+    const { page, contesto } = await fissa(760, "", { cerca });
+    assert.deepEqual(await stile(page, ".bar-nav", ["flexGrow", "flexShrink", "flexBasis", "maxWidth"]), ["1", "1", "160px", "100%"], `760, ricerca ${cerca}`);
+    await contesto.close();
+  }
+});
+
+test("a ogni testo nuovo il figlio di bar-stato commuta data-mosso, una volta sola per consegna", async () => {
+  const { page, contesto, errori } = await apre(1440);
+  await page.locator(".bar").evaluate((b) => b.insertAdjacentHTML("beforeend", '<div class="bar-stato"><span role="status"></span></div>'));
+  const figlio = page.locator(".bar-stato>span");
+  const mosso = () => figlio.evaluate((s) => s.hasAttribute("data-mosso"));
+  assert.equal(await mosso(), false, "un figlio intero che arriva non conta");
+  const passi = [
+    (s) => { s.textContent = "Salvo"; },
+    (s) => { s.textContent = "Salvato"; },
+    (s) => { s.firstChild.data = "Fatto"; },
+    (s) => { s.textContent = ""; },
+    (s) => { s.innerHTML = "<b></b>"; },
+    (s) => { s.firstChild.textContent = "più in basso"; },
+    (s) => { s.textContent = "due"; s.append(" modifiche"); },
+  ];
+  for (const [i, passo] of passi.entries()) {
+    await figlio.evaluate(passo);
+    assert.equal(await mosso(), i % 2 === 0, `passo ${i}`);
+  }
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});
+
+// ---------- doppio clic o tocco fra due schermate: la barra resta, i comandi cambiano sotto il dito ----------
+for (const [come, larghezza] of [["clic", 1440], ["tocco", 390], ["tocco senza conteggio", 390]]) {
+  test(`doppio ${come}: nella barra il secondo preme solo un comando che c'era, o col nome di quello premuto`, async () => {
+    const { page, contesto, errori } = await apre(larghezza);
+    if (come.endsWith("conteggio")) await senzaConteggio(page);
+    // ciò che arriva all'app, col nome che ha in quel momento
+    await page.evaluate(() => document.addEventListener("click", (e) => { const c = e.target.closest("a,button"); if (c) window.premuti.push(c.textContent); }, true));
+    const dito = larghezza < 760;
+    const colpo = ([x, y]) => (dito ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+    const doppio = async (p) => {
+      if (!dito) return page.mouse.dblclick(...p);
+      await colpo(p);
+      await page.waitForTimeout(100);
+      await colpo(p);
+    };
+    const premuti = () => page.evaluate(() => window.premuti);
+    const posto = async (sel, fx = 0.5) => { const r = await page.locator(sel).boundingBox(); return [r.x + r.width * fx, r.y + r.height / 2]; };
+    const bottone = (t, altro = "") => `<button type="button" class="btn" ${altro}>${t}</button>`;
+    // una schermata nuova: questi comandi, e cosa fa l'app quando si preme il primo. Torna il centro del primo
+    const scena = async (html, app) => {
+      await page.waitForTimeout(550); // il gesto di prima è finito
+      await page.locator(".acts").evaluate((a, html) => { a.innerHTML = html; window.premuti = []; }, html);
+      await fermo(page);
+      if (app) await page.locator(".acts>.btn").first().evaluate(app);
+      return posto((await page.locator("#sopra").count()) ? "#sopra" : ".acts>.btn:first-child");
+    };
+
+    let p = await scena(bottone("Avanti"), (b) => { b.onclick = () => { b.outerHTML = '<button type="button" class="btn">Elimina</button>'; }; });
+    await doppio(p);
+    if (dito) await colpo(p); // il terzo conta ancora da dove si è partiti
+    assert.deepEqual(await premuti(), ["Avanti"], "nodo nuovo");
+    await page.locator(".acts>.btn").focus();
+    await page.keyboard.press("Enter");
+    assert.deepEqual(await premuti(), ["Avanti", "Elimina"], "la tastiera vale sempre");
+    await page.waitForTimeout(550);
+    await colpo(p);
+    assert.deepEqual(await premuti(), ["Avanti", "Elimina", "Elimina"], "passato mezzo secondo vale");
+
+    p = await scena(bottone("Avanti") + bottone("Elimina", "hidden"), (b) => { b.onclick = () => { b.hidden = true; b.nextElementSibling.hidden = false; }; });
+    await doppio(p);
+    assert.deepEqual(await premuti(), ["Avanti"], "hidden scambiati");
+
+    p = await scena(bottone("Avanti"), (b) => { b.onclick = () => { b.textContent = "Elimina"; }; });
+    await doppio(p);
+    assert.deepEqual(await premuti(), ["Avanti"], "parola cambiata");
+
+    p = await scena(bottone("Avanti"), (b) => { b.onclick = () => { b.parentNode.innerHTML = b.outerHTML; }; });
+    await doppio(p);
+    assert.deepEqual(await premuti(), ["Avanti", "Avanti"], "i comandi riscritti uguali");
+    p = await scena(bottone("Avanti"), (b) => { b.onclick = () => { const barra = b.closest(".bar"); barra.outerHTML = barra.outerHTML; }; });
+    await doppio(p);
+    assert.deepEqual(await premuti(), ["Avanti", "Avanti"], "la barra riscritta uguale è lo stesso posto");
+
+    // il comando di prima sparisce e il suo vicino, che c'era già, gli scivola sotto
+    await page.locator(".bar").evaluate((b) => b.classList.add("fissa"));
+    p = await scena(bottone("Elimina tutte le fotografie") + bottone("Fine"));
+    p = await posto(".acts>.btn:last-child", dito ? 0.1 : 0.9); // al telefono la pillola resta al centro: ne copre l'inizio
+    await page.locator(".acts>.btn").last().evaluate((b) => { b.onclick = () => { b.hidden = true; }; });
+    await doppio(p);
+    assert.deepEqual(await premuti(), ["Fine"], "scivolato");
+    assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).closest(".btn")?.textContent, p), "Elimina tutte le fotografie", "sotto il puntatore c'è l'altro");
+    await page.locator(".bar").evaluate((b) => b.classList.remove("fissa"));
+
+    p = await scena(bottone("Annulla (9)"), (b) => { let n = 9; b.onclick = () => { b.textContent = `Annulla (${--n})`; }; });
+    for (let i = 1; i <= 4; i++) {
+      if (dito) await colpo(p);
+      else { await page.mouse.move(...p); await page.mouse.down({ clickCount: i }); await page.mouse.up({ clickCount: i }); }
+      await page.waitForTimeout(100);
+    }
+    assert.deepEqual(await premuti(), ["Annulla (9)", "Annulla (8)", "Annulla (7)", "Annulla (6)"], "il conto nel nome non lo ferma");
+
+    p = await scena(bottone("Avanti"), (b) => { b.onclick = () => { b.outerHTML = '<label class="btn"><input type="checkbox" hidden>Elimina</label>'; }; });
+    await doppio(p);
+    assert.equal(await page.locator(".acts input").isChecked(), false, "un comando fatto con label");
+
+    if (!dito) {
+      // il primo clic si perde: l'app riscrive la barra quando il campo lascia il fuoco. Il secondo vale
+      p = await scena(bottone("Salva"));
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML("beforeend", '<input id="campo" style="position:fixed;left:20px;top:400px">');
+        document.getElementById("campo").onchange = () => { const a = document.querySelector(".acts"); a.innerHTML = a.innerHTML; };
+      });
+      await page.locator("#campo").click();
+      await page.keyboard.type("x");
+      await doppio(p);
+      assert.deepEqual(await premuti(), ["Salva"], "primo clic perso");
+      await page.locator("#campo").evaluate((c) => c.remove());
+    }
+
+    p = await scena(bottone("Elimina", 'data-conferma="Sì, elimina"'));
+    await doppio(p);
+    assert.deepEqual(await premuti(), [], "conferma: il doppio arma e basta");
+    assert.equal(await page.locator(".acts>.btn.conferma").count(), 1);
+    await page.waitForTimeout(550);
+    await colpo(p);
+    assert.deepEqual(await premuti(), ["Elimina"], "conferma");
+
+    // una riga della pagina fa comparire un comando della barra sotto il dito
+    p = await scena(bottone("Apri", "hidden"), (b) => {
+      b.hidden = false;
+      const r = b.getBoundingClientRect();
+      b.hidden = true;
+      document.body.insertAdjacentHTML("beforeend", `<a id="sopra" href="#su" style="position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:999">Riga</a>`);
+      document.getElementById("sopra").onclick = (e) => { e.preventDefault(); e.target.remove(); b.hidden = false; };
+    });
+    await doppio(p);
+    assert.deepEqual(await premuti(), ["Riga"], "dalla pagina alla barra");
+
+    if (dito) {
+      p = await scena(bottone("Indietro") + bottone("Avanti"));
+      const a = await posto(".acts>.btn:first-child", 1), b = await posto(".acts>.btn:last-child", 0);
+      a[0] -= 4;
+      b[0] += 4;
+      assert.ok(Math.hypot(b[0] - a[0], b[1] - a[1]) < 30, `vicini: ${a} ${b}`);
+      await colpo(a);
+      await page.waitForTimeout(100);
+      await colpo(b);
+      assert.deepEqual(await premuti(), ["Indietro", "Avanti"], "due comandi vicini che c'erano già");
+
+      // il comando della pillola in basso sparisce e scopre una riga
+      p = await scena(bottone("Salva"), (b) => { b.onclick = () => { b.hidden = true; }; });
+      await doppio(p);
+      assert.deepEqual(await premuti(), ["Salva"], "la riga scoperta non si preme");
+      assert.match(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).closest("a").id, p), /^r\d+$/);
+    }
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  });
+}

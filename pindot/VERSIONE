@@ -1,4 +1,10 @@
-2026.12.7
+2026.12.8
+
+2026.12.8
+- Corretto: in WebKitGTK (le app su Linux) lo stato nella barra e l'errore dell'avanzamento prendono l'aspetto giusto anche quando cambia solo il testo: pindot.js commuta data-mosso sul figlio. Togli la classe che l'app commutava per ridisegnarli.
+- Corretto: fra due schermate con la stessa barra il secondo clic o tocco di un doppio non preme il comando comparso lì: vale solo su un comando che stava già lì con lo stesso nome, o col nome di quello premuto. La barra è un posto a sé, come finestre e avvisi. Togli il filtro dell'app sui doppi clic nei comandi della barra.
+- Corretto: con bar fissa, sotto i 760 px e senza ricerca, il nome non si tronca più a metà barra. Togli il ritocco dell'app al nome.
+- Cambiato: con compatta ciò che è spento si attenua al 55% invece che al 65%, così si distingue meglio da ciò che è attivo.
 
 2026.12.7
 - Corretto: con la barra la pagina non scorre più di 12 px: il body è flow-root. Togli il display:flow-root messo dall'app.
