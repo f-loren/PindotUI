@@ -214,6 +214,29 @@
           </div>
         </div>
       </div>
+      <div class="cam-ruolo" id="fissa">
+        <strong>Fissa, per le app da computer</strong>
+        <span class="cam-nota">Da 760 px in su: piena, attaccata in alto, i comandi a destra. Sul telefono è la barra di sempre.</span>
+        <div class="cam-finestra">
+          <div class="cam-finestra-scorre" role="region" aria-label="Esempio: barra fissa" tabindex="0">
+            <header class="bar fissa">
+              <div class="bar-nav"><a class="bar-l bar-back" href="#esempi" title="Indietro"><span class="sr">Indietro, </span><svg class="ic ic-grande" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg><span class="bar-title">Soci</span></a></div>
+              <div class="cerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg><input class="inp" type="search" aria-label="Cerca un socio" placeholder="Cerca"><button type="button" class="cerca-x" aria-label="Svuota la ricerca"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button></div>
+              <div class="acts">
+              <button type="button" class="btn pri">Nuovo socio</button>
+              <button type="button" class="btn ib" aria-label="Scarica l’elenco"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#download"/></svg></button>
+              </div>
+              <div class="bar-stato"><span class="av tinta-azzurro" role="img" aria-label="Ada Neri">AN</span></div>
+            </header>
+            <div class="cam-finestra-riga">Iscrizioni aperte</div>
+            <div class="cam-finestra-riga">Quota annuale</div>
+            <div class="cam-finestra-riga">Ritrovo di gennaio</div>
+            <div class="cam-finestra-riga">Elenco dei soci</div>
+            <div class="cam-finestra-riga">Verbale di dicembre</div>
+            <div class="cam-finestra-riga">Ultima riga</div>
+          </div>
+        </div>
+      </div>
       <div class="cam-ruolo">
         <strong>Nessun comando</strong>
         <span class="cam-nota">La seconda pillola non c’è.</span>
@@ -268,6 +291,7 @@
         <div><dt>bar-stato</dt><dd>la terza pillola, a destra: informazioni, non comandi</dd></div>
         <div><dt>av</dt><dd>il tondo con le iniziali di chi è entrato</dd></div>
         <div><dt>lunga</dt><dd>lo mette lo script quando il nome non ci sta coi comandi al centro</dd></div>
+        <div><dt>fissa</dt><dd>su <code>bar</code>: da 760 px piena, attaccata in alto, col filo sotto; comandi a destra, poi <code>bar-stato</code>. Una <code>cerca</code> può stare fra il nome e i comandi</dd></div>
       </dl>
     </div>
   </section>
@@ -305,6 +329,12 @@
     &lt;span role="status"&gt;Salvato&lt;/span&gt;
     &lt;span class="av" role="img" aria-label="Ada Neri"&gt;AN&lt;/span&gt;
   &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;!-- app da computer: piena e attaccata in alto da 760 px --&gt;
+&lt;header class="bar fissa"&gt;
+  &lt;div class="bar-nav"&gt;&lt;div class="bar-l"&gt;&lt;h1 class="bar-title"&gt;Soci&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="acts"&gt;&lt;button type="button" class="btn pri"&gt;Nuovo socio&lt;/button&gt;&lt;/div&gt;
 &lt;/header&gt;
 
 &lt;!-- senza Indietro --&gt;

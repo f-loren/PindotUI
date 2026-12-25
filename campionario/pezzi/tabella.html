@@ -46,6 +46,27 @@
           </div>
         </div>
       </div>
+      <div class="cam-ruolo" id="comandi">
+        <strong>Con comandi nelle celle</strong>
+        <p>Senza fondo, non alzano la riga. Le cifre stanno in colonna, i nomi no.</p>
+        <div class="card">
+          <div class="tab-w" role="region" aria-labelledby="t-quote" tabindex="0">
+            <table class="tab">
+              <caption id="t-quote">Quote dei soci</caption>
+              <thead>
+                <tr><th scope="col">Nome</th><th scope="col" class="n">Quota</th><th scope="col">Stato</th><th scope="col"><span class="sr">Comandi</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Ada Neri</th><td class="n">40,00&nbsp;€</td><td><select class="inp nudo" aria-label="Stato di Ada Neri"><option selected>Pagata</option><option>Da pagare</option></select></td>
+                  <td><button type="button" class="btn ib piccolo nudo" aria-label="Modifica Ada Neri"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg></button></td></tr>
+                <tr><th scope="row">Bruno Sala</th><td class="n">20,00&nbsp;€</td><td><select class="inp nudo" aria-label="Stato di Bruno Sala"><option>Pagata</option><option selected>Da pagare</option></select></td>
+                  <td><button type="button" class="btn ib piccolo nudo" aria-label="Modifica Bruno Sala"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg></button></td></tr>
+                <tr><th scope="row">Carla Riva</th><td class="n">40,00&nbsp;€</td><td>Esente</td><td><button type="button" class="btn piccolo nudo">Apri</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
       <div class="cam-ruolo">
         <strong>Più larga del telefono</strong>
         <p>Scorre di lato e la prima colonna resta ferma. Un’ombra dice che c’è altro, a sinistra o a destra.</p>
@@ -197,10 +218,11 @@
         <div><dt>nomi-lunghi</dt><dd>facoltativa, sulla tabella: per nomi di riga di più parole corte, che scorrendo si stringerebbero</dd></div>
         <div><dt>caption</dt><dd>il titolo; resta fermo mentre le colonne scorrono. Se è già scritto sopra, <code>class="sr"</code> lo lascia al solo lettore di schermo</dd></div>
         <div><dt>th con scope</dt><dd>il titolo di una colonna (<code>col</code>) o di una riga (<code>row</code>); la prima colonna resta ferma</dd></div>
-        <div><dt>n</dt><dd>una cifra o il titolo della sua colonna, a destra</dd></div>
+        <div><dt>n</dt><dd>una cifra o il titolo della sua colonna, a destra, con le cifre in colonna</dd></div>
         <div><dt>tfoot</dt><dd>i totali, in neretto, sotto una riga scura. «Totale» sta in una cella sola, senza <code>colspan</code>, se no scorre via; dove non c’è una somma, una cella vuota</dd></div>
         <div><dt>sr</dt><dd>il testo di una casella vuota, per il lettore di schermo</dd></div>
         <div><dt>empty</dt><dd>il vuoto, in una cella larga quanto la tabella</dd></div>
+        <div><dt>nudo</dt><dd>un <code>btn</code> o un <code>select.inp</code> in una cella: senza fondo, non alza la riga</dd></div>
       </dl>
     </div>
   </section>
@@ -224,7 +246,11 @@
       &lt;/tfoot&gt;
     &lt;/table&gt;
   &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+&lt;/div&gt;
+
+&lt;!-- in una cella i comandi senza fondo non alzano la riga --&gt;
+&lt;td&gt;&lt;select class="inp nudo" aria-label="Stato di Ada Neri"&gt;&lt;option&gt;Pagata&lt;/option&gt;&lt;/select&gt;&lt;/td&gt;
+&lt;td&gt;&lt;button type="button" class="btn piccolo nudo"&gt;Apri&lt;/button&gt;&lt;/td&gt;</code></pre>
   </section>
 
   <section class="cam-sez">

@@ -168,6 +168,35 @@
         </dialog>
       </div>
       <div class="cam-ruolo">
+        <strong>Ampia</strong>
+        <span class="cam-nota">Per due colonne affiancate. Le colonne le fa l’app; sul telefono diventano una.</span>
+        <p><button type="button" class="btn" data-foglio="ampia" command="show-modal" commandfor="ampia">Scheda del socio</button></p>
+        <dialog class="foglio ampio" id="ampia" aria-labelledby="ampia-t">
+    <form method="dialog">
+      <h2 class="sh-t" id="ampia-t">Scheda del socio</h2>
+      <div class="sh-body">
+        <div class="cam-due">
+          <div>
+            <div class="fld"><label class="fld-l" for="ampia-nome">Nome</label>
+              <input class="inp" id="ampia-nome" name="nome" value="Ada Neri"></div>
+            <div class="fld"><label class="fld-l" for="ampia-citta">Città</label>
+              <input class="inp" id="ampia-citta" name="citta" value="Roma"></div>
+          </div>
+          <fieldset class="fld">
+            <legend class="fld-l">Riceve</legend>
+            <label class="casella"><input type="checkbox" name="riceve" checked><span>Il riepilogo del mese</span></label>
+            <label class="casella"><input type="checkbox" name="riceve"><span>Gli avvisi</span></label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="btn ib" data-chiudi command="close" commandfor="ampia" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#x"/></svg></button>
+        <button type="submit" class="btn pri ib" aria-label="Salva"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg></button>
+      </div>
+    </form>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
         <strong>Testi lunghissimi</strong>
         <span class="cam-nota">Titolo, parole e numeri che non finiscono.</span>
         <p><button type="button" class="btn" data-foglio="lunghi" command="show-modal" commandfor="lunghi">Testi lunghi</button></p>
@@ -219,6 +248,7 @@
         <div><dt>data-chiudi</dt><dd>«Annulla»: chiude e rimette i valori salvati</dd></div>
         <div><dt>data-aperto</dt><dd>aperta appena la pagina si carica, per esempio dopo un errore</dd></div>
         <div><dt>role="alertdialog"</dt><dd>una conferma</dd></div>
+        <div><dt>ampio</dt><dd>sulla finestra, per due colonne: fino a 860 px; sotto i 760 è come le altre</dd></div>
       </dl>
     </div>
   </section>
@@ -263,6 +293,12 @@
       &lt;button type="submit" class="btn pericolo"&gt;Elimina&lt;/button&gt;
     &lt;/div&gt;
   &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;!-- largo: poco più larga; ampio: per due colonne --&gt;
+&lt;dialog class="foglio ampio" id="scheda" aria-labelledby="scheda-t"&gt;
+  &lt;h2 class="sh-t" id="scheda-t"&gt;Scheda del socio&lt;/h2&gt;
+  &lt;div class="sh-body"&gt;&lt;p&gt;Le colonne le fa l’app.&lt;/p&gt;&lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
   </section>
 

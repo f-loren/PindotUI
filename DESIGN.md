@@ -173,24 +173,30 @@ I colori delle sezioni e dei programmi sono dell'app, non della libreria: scegli
 - **Didascalia** (400, 15px, interlinea 20): conteggi. È la misura più piccola.
 - **Cifra** (500, 36px, cifre tabellari): un totale.
 
+Le cifre hanno tutte la stessa larghezza (tabellari) solo dove si incolonnano o cambiano sul posto: cifra, importo di una riga, conto di una tendina, quantità di un avanzamento, celle `n` di una tabella. Nel testo e nei nomi sono proporzionali.
+
 Regole di lettura:
 - Titolo e sottotitolo si staccano per tre cose insieme: misura (almeno una volta e mezza), peso e colore; fra loro 4 px.
 - Secondario e Didascalia non stanno mai direttamente sui puntini: vanno su `superficie` (una scheda) o su un altro fondo liscio. Sui puntini stanno solo titoli e testo. Eccezione voluta: la scritta dentro una tinta in vetro (etichette, filtri), scura e almeno 6,5:1.
 - Righe lunghe al massimo 66 caratteri.
 
-Con «testo grande» (gruppo `grande` di `tokens.json`) corpi e interlinee crescono di un sesto, le misure no. Le app che si usano al computer mettono la classe `compatta` su `<html>` (gruppo `compatta`): corpi da 14 a 20 invece che da 15 a 24, titolo 1 e cifra uguali, i campi a 16, così al dito iOS non ingrandisce, e pesi più leggeri: testo, secondario e didascalia 360, risalto 490, titoli 500, cifra invariata. I comandi hanno pesi e misure loro (vedi Layout). Con tutte e due vince «testo grande», pesi e misure compresi. Il titolo della schermata sta nella barra e non si ripete nella pagina. Con la compatta il titolo 2 è 1,33 volte il secondario, meno della regola: lo stacco lo dà il peso, 500 contro 360.
+Con «testo grande» (gruppo `grande` di `tokens.json`) corpi e interlinee crescono di un sesto, le misure no. Le app che si usano al computer mettono la classe `compatta` su `<html>` (gruppo `compatta`): corpi da 14 a 20 invece che da 15 a 24, titolo 1 e cifra uguali, i campi a 16, così al dito iOS non ingrandisce, e pesi più leggeri: testo, secondario e didascalia 350, risalto 490, titoli 500, cifra invariata. I comandi hanno pesi e misure loro (vedi Layout). Con tutte e due vince «testo grande», pesi e misure compresi. Il titolo della schermata sta nella barra e non si ripete nella pagina. Con la compatta il titolo 2 è 1,33 volte il secondario, meno della regola: lo stacco lo dà il peso, 500 contro 350.
 
 ## Layout
 - Larghezza massima del contenuto 1040px. Margini: 32px sopra, 24px ai lati; 20px e 16px sotto i 520 px. Spazio in fondo per la pillola dei comandi.
 - Comandi alti 36px, 44px dove si usa il dito (`pointer:coarse`), a ogni larghezza.
-- Con `compatta`, col mouse: pulsante 36, `piccolo` 35 (dentro una riga), `ampio` 44 (il principale della schermata, uno solo, non nella barra); voce di scelta e linguette 28, di chips 35; interruttore 36×21; ⋯ 34. Col dito queste misure restano quelle da dito. Sempre: ai lati del pulsante 14 (piccolo 10, ampio 18) e delle chips 10; corpo 15 (scelte con interlinea 20); l'icona di un pulsante 4 px più vicina al bordo, prima o dopo la parola; ⋯ su `tasto` col segno `inchiostro`; tondo dei passi 26. Pesi: pulsante 410, `pri` 550, `piccolo` 440, voci 370, voce scelta o linguetta aperta 500 (le chips restano 370). Fuori da `compatta`, `piccolo` e `ampio` sono come gli altri pulsanti.
+- Con `compatta`, col mouse: pulsante 32, `piccolo` 28 (dentro una riga), `ampio` 36 (il principale della schermata, uno solo, non nella barra); voce di scelta e linguette 28, di chips 35; interruttore 36×21; ⋯ 28. Chi è alto quanto un pulsante (filtro, tondo di riga, giorno del calendario) lo segue. Col dito queste misure restano quelle da dito. Sempre: ai lati del pulsante 14 (piccolo 10, ampio 18) e delle chips 10; corpo 15 (scelte con interlinea 20); l'icona di un pulsante 4 px più vicina al bordo, prima o dopo la parola; ⋯ su `tasto` col segno `inchiostro`; tondo dei passi 26. Pesi: pulsante 410, `pri` 550, `piccolo` 440, voci 370, voce scelta o linguetta aperta 500 (le chips restano 370). Fuori da `compatta`, `piccolo` e `ampio` sono come gli altri pulsanti.
+- Con `compatta`, col mouse: campi 32 (l'area di testo resta alta), voci di menu 32, riga di tabella 35 più il filo, casella o pallino da 16 in una riga di 28. Senza `compatta`: 44, 44, 52 più il filo, 20 in una riga di 36. Col dito restano quelle da dito: campi e righe di casella 44, il lato 20, la tabella coi suoi 12 sopra e sotto, le voci nel foglio dal basso 56. Le pillole della barra e l'avviso breve restano alti 44; i pulsanti dentro sono da 32.
+- Con `compatta`, anche col dito: ciò che è spento si attenua al 65% invece che al 40%; la voce scelta di un menu e l'opzione scelta hanno un fondo `tasto` al posto del contorno (la voce col fuoco o col mouse sopra è `tasto` più scuro), l'opzione non scelta non ha fondo e al passaggio prende il `velo`.
+- Finestra: 560px; `largo` 680; `ampio` 860, per contenuti a due colonne. Le ultime due da 760 px in su.
+- Barra fissa (app da computer), da 760 px: alta 52, 48 in `compatta`, 60 col dito (il pulsante e 8 sopra e sotto), larga quanto la finestra, ai lati 24 più le zone sicure; nome a sinistra, comandi a destra, stato all'estremità.
 - Navigazione a pila: ‹ torna alla schermata madre. Mese e filtri cambiano la schermata sul posto e non aggiungono voci alla cronologia; le linguette sì: Indietro torna a quella di prima, tranne dentro una finestra, dove non cambiano né indirizzo né cronologia.
 - Le righe di pulsanti, filtri e pillole vanno a capo, non scorrono di lato.
 
 ## Elevation & Depth
 Tre livelli, sempre ombre morbide con spostamento verso il basso.
 - **Appoggiato** (`--ombra-bassa`): schede, foto.
-- **Galleggiante** (`--ombra-alta`): pillole dei comandi, menu, avviso breve; con velo bianco all'82-92% e sfocatura 20px.
+- **Galleggiante** (`--ombra-alta`): pillole dei comandi e avviso breve, con velo bianco all'82-92% e sfocatura 20px; menu e riquadro a comparsa, su `superficie` piena: si leggono, non lasciano passare la pagina.
 - **Finestra** (`--ombra-foglio`): sopra un velo nero al 18%.
 Con «trasparenza ridotta» le pillole diventano bianche piene.
 
@@ -199,13 +205,16 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 
 ## Components
 - **Barra galleggiante**: pillola alta 44px con Indietro e nome; i comandi in una seconda pillola al centro. Ciò che scorre svanisce nel colore della tela prima delle pillole: nessun comando si vede o si tocca dietro un altro.
-- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40%. Chi è solo un'icona ha sempre il nome (`aria-label` e `title`).
+- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40% (65% in `compatta`). Chi è solo un'icona ha sempre il nome (`aria-label` e `title`). Dentro una riga o una cella il comando è `nudo`: senza fondo a riposo, col fondo di sempre al passaggio e alla pressione.
+- **Barra fissa**: piena, su `superficie`, col filo `linea` sotto; niente pillole, ombre, velo né sfocatura. Un campo di ricerca dentro è su `velo`, senza ombra.
+- **Casella e pallino**: il controllo del sistema color inchiostro e la sua parola, senza scheda né bordo; si tocca tutta la riga. Per una scelta che non ha bisogno di spiegazione.
+- **Tendina in riga**: larga quanto la parola, senza fondo, la parola allineata alla colonna.
 - **Scheda a righe**: righe da 56px, testo a sinistra, cifre o miniature a destra, separatore `linea`.
 - **Schede affiancate**: colonne da almeno 272px, una sola sul telefono.
 - **Finestra**: al centro sopra i 520 px, dal basso sotto. Titolo, campi, ✕ Annulla e ✓ Salva come icone col nome; a parole i comandi con un significato proprio.
 - **Scelta a pillola**: due o tre voci su `velo`, la scelta in bianco con ombra leggera.
 - **Voci da accendere (chips), tendina scelta**: bianco con contorno inchiostro da 2px, mai pieno nero.
-- **Opzione**: riga su `velo` con il pallino nativo color inchiostro, titolo e una riga di spiegazione; spenta, solo il titolo al 55% e il motivo scritto resta pieno.
+- **Opzione**: riga su `velo` con il pallino nativo color inchiostro, titolo e una riga di spiegazione; la scelta è bianca col contorno inchiostro (in `compatta` fondo `tasto`, le altre senza fondo); spenta, solo il titolo al 55% e il motivo scritto resta pieno.
 - **Menu**: tasto destro o ⋯ al computer (riquadro nel punto del mouse), pressione lunga o ⋯ al tocco (foglio dal basso). Ogni azione sta in un posto solo, nella barra o nel menu.
 - **Riquadro a comparsa**: si apre da un pulsante, accanto, galleggiante come il menu ma con campi e testo; non ferma la pagina.
 - **Linguette**: voci larghe quanto la parola su `velo`, l'aperta in bianco; vanno a capo.

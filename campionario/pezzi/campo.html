@@ -227,6 +227,20 @@ Il rientro è previsto per le 18.</textarea>
           </form>
         </div>
       </div>
+      <div class="cam-ruolo" id="nuda">
+        <strong>Tendina dentro una riga</strong>
+        <span class="cam-nota">Larga quanto la parola e senza fondo: il fondo compare col mouse sopra o alla pressione.</span>
+        <div class="modulo">
+          <div class="card">
+            <div class="drow"><div class="drow-t"><label for="n-quota">Stato della quota</label></div>
+              <select class="inp nudo" id="n-quota"><option>Pagata</option><option>Da pagare</option></select></div>
+            <div class="drow"><div class="drow-t"><label for="n-turno">Turno</label><span class="err" id="turno-errore"><span class="sr">Errore: </span>Scegli un turno.</span></div>
+              <select class="inp nudo" id="n-turno" aria-invalid="true" aria-describedby="turno-errore"><option>Nessuno</option><option>Sera</option></select></div>
+            <div class="drow"><div class="drow-t"><label for="n-sede">Sede</label><span class="hint" id="sede-aiuto">La sceglie la segreteria.</span></div>
+              <select class="inp nudo" id="n-sede" aria-describedby="sede-aiuto" disabled><option>Centro</option></select></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -264,6 +278,7 @@ Il rientro è previsto per le 18.</textarea>
         <div><dt>data-prefisso</dt><dd>sul modulo: la parola che il lettore di schermo dice prima dell’errore; di partenza «Errore: »</dd></div>
         <div><dt>data-vuoto</dt><dd>il messaggio quando il campo obbligatorio è vuoto o ha solo spazi</dd></div>
         <div><dt>data-errore</dt><dd>il messaggio per gli altri casi, per esempio un’email a metà</dd></div>
+        <div><dt>nudo</dt><dd>sul <code>select</code> dentro una riga o una cella: senza fondo, largo quanto la parola</dd></div>
       </dl>
     </div>
   </section>
@@ -297,6 +312,12 @@ Il rientro è previsto per le 18.</textarea>
 
   &lt;button type="submit" class="btn pri"&gt;Salva&lt;/button&gt;
 &lt;/form&gt;
+
+&lt;!-- dentro una riga o una cella: larga quanto la parola --&gt;
+&lt;select class="inp nudo" name="stato" aria-label="Stato della quota"&gt;
+  &lt;option&gt;Pagata&lt;/option&gt;
+  &lt;option&gt;Da pagare&lt;/option&gt;
+&lt;/select&gt;
 
 &lt;!-- quando l’errore lo scrive il server: l’elenco sta
      in cima, dentro il modulo --&gt;

@@ -640,3 +640,14 @@ test("colori forzati: la finestra ha il contorno", async () => {
   assert.equal(await page.locator("#f").evaluate((e) => getComputedStyle(e).borderTopWidth), "1px");
   await contesto.close();
 });
+
+test("ampio: fino a 860 da 760 in su, coi margini di «largo»; sotto è come le altre", async () => {
+  const lato = parseFloat(require("../tokens.json").larghezza.finestra.$value);
+  for (const [larghezza, attesa] of [[1440, lato], [800, 800 - 48], [759, 560], [390, 390]]) {
+    const { page, contesto } = await banco(bottone("f") + foglio("f", campo("nome"), { classe: "foglio ampio" }), misure(larghezza));
+    await page.locator("#apri-f").click();
+    await assesta(page);
+    assert.equal(await page.locator("#f").evaluate((e) => e.offsetWidth), attesa, `${larghezza}`);
+    await contesto.close();
+  }
+});

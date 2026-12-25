@@ -619,3 +619,135 @@ test("lo stato vuoto non lascia una pillola vuota, ma resta per i lettori di sch
     await contesto.close();
   }
 });
+
+// ---------- la barra fissa (header.bar.fissa) ----------
+const fissa = async (larghezza, classi = "", { parole = ["Nuovo socio", "Archivia"], cerca = false, altro } = {}) => {
+  const r = await apre(larghezza, "", altro);
+  await r.page.evaluate(([classi, parole, cerca]) => {
+    document.documentElement.className = classi;
+    const barra = document.querySelector(".bar");
+    barra.classList.add("fissa");
+    barra.querySelector(".acts").innerHTML = parole.map((t, i) => `<button type="button" class="btn${i ? "" : " pri"}">${t}</button>`).join("");
+    if (cerca) barra.querySelector(".acts").insertAdjacentHTML("beforebegin", '<div class="cerca"><input class="inp" type="search" aria-label="Cerca" placeholder="Cerca" value="Gdj"><button type="button" class="cerca-x" aria-label="Svuota">✕</button></div>');
+    barra.insertAdjacentHTML("beforeend", '<div class="bar-stato"><span role="status">Salvato</span></div>');
+  }, [classi, parole, cerca]);
+  await fermo(r.page);
+  await r.page.waitForTimeout(400); // il fondo di Indietro sfuma
+  return r;
+};
+const scatole = (page) => page.evaluate(() => Object.fromEntries([".bar", ".bar-l", ".acts", ".bar-stato", ".cerca>.inp", ".cerca-x"].flatMap((s) => {
+  const e = document.querySelector(s);
+  if (!e) return [];
+  const q = e.getBoundingClientRect();
+  return [[s, { x: q.left, y: q.top, r: q.right, b: q.bottom, w: q.width, h: q.height }]];
+})));
+
+test("fissa: piena, attaccata in alto, alta un pulsante e 16, nome a sinistra, comandi e stato a destra", async () => {
+  const stretta = parseFloat(require("../tokens.json").compatta["pulsante-altezza"].$value) + 16; // il pulsante e 8 sopra e sotto
+  for (const [larghezza, classi, alta] of [[1440, "", 52], [1440, "compatta", stretta], [900, "compatta", stretta], [760, "compatta", stretta]]) {
+    const { page, contesto } = await fissa(larghezza, classi);
+    const dove = `${larghezza} «${classi}»`, q = await scatole(page), barra = q[".bar"];
+    assert.deepEqual([barra.x, barra.y, barra.w, barra.h], [0, 0, larghezza, alta], dove);
+    const rientro = await page.locator(".bar-l").evaluate((e) => parseFloat(getComputedStyle(e).paddingLeft));
+    assert.equal(q[".bar-l"].x + rientro, 24, `${dove} la freccia sul margine`);
+    assert.equal(q[".bar-stato"].r, larghezza - 24, `${dove} stato all'estremità`);
+    assert.ok(q[".acts"].r <= q[".bar-stato"].x && q[".bar-stato"].x - q[".acts"].r <= 12, `${dove} comandi a destra`);
+    assert.deepEqual(await stile(page, ".bar", ["backgroundColor", "borderBottomWidth", "borderBottomColor", "marginTop", "maxWidth"]), ["rgb(255, 255, 255)", "1px", "rgb(222, 218, 208)", "0px", "none"], dove);
+    assert.equal(await page.locator(".bar").evaluate((e) => getComputedStyle(e, "::before").content), "none");
+    for (const s of [".bar-l", ".acts", ".bar-stato"]) assert.deepEqual(await stile(page, s, ["backgroundColor", "boxShadow", "backdropFilter"]), ["rgba(0, 0, 0, 0)", "none", "none"], `${dove} ${s}`);
+    // la pagina non scorre per colpa sua
+    await page.evaluate(() => { [...document.body.children].forEach((e) => { if (!e.matches(".bar, script")) e.remove(); }); });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 0, `${dove} scorrimento in più`);
+    await contesto.close();
+  }
+});
+
+test("fissa a 760-1000 con tanti comandi e la ricerca: vanno a capo loro, niente si sovrappone", async () => {
+  for (const larghezza of [760, 1000]) {
+    const { page, contesto } = await fissa(larghezza, "compatta", { parole: CINQUE, cerca: true });
+    await nome(page, LUNGO);
+    const q = await scatole(page);
+    const gruppi = [".bar-l", ".cerca>.inp", ".acts", ".bar-stato"];
+    for (const [i, a] of gruppi.entries()) for (const b of gruppi.slice(i + 1)) assert.ok(separati(q[a], q[b]), `${larghezza}: ${a} su ${b}`);
+    assert.ok(q[".acts"].h > 40, "i comandi vanno a capo");
+    assert.ok(q[".bar-l"].w >= 100, `nome ${q[".bar-l"].w}`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), larghezza);
+    await contesto.close();
+  }
+});
+
+test("fissa: la ricerca è su velo senza ombra e non alza la barra; pannello e scroll-padding la contano", async () => {
+  for (const [classi, alta] of [["", 36], ["compatta", parseFloat(require("../tokens.json").compatta["campo-altezza"].$value)]]) {
+    const { page, contesto } = await fissa(1440, classi, { cerca: true });
+    const q = await scatole(page);
+    const attesa = classi ? alta + 16 : 52;
+    assert.deepEqual([q[".bar"].h, q[".cerca>.inp"].h, q[".cerca-x"].h], [attesa, alta, alta], classi);
+    assert.deepEqual(await stile(page, ".cerca>.inp", ["backgroundColor", "boxShadow"]), ["rgb(239, 237, 231)", "none"]);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop), `${attesa + 24}px`);
+    await page.evaluate(() => document.body.insertAdjacentHTML("beforeend", '<div style="display:flex;min-height:3000px"><aside class="pannello">x</aside></div>'));
+    await page.evaluate(() => scrollTo(0, 1500));
+    await fermo(page);
+    const [barra, pannello] = await page.evaluate(() => [document.querySelector(".bar").getBoundingClientRect(), document.querySelector(".pannello").getBoundingClientRect()].map((r) => [r.top, r.bottom]));
+    assert.equal(barra[0], 0, "resta attaccata scorrendo");
+    assert.equal(pannello[0] - barra[1], 24, "il pannello sta sotto la barra");
+    await contesto.close();
+  }
+});
+
+test("fissa sotto i 760: è la barra di sempre, e la ricerca non stringe Indietro", async () => {
+  for (const larghezza of [759, 390]) {
+    const { page, contesto } = await fissa(larghezza);
+    const con = await scatole(page), stileCon = await stile(page, ".bar-l", ["backgroundColor", "boxShadow"]);
+    await page.locator(".bar").evaluate((e) => e.classList.remove("fissa"));
+    await fermo(page);
+    await page.waitForTimeout(400);
+    assert.deepEqual(await scatole(page), con, `${larghezza}`);
+    assert.deepEqual(await stile(page, ".bar-l", ["backgroundColor", "boxShadow"]), stileCon);
+    await contesto.close();
+  }
+  const { page, contesto } = await fissa(360, "", { cerca: true });
+  await nome(page, "Soci");
+  const q = await scatole(page);
+  assert.ok(q[".bar-l"].w >= 44 && q[".cerca>.inp"].w >= 120, `${q[".bar-l"].w} e ${q[".cerca>.inp"].w}`);
+  assert.equal(await page.locator(".bar-title").evaluate((e) => e.scrollWidth - e.clientWidth), 0, "un nome corto non si tronca");
+  assert.ok(separati(q[".bar-l"], q[".cerca>.inp"]));
+  await contesto.close();
+});
+
+test("la ricerca nella barra, a pagina scorsa: fuoco e scrittura non muovono la pagina", async () => {
+  for (const larghezza of [759, 760, 1200]) for (const galleggiante of [false, true]) {
+    const { page, contesto } = await fissa(larghezza, "compatta", { cerca: true });
+    if (galleggiante) await page.locator(".bar").evaluate((e) => e.classList.remove("fissa"));
+    await page.evaluate(() => document.body.insertAdjacentHTML("beforeend", '<div style="height:4000px"></div>'));
+    await page.evaluate(() => scrollTo(0, 1500));
+    await fermo(page);
+    await page.evaluate(() => document.querySelector(".cerca>.inp").focus());
+    await page.keyboard.type("soci");
+    await fermo(page);
+    assert.equal(await page.evaluate(() => scrollY), 1500, `${larghezza} ${galleggiante ? "galleggiante" : "fissa"}`);
+    await contesto.close();
+  }
+});
+
+test("fissa con la zona sicura in alto: il pannello resta a 24 dalla barra", async () => {
+  for (const sopra of [0, 40]) {
+    const { page, contesto } = await fissa(1024, "compatta");
+    const cdp = await contesto.newCDPSession(page);
+    await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: sopra } });
+    await page.evaluate(() => document.body.insertAdjacentHTML("beforeend", '<div style="display:flex;height:3000px"><aside class="pannello">x</aside></div>'));
+    await fermo(page);
+    await page.evaluate(() => scrollTo(0, 2000));
+    await fermo(page);
+    const [barra, pannello] = await page.evaluate(() => [".bar", ".pannello"].map((s) => document.querySelector(s).getBoundingClientRect()).map((r) => [r.top, r.bottom]));
+    assert.deepEqual([barra[1], pannello[0] - barra[1]], [48 + sopra, 24]);
+    await contesto.close();
+  }
+});
+
+test("fissa con lo stato vuoto: i comandi arrivano al margine", async () => {
+  const { page, contesto } = await fissa(1200, "compatta");
+  await page.evaluate(() => { document.querySelector(".bar-stato>span").textContent = ""; });
+  await fermo(page);
+  assert.equal((await scatole(page))[".acts"].r, 1200 - 24);
+  await contesto.close();
+});

@@ -292,7 +292,7 @@
 // ========== scelta e chips: in Safari il radio raggiunto con la freccia non prende :focus-visible, lo si segna ==========
 (function () {
   "use strict";
-  var RADIO = ".choice input[type=radio],.chips input[type=radio],.opt input[type=radio]";
+  var RADIO = ".choice input[type=radio],.chips input[type=radio],.opt input[type=radio],.casella input[type=radio]";
   var freccia = false; // vera solo mentre il tasto è giù: il fuoco si sposta fra keydown e keyup
   document.addEventListener("keydown", function (e) { freccia = /^Arrow/.test(e.key) && e.target.matches(RADIO); }, true);
   document.addEventListener("keyup", function () { freccia = false; }, true);
@@ -624,7 +624,10 @@
       var alti = comandi && comandi.offsetHeight;
       if (alti) barra.style.setProperty("--comandi-alti", alti + "px");
       if (n) return; // per la pagina vale la prima barra
-      radice.setProperty("--barra-alta", barra.offsetHeight + "px");
+      // la zona sicura in alto la aggiunge chi usa --barra-alta: nella barra fissa sta dentro (padding: 8 e la zona sopra, 7 e il filo sotto)
+      var st = getComputedStyle(barra), sicura = barra.matches(".fissa") && matchMedia("(min-width:760px)").matches
+        ? parseFloat(st.paddingTop) - parseFloat(st.paddingBottom) - parseFloat(st.borderBottomWidth) : 0;
+      radice.setProperty("--barra-alta", barra.offsetHeight - sicura + "px");
       if (alti) radice.setProperty("--comandi-alti", alti + "px");
     });
   }

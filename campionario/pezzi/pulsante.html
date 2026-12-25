@@ -116,6 +116,20 @@
         </div>
         <span class="cam-nota">Senza JavaScript il pulsante funziona, ma la conferma non c’è: per ciò che non si può disfare serve anche la conferma del server, o un comando <svg class="ic ic-piccola" role="img" aria-label="Annulla"><use href="../../pindot/icone.svg#undo-2"/></svg> per tornare indietro.</span>
       </div>
+      <div class="cam-ruolo" id="nudo">
+        <strong>Senza fondo</strong>
+        <span class="cam-nota">I comandi dentro una riga: il fondo compare col mouse sopra o alla pressione. Acceso, spento, pericolo e conferma valgono come sempre.</span>
+        <div class="card">
+          <div class="drow"><div class="drow-t">Verbale di gennaio</div>
+            <div class="drow-b">
+              <button type="button" class="btn piccolo nudo">Apri</button>
+              <button type="button" class="btn ib piccolo nudo" aria-pressed="true" aria-label="Tieni in alto" data-esempio-acceso><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#lock"/></svg></button>
+              <button type="button" class="btn ib piccolo nudo" aria-label="Modifica il verbale"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#pencil"/></svg></button>
+              <button type="button" class="btn ib piccolo nudo" disabled aria-label="Scarica"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#download"/></svg></button>
+              <button type="button" class="btn ib piccolo nudo pericolo" aria-label="Elimina il verbale" data-conferma="Sì, elimina il verbale"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg></button>
+            </div></div>
+        </div>
+      </div>
       <div class="cam-ruolo">
         <strong>Testo lungo</strong>
         <span class="cam-nota">Va a capo dentro il pulsante, che cresce in altezza.</span>
@@ -164,6 +178,7 @@
         <div><dt>aria-busy</dt><dd>in attesa: <code>aria-busy="true"</code>, lo mette e lo toglie l’app</dd></div>
         <div><dt>data-attesa</dt><dd>le parole dette dal lettore di schermo se l’attesa è lunga</dd></div>
         <div><dt>etichetta</dt><dd>il nome o la domanda di conferma che appaiono vicino al pulsante; lo crea lo script</dd></div>
+        <div><dt>nudo</dt><dd>senza fondo a riposo: per i comandi dentro una riga o una cella</dd></div>
       </dl>
     </div>
   </section>
@@ -187,6 +202,11 @@
 
 &lt;button type="button" class="btn ib" aria-label="Modifica"&gt;
   &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#pencil"/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;!-- dentro una riga: senza fondo a riposo --&gt;
+&lt;button type="button" class="btn ib piccolo nudo" aria-label="Scarica"&gt;
+  &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#download"/&gt;&lt;/svg&gt;
 &lt;/button&gt;</code></pre>
   </section>
 

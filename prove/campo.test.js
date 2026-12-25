@@ -59,7 +59,7 @@ test("nel campionario ogni campo ha l'etichetta e ogni messaggio è legato al su
 test("corpo 18 e altezza 44, anche la data vuota; «(facoltativo)» in grigio", async () => {
   for (const larghezza of [360, 390, 1440]) {
     const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(larghezza));
-    const m = await page.evaluate(() => [...document.querySelectorAll("main input.inp, main select.inp")].map((e) => [e.id, e.offsetHeight, getComputedStyle(e).fontSize, e.offsetWidth > 100]));
+    const m = await page.evaluate(() => [...document.querySelectorAll("main input.inp, main select.inp:not(.nudo)")].map((e) => [e.id, e.offsetHeight, getComputedStyle(e).fontSize, e.offsetWidth > 100]));
     assert.ok(m.length > 10);
     for (const [id, ...resto] of m) assert.deepEqual(resto, [44, "18px", true], `${id} a ${larghezza}`);
     assert.ok(await page.locator("#a-note").evaluate((e) => e.offsetHeight) >= 96);

@@ -250,7 +250,8 @@ test("«testo grande» ingrandisce corpi e interlinee, non le altezze; «compatt
   assert.deepEqual(compatta.altezze, normale.altezze); // col dito: le altezze compatte sono in compatta.test.js
   assert.deepEqual(normale.pesi, [400, 400, 400, 600, 600, 600, 500]);
   assert.deepEqual(grande.pesi, normale.pesi);
-  assert.deepEqual(compatta.pesi, [360, 360, 360, 500, 500, 500, 500]);
+  const peso = require("../tokens.json").compatta;
+  assert.deepEqual(compatta.pesi, ["didascalia", "secondario", "testo", "titolo-3", "titolo-2", "titolo-1"].map((r) => peso[`peso-${r}`]?.$value).concat(500));
 });
 
 test("«compatta»: campi a 16, e con «testo grande» vince il grande", async () => {

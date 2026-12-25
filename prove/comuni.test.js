@@ -182,7 +182,7 @@ for (const pagina of PAGINE) {
     });
     const visti = new Set();
     let uscito = false;
-    for (let i = 0; i < 800 && !uscito; i++) {
+    for (let i = 0; i < 1200 && !uscito; i++) { // solo un tetto contro i giri infiniti: l'indice ne chiede più di 800
       await page.keyboard.press("Tab");
       const f = await page.evaluate(() => {
         const el = document.activeElement;

@@ -26,7 +26,7 @@
       <p class="cam-nota">L’opzione si tocca tutta. L’interruttore anche: basta toccare la riga.</p>
       <div class="cam-ruolo">
         <strong>Opzione: una sola</strong>
-        <span class="cam-nota">La voce scelta è bianca, col contorno scuro.</span>
+        <span class="cam-nota">La voce scelta è bianca, col contorno scuro; con «Compatta» ha un fondo tenue.</span>
         <div class="modulo">
           <fieldset class="fld">
             <legend class="fld-l">Quota</legend>
@@ -81,6 +81,24 @@
               <span><strong>Precipitevolissimevolmenteprecipitevolissimevolmente</strong><span>nome.cognome.lunghissimo@associazionedivolontariato.example</span></span></label>
             <label class="opt"><input type="radio" name="sede">
               <span><strong>A</strong><span>B</span></span></label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="cam-ruolo" id="casella">
+        <strong>Casella e pallino semplici</strong>
+        <span class="cam-nota">Senza scheda né bordo, per gli elenchi fitti. Si tocca tutta la riga.</span>
+        <div class="modulo">
+          <fieldset class="fld">
+            <legend class="fld-l">Ricevi</legend>
+            <label class="casella"><input type="checkbox" name="ricevi" checked><span>Il riepilogo del mese</span></label>
+            <label class="casella"><input type="checkbox" name="ricevi"><span>Gli avvisi di chi annulla un appuntamento, anche quando il testo è lungo e va a capo su più righe</span></label>
+            <label class="casella"><input type="checkbox" name="ricevi" checked disabled><span>Le comunicazioni ai soci</span></label>
+          </fieldset>
+          <fieldset class="fld">
+            <legend class="fld-l">Formato</legend>
+            <label class="casella"><input type="radio" name="formato" checked><span>Elenco</span></label>
+            <label class="casella"><input type="radio" name="formato"><span>Griglia</span></label>
+            <label class="casella"><input type="radio" name="formato" disabled><span>Calendario</span></label>
           </fieldset>
         </div>
       </div>
@@ -166,6 +184,7 @@
       <h3 class="cam-titolo-3">Quando no</h3>
       <ul class="cam-elenco">
         <li>Per due o tre voci corte: la scelta a pillola.</li>
+        <li>Se non serve una spiegazione: la casella semplice.</li>
         <li>Per filtri da accendere e spegnere: le voci da accendere (chips).</li>
         <li>Per una cosa da confermare con «Salva»: una casella in un modulo.</li>
       </ul>
@@ -187,6 +206,7 @@
         <div><dt>salva</dt><dd>l’evento: <code>detail.acceso</code> è lo stato chiesto, <code>detail.finito(true)</code> lo conferma</dd></div>
         <div><dt>aria-busy</dt><dd>in attesa: lo mette la libreria, lo toglie <code>finito</code></dd></div>
         <div><dt>data-attesa</dt><dd>le parole dette dal lettore di schermo se l’attesa è lunga</dd></div>
+        <div><dt>casella</dt><dd>la casella o il pallino semplice: una <code>label</code> col controllo e uno <code>span</code></dd></div>
       </dl>
     </div>
   </section>
@@ -204,6 +224,8 @@
   &lt;label class="opt"&gt;&lt;input type="radio" name="quota" value="r"&gt;
     &lt;span&gt;&lt;strong&gt;Ridotta&lt;/strong&gt;&lt;span&gt;Per chi ha meno di 26 anni.&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
 &lt;/fieldset&gt;
+
+&lt;label class="casella"&gt;&lt;input type="checkbox" name="riepilogo"&gt;&lt;span&gt;Il riepilogo del mese&lt;/span&gt;&lt;/label&gt;
 
 &lt;div class="card"&gt;
   &lt;label class="drow"&gt;&lt;span class="drow-t"&gt;Testo grande&lt;/span&gt;

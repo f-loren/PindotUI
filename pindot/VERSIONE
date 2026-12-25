@@ -1,4 +1,14 @@
-2026.12.5
+2026.12.6
+
+2026.12.6
+- Cambiato: con compatta pulsanti, ⋯, campi, voci di menu, righe di tabella e caselle sono più bassi e i testi un poco più leggeri; col dito le altezze restano da dito. Togli le regole dell'app che li abbassavano o alleggerivano.
+- Cambiato: con compatta ciò che è spento si legge meglio, e la voce scelta di un menu o di un'opzione ha solo il fondo, senza ombra; l'opzione non scelta non ha fondo. Metti le opzioni su una scheda e togli i ritocchi dell'app.
+- Cambiato: le cifre stanno in colonna solo in cifra, tendina-n, srow-a, avanzamento e nelle celle n di una tabella. Metti class="n" sulle colonne di numeri.
+- Cambiato: menu e riquadro hanno il fondo pieno, senza sfocatura.
+- Aggiunto: foglio ampio, la finestra larga per due colonne. Togli la larghezza messa dall'app.
+- Aggiunto: nudo, per un pulsante o una tendina senza fondo dentro una riga. Togli le regole dell'app che glielo levavano.
+- Aggiunto: casella, casella e pallino con la loro etichetta, senza scheda. Metti class="casella" sulla label e togli lo stile dell'app.
+- Aggiunto: bar fissa, la testata piena per le app da computer. Togli la testata disegnata dall'app.
 
 2026.12.5
 - Cambiato: con compatta pulsanti, scelte, interruttore, ⋯ e passi hanno misure loro e i pesi sono più leggeri; col dito le altezze restano da dito. Togli le regole dell'app che li rimpicciolivano o alleggerivano.

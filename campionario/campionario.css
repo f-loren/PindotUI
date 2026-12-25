@@ -26,6 +26,7 @@ html{overscroll-behavior-y:auto}
 .cam-nota{display:block;max-width:44ch;color:var(--grigio);font-size:var(--corpo-secondario);line-height:var(--interlinea-secondario)}
 .cam-scheda.cam-ruoli{gap:var(--spazio-6)}
 .cam-ruolo{display:flex;flex-direction:column;gap:var(--spazio-1)}
+.cam-due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--larghezza-scheda)),1fr));gap:0 var(--spazio-5);align-items:start}
 .cam-esempio{margin-top:var(--spazio-1);padding:var(--spazio-3) var(--spazio-4);border-radius:var(--campo-angolo);background:var(--velo)}
 
 /* comandi: bersagli da 44 px */
