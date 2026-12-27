@@ -458,9 +458,13 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
 .card.pieno .scheda-t{margin-bottom:var(--spazio-4)}
 .card.pieno>:nth-last-child(1 of :not([type=hidden],[hidden],.err:empty)),.card.pieno>form>:nth-last-child(1 of :not([type=hidden],[hidden],.err:empty)){margin-bottom:0}
 .card.pieno>.err.blocco,.card.pieno>form>.err.blocco{margin:0 0 var(--spazio-4)}
-/* la prima e l'ultima riga che si vedono prendono l'angolo della scheda: l'anello del fuoco lo segue e non viene tagliato */
-.card:where(:not(.pieno))>:nth-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err),.card:where(:not(.pieno))>:is(form,.srighe):nth-child(1 of :not([type=hidden],[hidden],.err:empty))>:nth-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err){border-top-left-radius:inherit;border-top-right-radius:inherit}
-.card:where(:not(.pieno))>:nth-last-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err),.card:where(:not(.pieno))>:is(form,.srighe):nth-last-child(1 of :not([type=hidden],[hidden],.err:empty))>:nth-last-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err){border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+/* la casella si arrotonda solo col fuoco: gli angoli tondi toglierebbero un pezzo al bersaglio. Peso zero e prima della regola
+   sotto, così in cima e in fondo a una scheda vale l'angolo della scheda, se no l'anello è tagliato */
+:where(.casella:has(>input:focus-visible),.casella:has(>input[data-anello]:focus)){border-radius:var(--campo-angolo)}
+/* la prima e l'ultima riga che si vedono prendono l'angolo della scheda: l'anello del fuoco lo segue e non viene tagliato.
+   :where, peso zero: chi ha un angolo suo (btn, riga-menu, una classe dell'app) lo tiene */
+:where(.card:not(.pieno)>:nth-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err),.card:not(.pieno)>:is(form,.srighe):nth-child(1 of :not([type=hidden],[hidden],.err:empty))>:nth-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err)){border-top-left-radius:inherit;border-top-right-radius:inherit}
+:where(.card:not(.pieno)>:nth-last-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err),.card:not(.pieno)>:is(form,.srighe):nth-last-child(1 of :not([type=hidden],[hidden],.err:empty))>:nth-last-child(1 of :not([type=hidden],[hidden],.err:empty)):not(.err)){border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
 .trow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spazio-3)}
 :where(button).trow{appearance:none;border:0;background:none;width:100%;text-align:left} /* :where: un filo di una classe sola lo vince */
 .trow-tx{flex:1 1 calc(var(--spazio-12) * 2);min-width:0}
@@ -664,7 +668,6 @@ input.inp:focus-within{outline:3px solid var(--focus);outline-offset:2px}
    Senza :has il controllo tiene l'anello di sempre */
 :is(.opt,.casella):has(>input:focus-visible),:is(.opt,.casella):has(>input[data-anello]:focus){outline:3px solid var(--focus);outline-offset:1px}
 :is(.opt,.casella):has(>input:focus-visible)>input{outline:0}
-.casella:has(>input:focus-visible),.casella:has(>input[data-anello]:focus){border-radius:var(--campo-angolo)} /* solo col fuoco: gli angoli tondi toglierebbero un pezzo al bersaglio */
 .card:not(.pieno) :is(.opt,.casella):has(>input:focus){outline-offset:calc(var(--spazio-1) * -1)} /* dentro: la scheda taglia ciò che esce */
 .opt:has(>input:not(:disabled)):active{transform:scale(.98)}
 
@@ -765,7 +768,8 @@ input.inp:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 
 /* ========== finestra ========== */
 /* position e z-index: dove «overlay» non c'è (Safari, Firefox), mentre esce resta al suo posto e sopra la barra.
-   Le --finestra-* le scrive pindot.js quando la tastiera del telefono copre la pagina senza accorciarla */
+   Le --finestra-* le scrive pindot.js quando la tastiera del telefono copre la pagina senza accorciarla;
+   --finestra-sopra e --finestra-alta le può impostare anche l'app, per stare sotto una testata del sistema */
 .foglio{--finestra-sopra:0px;--finestra-sotto:0px;--finestra-alta:100dvh;position:fixed;z-index:var(--livello-foglio);inset:var(--finestra-sopra) 0 var(--finestra-sotto);margin:auto;height:fit-content;
   width:min(var(--larghezza-modulo),calc(100% - var(--spazio-8) - env(safe-area-inset-left) - env(safe-area-inset-right)));max-width:none;
   max-height:calc(var(--finestra-alta) - var(--spazio-8));padding:0;border:0;border-radius:var(--pannello-angolo);
@@ -925,11 +929,12 @@ html:has(.menu[data-modo="foglio"][open]){overflow:hidden} /* il dito sul velo n
 @media (hover:hover) and (pointer:fine){.tendina-x:hover{background:var(--tasto)}}
 .tendina-x:active{background:var(--tasto)}
 .tendina-n{flex:none;max-width:50%;margin-left:auto;color:var(--grigio);font-variant-numeric:tabular-nums}
-/* Cerca: la lente dentro una pillola bianca, con la sua ✕ al posto di quella del browser. La larghezza la decide la pagina. */
+/* Cerca: la lente dentro una pillola bianca; con pindot.js la sua ✕ al posto di quella del browser. La larghezza la decide la pagina. */
 .cerca{position:relative;min-width:0}
 .cerca>.ic{position:absolute;left:var(--spazio-4);top:50%;transform:translateY(-50%);color:var(--grigio);pointer-events:none}
 .cerca>.inp{padding-inline:var(--spazio-12);border-radius:var(--pillola-angolo);background-color:var(--superficie);box-shadow:var(--ombra-bassa)}
-.cerca>.inp::-webkit-search-cancel-button,.cerca>.inp::-webkit-search-decoration{-webkit-appearance:none}
+.cerca>.inp::-webkit-search-decoration{-webkit-appearance:none}
+:root[data-cerca] .cerca>.inp::-webkit-search-cancel-button{display:none} /* senza script resta la ✕ del browser. display: WebKitGTK ignora appearance */
 .cerca-x{appearance:none;border:0;background:none;margin:0;padding:0;position:absolute;top:0;right:0;display:none;place-items:center;width:var(--inp-altezza);height:var(--inp-altezza);border-radius:50%;color:var(--grigio);cursor:pointer}
 .cerca-x:active{background:var(--velo)}
 /* compare solo con del testo, e solo se pindot.js c'è; vuoto = si vede il placeholder, che quindi ci vuole */

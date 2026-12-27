@@ -989,3 +989,31 @@ test("una prima .bar nascosta non azzera --barra-alta della barra visibile", asy
   assert.ok(barraAlta >= 44, `barraAlta=${barraAlta}`);
   await contesto.close();
 });
+
+const barraAlta = (page) => page.evaluate(() => document.documentElement.style.getPropertyValue("--barra-alta"));
+
+test("l'unica barra nascosta: --barra-alta torna a 0px, e poi alla sua misura", async () => {
+  const { page, contesto } = await apre(1440);
+  const prima = await barraAlta(page);
+  assert.ok(parseFloat(prima) >= 44, prima);
+  for (const [nascosta, attesa] of [[true, "0px"], [false, prima]]) {
+    await page.locator(".bar").evaluate((b, n) => { b.hidden = n; }, nascosta);
+    await fermo(page);
+    assert.equal(await barraAlta(page), attesa, `hidden ${nascosta}`);
+  }
+  await contesto.close();
+});
+
+test("1440: disarmata la conferma la barra si rimisura, col nome cambiato intanto", async () => {
+  const { page, contesto, errori } = await apre(1440);
+  await page.locator(".acts").evaluate((e) => { e.innerHTML = '<button type="button" class="btn pericolo" data-conferma="Sicuro?">Elimina</button>'; });
+  await nome(page, "Soci");
+  await page.locator(".acts .btn").click();
+  await nome(page, LUNGO);
+  assert.equal(await page.locator(".bar.lunga").count(), 0, "armata non si riordina");
+  await page.keyboard.press("Escape");
+  await fermo(page);
+  assert.deepEqual([await page.locator(".conferma").count(), await page.locator(".bar.lunga").count()], [0, 1]);
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});

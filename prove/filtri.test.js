@@ -139,13 +139,38 @@ test("in una finestra il primo Esc svuota il campo, il secondo la chiude", async
   await contesto.close();
 });
 
-test("senza script la ✕ della ricerca non compare, nemmeno col campo pieno; le tendine si aprono", async () => {
+test("senza script la ✕ della libreria non compare, nemmeno col campo pieno; le tendine si aprono", async () => {
   const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(390, { javaScriptEnabled: false }));
   assert.equal(await page.locator(".cerca-x").count(), 2);
   assert.equal(await page.locator(".cerca-x:visible").count(), 0);
   await page.locator('.tendina[popovertarget="t-anno"]').tap();
   assert.ok(await page.locator("#t-anno .menu-v").first().isVisible());
   await contesto.close();
+});
+
+// in WebKitGTK «appearance» non la toglie, e qui c'è solo Chromium, che le obbedisce: si guarda la regola
+test("con pindot.js la ✕ del browser si toglie con display:none", () => {
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "../pindot/pindot.css"), "utf8");
+  assert.match(css, /:root\[data-cerca\] [^{]*::-webkit-search-cancel-button\{display:none\}/);
+});
+
+// lo pseudo elemento della ✕ del browser non si legge con getComputedStyle: si clicca dove sta
+test("la ✕ del browser resta senza pindot.js; con pindot.js c'è solo quella della libreria", async () => {
+  for (const javaScriptEnabled of [false, true]) {
+    for (const larghezza of [390, 1440]) {
+      const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(larghezza, { javaScriptEnabled }));
+      const campo = page.locator(".cerca>.inp").first();
+      await campo.fill("abc");
+      const [r, fianco] = [await campo.boundingBox(), await campo.evaluate((e) => parseFloat(getComputedStyle(e).paddingRight))];
+      await page.mouse.click(r.x + r.width - fianco - 8, r.y + r.height / 2);
+      assert.equal(await campo.inputValue(), javaScriptEnabled ? "abc" : "", `${larghezza}, script ${javaScriptEnabled}`);
+      if (javaScriptEnabled) {
+        await page.locator(".cerca-x").first().click();
+        assert.equal(await campo.inputValue(), "");
+      }
+      await contesto.close();
+    }
+  }
 });
 
 test("colori forzati: contorno a tendine, ✕ e più spesso alla scelta", async () => {

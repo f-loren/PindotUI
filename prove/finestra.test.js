@@ -557,6 +557,25 @@ test("tastiera del telefono: la finestra si alza e si accorcia; si annulla se la
   }
 });
 
+test("--finestra-sopra e --finestra-alta dall'app: le finestre stanno sotto una testata di 52 px", async () => {
+  const testata = "<style>:root .foglio{--finestra-sopra:52px;--finestra-alta:calc(100dvh - 52px)}</style>";
+  const misura = misure(720, { viewport: { width: 720, height: 480 }, hasTouch: false, isMobile: false });
+  for (const corpo of [ALTA, MODULO]) {
+    const { page, contesto, errori } = await banco(testata + corpo, misura, { prima: FINTA });
+    await premi(page, "#apri-f");
+    const r = await riquadro(page, "#f");
+    assert.ok(r.y >= 52 + 16 && r.b <= 480 - 16, JSON.stringify(r));
+    assert.ok(Math.abs((r.y - 52) - (480 - r.b)) < 1, `al centro dello spazio sotto la testata ${JSON.stringify(r)}`);
+    // con la tastiera contano le misure di pindot.js; chiusa, tornano quelle dell'app
+    await tastiera(page, { height: 300 });
+    assert.ok((await riquadro(page, "#f")).b <= 300);
+    await tastiera(page, { height: 480 });
+    assert.deepEqual(await riquadro(page, "#f"), r);
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  }
+});
+
 test("il fuoco resta dentro: col Tab non si arriva mai alla pagina sotto", async () => {
   const { page, contesto } = await banco('<a href="#prima">prima</a>' + MODULO + '<a href="#dopo">dopo</a>');
   await premi(page, "#apri-f");

@@ -1,4 +1,14 @@
-2026.12.10
+2026.12.11
+
+2026.12.11
+- Corretto: in una card un btn, un riga-menu o un elemento con un angolo suo lo tiene anche da primo o ultimo figlio. Togli la regola dell'app che gli ridava la forma.
+- Corretto: senza pindot.js nella ricerca resta la ✕ del browser. Togli la ✕ aggiunta dall'app per quel caso.
+- Corretto: le linguette dentro una zona aria-live dell'app, anche ridisegnate, mostrano un pannello solo. Togli il richiamo dell'app che le rimetteva a posto.
+- Corretto: data-foglio verso una finestra dentro un pannello di linguette chiuso apre prima il pannello; con la linguetta spenta o in una sezione chiusa si richiude, e la pagina non resta bloccata. Togli il codice dell'app che lo apriva.
+- Corretto: con la barra nascosta (hidden) --barra-alta torna a 0px. Togli l'azzeramento dell'app.
+- Corretto: disarmata una conferma nella barra, il nome lungo si rimisura. Togli il ritocco dell'app.
+- Aggiunto: in PEZZI.md, --finestra-sopra e --finestra-alta si impostano dall'app per tenere le finestre sotto una testata del sistema. Togli le regole dell'app che spostavano il dialog a mano.
+- Aggiunto: icone square, list-filter, unplug. Togli i simboli aggiunti dall'app.
 
 2026.12.10
 - Corretto: il doppio tocco sul pulsante Chiudi di un riquadro non attiva più ciò che sta sotto.

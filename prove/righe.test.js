@@ -367,6 +367,17 @@ test("riga-link con data-menu: tasto destro e pressione lunga aprono il menu sen
   await d.contesto.close();
 });
 
+test("in una scheda chi ha un angolo suo lo tiene, anche da ultimo figlio; le righe prendono quello della scheda", async () => {
+  const carta = (ultimo) => `<div class="card"><div class="trow">Uno</div>${ultimo}</div>`;
+  const { page, contesto } = await banco(`<style>.mia{border-radius:4px}</style><div class="modulo">${carta(punti("m"))}${carta('<button type="button" class="btn">Salva</button>')}${carta('<div class="mia">Mia</div>')}</div>`);
+  const angoli = (sel) => page.locator(sel).evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return `${s.borderTopLeftRadius} ${s.borderBottomLeftRadius}`; }));
+  assert.deepEqual(await angoli(".riga-menu"), ["50% 50%"]);
+  assert.deepEqual(await angoli(".card>.btn"), ["22px 22px"]);
+  assert.deepEqual(await angoli(".mia"), ["4px 4px"]);
+  assert.deepEqual(await angoli(".card>.trow"), ["20px 0px", "20px 0px", "20px 0px"]);
+  await contesto.close();
+});
+
 test("card pieno: spazio interno attorno a titolo e campi, senza fondo in più e senza angoli sui figli", async () => {
   for (const larghezza of [360, 1440]) {
     const { page, contesto } = await pagina(larghezza);

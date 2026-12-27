@@ -497,6 +497,42 @@ test("il modulo del campionario: «Invia» apre il pannello col dato che manca",
   await contesto.close();
 });
 
+test("gruppi dentro una zona aria-live dell'app, anche ridisegnati: un pannello solo", async () => {
+  const { page, fine } = await banco('<main aria-live="polite"></main>');
+  for (const giro of [1, 2]) {
+    await page.evaluate((html) => { document.querySelector("main").innerHTML = html; }, SEMPLICE);
+    await page.waitForTimeout(100);
+    assert.deepEqual([await visibili(page), await aperte(page)], [["p1"], ["p1"]], `giro ${giro}`);
+  }
+  await fine();
+});
+
+test("data-foglio verso una finestra in un pannello chiuso: il pannello si apre, poi la finestra", async () => {
+  const finestra = '<dialog class="foglio" id="d" aria-label="Nuovo"><div class="sh-body">Nuovo socio</div></dialog>';
+  for (const comando of ['<a class="btn" href="#d" data-foglio="d">Nuovo</a>', '<button type="button" class="btn" data-foglio="d">Nuovo</button>']) {
+    const { page, fine } = await banco(comando + gruppo("g", voce("p1", "Soci") + voce("p2", "Date")) + pannello("p1") + pannello("p2", finestra));
+    await page.locator(".btn").click();
+    assert.ok(await page.locator("#d").evaluate((d) => d.matches(":modal") && d.getClientRects().length > 0), comando);
+    assert.deepEqual([await aperte(page), (await dove(page))[0]], [["p2"], ""], comando);
+    await fine();
+  }
+});
+
+test("data-foglio verso una finestra che resterebbe nascosta (linguetta spenta, sezione chiusa): non blocca la pagina", async () => {
+  const finestra = '<dialog class="foglio" id="d" aria-label="Nuovo"><div class="sh-body">Nuovo socio</div></dialog>';
+  const comando = '<button type="button" class="btn" data-foglio="d">Nuovo</button>';
+  for (const [caso, html] of [
+    ["spenta", gruppo("g", voce("p1", "Soci") + voce("p2", "Date", 'aria-disabled="true"')) + pannello("p1") + pannello("p2", finestra)],
+    ["sezione", `<details class="sezione"><summary>Altro</summary>${finestra}</details>`],
+  ]) {
+    const { page, fine } = await banco(comando + html);
+    await page.locator(".btn").click();
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator("dialog[open]").count(), 0, caso);
+    await fine();
+  }
+});
+
 test("chiudendo il pannello si chiude anche la finestra che ci sta dentro: Indietro e un collegamento non lasciano la pagina bloccata", async () => {
   const dentro = '<button type="button" class="btn" data-foglio="d">Giorno</button><dialog class="foglio" id="d" aria-label="Giorno"><div class="sh-body"><a href="#p1">ai soci</a></div></dialog>';
   const html = gruppo("g", voce("p1", "Soci") + voce("p2", "Date")) + pannello("p1") + pannello("p2", dentro);

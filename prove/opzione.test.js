@@ -420,3 +420,17 @@ test("in una scheda, che taglia ciò che esce, l'anello di opzione e casella sta
     await contesto.close();
   }
 });
+
+test("casella in cima e in fondo a una scheda: col fuoco ha l'angolo della scheda, fuori il suo", async () => {
+  const casella = (id) => `<label class="casella"><input type="checkbox" id="${id}"><span>Voce ${id}</span></label>`;
+  const due = (a, b) => casella(a) + casella(b);
+  const { page, contesto } = await banco(misure(1440), `<div class="card">${due("a", "b")}</div><div class="card"><form>${due("c", "d")}</form></div><div>${casella("e")}</div>`);
+  const angoli = [];
+  for (const id of ["a", "b", "c", "d", "e"]) {
+    await page.keyboard.press("Tab");
+    angoli.push(await page.evaluate(() => { const i = document.activeElement, s = getComputedStyle(i.parentElement); return `${i.id} ${s.borderTopLeftRadius} ${s.borderBottomLeftRadius}`; }));
+  }
+  assert.deepEqual(angoli, ["a 20px 12px", "b 12px 20px", "c 20px 12px", "d 12px 20px", "e 12px 12px"]);
+  await contesto.close();
+});
+

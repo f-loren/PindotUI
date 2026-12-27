@@ -35,6 +35,7 @@
   var voce = document.createElement("div"); // l'unica regione che parla ai lettori di schermo
   voce.className = "sr";
   voce.setAttribute("aria-live", "polite");
+  voce.setAttribute("data-pindot-voce", ""); // le linguette ignorano questa, non le zone aria-live dell'app
   document.body.appendChild(voce);
 
   function ferma(e) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -159,6 +160,7 @@
     clearTimeout(a.parla);
     rimettiNodi(a);
     el.classList.remove("conferma");
+    if (el.closest(".bar")) window.pindot.barre(); // armata non si riordinava; la misura arriva al fotogramma dopo
     ATTRIBUTI.forEach(function (nome, i) {
       if (a.prima[i] === null) el.removeAttribute(nome);
       else el.setAttribute(nome, a.prima[i]);
@@ -681,6 +683,7 @@
       radice.setProperty("--barra-alta", barra.offsetHeight - sicura + "px");
       if (alti) radice.setProperty("--comandi-alti", alti + "px");
     });
+    if (!prima && document.querySelector(".bar")) radice.setProperty("--barra-alta", "0px"); // tutte nascoste
     // il riepilogo che resta in alto: lo spazio che copre, per il fuoco
     var fermo = Array.prototype.find.call(document.querySelectorAll(".riepilogo"), function (r) { return r.offsetHeight; });
     if (fermo) document.documentElement.style.setProperty("--riepilogo-alto", fermo.offsetHeight + "px");
@@ -690,6 +693,7 @@
     if (!giroBarre) giroBarre = requestAnimationFrame(function () { giroBarre = 0; misuraBarre(); });
   }
   var occhioBarre = new ResizeObserver(pianificaBarre);
+  window.pindot.barre = pianificaBarre; // per disarma()
   function guardaBarre() {
     document.querySelectorAll(".bar, .bar > .acts, .bar-title, .riepilogo").forEach(function (el) { occhioBarre.observe(el); });
     pianificaBarre();
@@ -878,8 +882,10 @@
     if (!d || !d.matches("dialog.foglio")) return;
     e.preventDefault(); // una strada sola anche dove il browser capisce command
     if (d.open) return;
+    window.pindot.svela(d); // in un pannello di linguette chiuso sarebbe modale e invisibile
     comando = apre;
     try { d.showModal(); } finally { comando = null; }
+    if (!d.getClientRects().length) d.close(); // linguetta spenta o sezione chiusa: modale e invisibile bloccherebbe la pagina
   });
 
   // Il conto della tastiera è di Basecoat 1.5.2 (drawer.js), Copyright (c) 2025 Ronan Berder, licenza MIT.
@@ -1675,7 +1681,7 @@
     var ci = !!document.querySelector(GRUPPO);
     if (cambi.some(function (c) {
       var el = c.target.nodeType === 1 ? c.target : c.target.parentElement;
-      if (el && el.closest("[aria-live],.toast,.etichetta")) return false;
+      if (el && el.closest("[data-pindot-voce],.toast,.etichetta")) return false;
       if (ci) return true;
       return c.type === "attributes" && c.attributeName === "data-viste" || Array.from(c.addedNodes).some(toccaViste);
     })) sistema();
