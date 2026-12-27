@@ -9,7 +9,8 @@ const { RADICE, avvia, misure } = require("./aiuto");
 
 const stato = {};
 function azzera() {
-  Object.assign(stato, { utente: "7", salva: "ok", titolo: "", riga: "1", ricevuti: [], trattieni: false, attributi: "", spento: false, lento: 0, votata: "", sposta: false, ordine: [1, 2, 3] });
+  Object.assign(stato, { utente: "7", salva: "ok", titolo: "", riga: "1", ricevuti: [], trattieni: false, attributi: "", spento: false, lento: 0, votata: "", sposta: false, ordine: [1, 2, 3],
+    dati: { v: 1, titolo: "T", nota: "vecchia", scelta: "0" }, errore: "", codice: 409, segno: 'data-rimetti="no"', conflitti: 0, cache: false, lette: [], completa: false });
 }
 
 const pagina = (corpo, { utente = stato.utente, attributi = stato.attributi, testa = "" } = {}) => `<!doctype html><html lang="it" ${attributi}><head><meta charset="utf-8">
@@ -72,6 +73,15 @@ function modulo({ eco = {}, errori = false } = {}) {
     <a id="via" href="/fatto">Altrove</a>`);
 }
 
+// la scheda con la versione: il server salva solo chi ha quella di adesso, se no risponde con quella nuova
+function scheda(segno = "data-rimetti", attributi = "") {
+  const d = stato.dati;
+  return pagina(`<form id="m" method="post" action="/scheda"${stato.completa ? "" : ' autocomplete="off"'}>
+    <input type="hidden" name="versione" value="${d.v}" ${segno}><input type="hidden" name="scelta" value="${d.scelta}" data-rimetti>
+    <input name="titolo" value="${d.titolo}" aria-label="Titolo"><input name="nota" value="${d.nota}" aria-label="Nota">${d.quando ? `<input type="datetime-local" name="quando" value="${d.quando}" aria-label="Quando">` : ""}${d.sede ? `<select name="sede" aria-label="Sede">${["a", "b"].map((x) => `<option${x === d.sede ? " selected" : ""}>${x}</option>`).join("")}</select>` : ""}
+    <button value="salva">Salva</button></form>`, { attributi });
+}
+
 function banco() {
   return pagina(`
     <form id="f" method="post" action="/salva"><input class="inp" name="nome" aria-label="Nome" required>
@@ -122,6 +132,8 @@ const PAGINE = {
   "/lista": (q) => [200, lista(q)],
   "/modulo": () => [200, modulo()],
   "/banco": () => [200, banco()],
+  "/scheda": () => [200, scheda()],
+  "/solo-voto": () => [200, pagina('<form id="v" method="post" action="/voto-scheda"><button>Voto</button></form>')],
   "/accesso": () => [200, pagina("<h1>Accesso</h1><form method=\"post\" action=\"/entra\"><input name=\"email\" aria-label=\"Email\"><button class=\"btn\">Entra</button></form>", { utente: "" })],
   "/fatto": () => [200, pagina("<h1>Fatto</h1>")],
   "/guasto": () => [500, pagina("<h1>Guasto</h1>")],
@@ -131,13 +143,34 @@ const PAGINE = {
 function rispondi(req, res, corpo) {
   const u = new URL(req.url, "http://x");
   const va = (dove) => res.writeHead(303, { location: dove }).end();
-  const html = (codice, testo) => res.writeHead(codice, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }).end(testo);
+  const html = (codice, testo) => res.writeHead(codice, { "content-type": "text/html; charset=utf-8", ...(stato.cache ? {} : { "cache-control": "no-store" }) }).end(testo);
+  if (req.method === "GET") stato.lette.push(req.url);
   // fa come un browser che dà l'autofocus solo dopo gli script: a quel punto nessuno ha ancora il fuoco
   if (u.pathname === "/sfoca.js") return res.writeHead(200, { "content-type": "text/javascript" }).end("document.activeElement.blur()");
   if (u.pathname === "/scarica") return res.writeHead(200, { "content-type": "text/plain", "content-disposition": "attachment; filename=a.txt" }).end("a");
   if (req.method === "POST") {
     if (u.pathname === "/voto" && stato.salva === "409") return html(409, modulo());
     if (u.pathname === "/voto") return va(req.headers.referer ? new URL(req.headers.referer).pathname + new URL(req.headers.referer).search : "/lista");
+    if (u.pathname === "/voto-scheda") return html(409, scheda("data-rimetti", "data-non-inviato"));
+    if (u.pathname === "/scheda") {
+      const f = new URLSearchParams(corpo), errore = stato.errore;
+      stato.errore = "";
+      if (errore === "500") return res.writeHead(500, { "content-type": "text/plain" }).end("errore");
+      if (errore === "422") return html(422, scheda());
+      if (errore === "eco") { // il 422 di tutti i giorni: riscrive il testo inviato
+        const veri = stato.dati;
+        stato.dati = { ...veri, titolo: f.get("titolo"), nota: f.get("nota") };
+        const testo = scheda();
+        stato.dati = veri;
+        return html(422, testo);
+      }
+      if (Number(f.get("versione")) !== stato.dati.v) {
+        stato.conflitti++;
+        return html(stato.codice, scheda(stato.segno, "data-non-inviato"));
+      }
+      Object.assign(stato.dati, { titolo: f.get("titolo"), nota: f.get("nota"), scelta: f.get("scelta"), quando: f.get("quando"), sede: f.get("sede"), v: stato.dati.v + 1 });
+      return va("/fatto");
+    }
     if (stato.salva === "422-finestre") return html(422, finestre(Object.fromEntries(new URLSearchParams(corpo))));
     if (stato.salva === "422") return html(422, modulo());
     if (stato.salva === "422-errori") return html(422, modulo({ errori: true }));
@@ -683,6 +716,189 @@ test("modulo: di un modulo già pieno torna solo ciò che era stato scritto; la 
     const f = document.getElementById("m").elements;
     return [f.titolo.value, f.nota.value, f.versione.value];
   }), ["cambiato da un altro", "mia nota", "1"]);
+  await contesto.close();
+});
+
+// ---------- conflitto: un altro ha salvato intanto. La versione nuova sta nel campo data-rimetti="no" ----------
+
+const inScheda = (page) => page.evaluate(() => ["versione", "scelta", "titolo", "nota"].map((n) => document.getElementById("m").elements[n].value));
+// titolo scritto e una scelta che sta in un campo nascosto
+async function compila(page) {
+  await page.fill("#m [name=titolo]", "mio");
+  await page.evaluate(() => { document.getElementById("m").elements.scelta.value = "1"; });
+}
+// un altro salva: svuota la nota e, se vuole, cambia il titolo
+const altro = (cambi = { nota: "" }) => Object.assign(stato.dati, cambi, { v: stato.dati.v + 1 });
+const salvato = () => [stato.dati.titolo, stato.dati.nota, stato.dati.scelta];
+
+for (const [come, codice] of [["409", 409], ["Safari, che non dice lo stato", 200]]) {
+  test(`conflitto (${come}): la versione nuova resta, testo e scelta tornano, il campo svuotato da un altro resta vuoto`, async () => {
+    const { page, contesto, errori } = await apri("/scheda", misure(1440), { codice });
+    await compila(page);
+    altro();
+    await salva(page);
+    assert.deepEqual(await inScheda(page), ["2", "1", "mio", ""]);
+    await page.reload();
+    await dopo();
+    assert.deepEqual(await inScheda(page), ["2", "1", "mio", ""], "ricaricata");
+    altro({});
+    await salva(page);
+    assert.deepEqual(await inScheda(page), ["3", "1", "mio", ""], "secondo conflitto");
+    await salva(page);
+    assert.deepEqual([salvato(), stato.conflitti], [["mio", "", "1"], 3]); // il primo, la ricarica che rimanda, il secondo
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  });
+}
+
+test("conflitto di un altro modulo con una copia in sospeso: la versione di allora, niente si copre senza avviso", async () => {
+  const { page, contesto } = await apri("/scheda");
+  await compila(page);
+  stato.errore = "500";
+  await salva(page);
+  altro({ titolo: "loro" });
+  await page.goto(base + "/solo-voto");
+  await gesto(page, () => page.click("#v button"));
+  assert.equal((await inScheda(page))[0], "1");
+  await salva(page);
+  assert.deepEqual([stato.dati.titolo, stato.conflitti], ["loro", 1]);
+  await contesto.close();
+});
+
+for (const [come, errore] of [["dal conflitto", ""], ["da un 500", "500"]]) {
+  test(`conflitto, Indietro ${come}: il valore di allora rimesso in un campo vuoto non passa per scritto`, async () => {
+    const { page, contesto } = await apri("/scheda");
+    await compila(page);
+    stato.errore = errore;
+    if (errore) await salva(page);
+    altro();
+    if (!errore) await salva(page);
+    await indietro(page);
+    assert.deepEqual(await inScheda(page), ["1", "1", "mio", "vecchia"]);
+    await salva(page);
+    assert.deepEqual(await inScheda(page), ["2", "1", "mio", ""]);
+    await salva(page);
+    assert.deepEqual([salvato(), stato.conflitti], [["mio", "", "1"], errore ? 1 : 2]);
+    await contesto.close();
+  });
+}
+
+test("un valore rimesso e poi riportato da un reset a quello della pagina non è scritto: non copre il salvataggio di un altro", async () => {
+  const { page, contesto } = await apri("/scheda");
+  await compila(page);
+  stato.errore = "500";
+  await salva(page);
+  altro();
+  await indietro(page);
+  assert.equal(await page.inputValue("#m [name=nota]"), "vecchia");
+  await page.evaluate(() => document.getElementById("m").reset());
+  await page.fill("#m [name=titolo]", "mio");
+  stato.errore = "500";
+  await salva(page);
+  altro({ nota: "loro" });
+  await page.goto(base + "/scheda");
+  assert.deepEqual(await inScheda(page).then((x) => x.slice(2)), ["mio", "loro"]);
+  await contesto.close();
+});
+
+test("conflitto senza «no» nella pagina: resta il 409 a ogni invio, mai una sovrascrittura", async () => {
+  const { page, contesto } = await apri("/scheda", misure(1440), { segno: "data-rimetti" });
+  await compila(page);
+  altro();
+  for (const giro of [1, 2, 3]) {
+    await salva(page);
+    assert.deepEqual([(await inScheda(page))[0], stato.conflitti], ["1", giro]);
+  }
+  assert.deepEqual(salvato(), ["T", "", "0"]);
+  await contesto.close();
+});
+
+test("un errore che non è un conflitto (422): data-rimetti rimette ancora la versione di allora", async () => {
+  const { page, contesto } = await apri("/scheda");
+  await compila(page);
+  stato.errore = "422";
+  altro();
+  await salva(page);
+  assert.deepEqual((await inScheda(page)).slice(0, 3), ["1", "1", "mio"]);
+  await salva(page);
+  assert.deepEqual([salvato(), stato.conflitti], [["T", "", "0"], 1]);
+  await contesto.close();
+});
+
+test("conflitto: un nascosto data-rimetti mai toccato e cambiato da un altro resta quello della pagina, e salvando non si copre", async () => {
+  const { page, contesto } = await apri("/scheda");
+  await page.fill("#m [name=titolo]", "mio");
+  altro({ scelta: "2" });
+  await salva(page);
+  assert.deepEqual(await inScheda(page), ["2", "2", "mio", "vecchia"]);
+  await salva(page);
+  assert.deepEqual([salvato(), stato.conflitti], [["mio", "vecchia", "2"], 1]);
+  await contesto.close();
+});
+
+test("conflitto: un testo rimesso e poi scartato con un reset non è più scritto, torna il valore dell'altro", async () => {
+  const { page, contesto } = await apri("/scheda");
+  await page.fill("#m [name=titolo]", "mio");
+  stato.errore = "500";
+  await salva(page);
+  await indietro(page);
+  assert.equal(await page.inputValue("#m [name=titolo]"), "mio");
+  await page.evaluate(() => document.getElementById("m").reset());
+  altro({ titolo: "loro" });
+  await salva(page);
+  assert.equal(await page.inputValue("#m [name=titolo]"), "loro");
+  await salva(page);
+  assert.deepEqual([stato.dati.titolo, stato.conflitti], ["loro", 1]);
+  await contesto.close();
+});
+
+// Indietro con la pagina presa dalla cache del browser (senza no-store): le GET contate dal server e il tipo di
+// navigazione dicono che non è stata richiesta di nuovo, e che non viene dalla bfcache
+const dallaCache = async (page) => assert.deepEqual(
+  [stato.lette.filter((u) => u === "/scheda").length, await page.evaluate(() => performance.getEntriesByType("navigation")[0].type)], [1, "back_forward"]);
+
+// senza autocomplete="off" il browser rimette da sé tendine e caselle dopo gli script: la versione non deve essere quella nuova
+for (const completa of [false, true]) {
+  test(`conflitto, poi un 500, Indietro fino alla pagina in cache${completa ? ", il browser rimette i suoi campi" : ""}: un altro 409, niente si copre in silenzio`, async () => {
+    const { page, contesto } = await apri("/scheda", misure(1440), { cache: true, completa, dati: { v: 1, titolo: "T", nota: "vecchia", scelta: "0", sede: "a" } });
+    await compila(page);
+    altro({ nota: "", sede: "b" });
+    await salva(page);
+    stato.errore = "500";
+    await salva(page);
+    await indietro(page);
+    await indietro(page);
+    await dallaCache(page);
+    assert.deepEqual(await inScheda(page), ["1", "1", "mio", "vecchia"]);
+    await salva(page);
+    assert.deepEqual([await inScheda(page), await page.inputValue("#m [name=sede]"), stato.conflitti], [["2", "1", "mio", ""], "b", 2]);
+    await salva(page);
+    assert.deepEqual([salvato(), stato.dati.sede, stato.conflitti], [["mio", "", "1"], "b", 2]);
+    await contesto.close();
+  });
+}
+
+test("un reset su un 422 che riscrive il testo lo lascia lì: al conflitto dopo torna ancora", async () => {
+  const { page, contesto } = await apri("/scheda");
+  await page.fill("#m [name=titolo]", "mio");
+  stato.errore = "eco";
+  await salva(page);
+  await page.evaluate(() => document.getElementById("m").reset());
+  await page.fill("#m [name=nota]", "nota mia");
+  altro({ scelta: "2" });
+  await salva(page);
+  assert.deepEqual(await inScheda(page), ["2", "2", "mio", "nota mia"]);
+  await contesto.close();
+});
+
+test("conflitto: un datetime-local coi secondi, non toccato e cambiato da un altro, non passa per scritto", async () => {
+  const { page, contesto } = await apri("/scheda", misure(1440), { dati: { v: 1, titolo: "T", nota: "vecchia", scelta: "0", quando: "2026-01-01T10:00:00" } });
+  await page.fill("#m [name=titolo]", "mio");
+  altro({ quando: "2026-02-02T11:00:00" });
+  await salva(page);
+  assert.equal(await page.inputValue("#m [name=quando]"), "2026-02-02T11:00");
+  await salva(page);
+  assert.deepEqual([stato.dati.titolo, stato.dati.quando, stato.conflitti], ["mio", "2026-02-02T11:00", 1]);
   await contesto.close();
 });
 

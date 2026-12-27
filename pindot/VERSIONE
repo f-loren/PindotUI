@@ -1,4 +1,8 @@
-2026.12.11
+2026.12.12
+
+2026.12.12
+- Corretto: dopo un conflitto di salvataggio si può salvare. Nella risposta 409 il server scrive i valori salvati ora e la versione nuova con data-rimetti="no", solo nel modulo a cui risponde, e la pagina porta data-non-inviato. Un rimedio dell'app con data-cambia sulla versione può restare; passando a "no" si cambiano insieme versione e valori.
+- Corretto: un campo scartato con un reset, o un datetime-local coi secondi non toccato, non passa più per scritto.
 
 2026.12.11
 - Corretto: in una card un btn, un riga-menu o un elemento con un angolo suo lo tiene anche da primo o ultimo figlio. Togli la regola dell'app che gli ridava la forma.
