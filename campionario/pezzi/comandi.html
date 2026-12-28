@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Comandi in riga · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Comandi in riga</h1>
+    <p>I comandi di un pannello, uno per riga, con icona e parola.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Allineati ai testi, senza fondo finché non si toccano.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>In un pannello</strong>
+        <p>Un pulsante pieno per il lavoro principale, gli altri in riga, i dettagli in una sezione chiusa.</p>
+        <aside class="pannello" aria-label="Foto scelta">
+          <h2 class="scheda-t">faro.jpg</h2>
+          <button type="button" class="btn pri">Usa questa foto</button>
+          <div class="comandi">
+            <button type="button" class="btn nudo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#arrow-left-right"/></svg>Sostituisci</button>
+            <button type="button" class="btn nudo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#crop"/></svg>Ritaglia</button>
+            <button type="button" class="btn nudo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#copy"/></svg>Duplica</button>
+            <button type="button" class="btn nudo pericolo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#trash"/></svg>Rimuovi dalla pagina</button>
+          </div>
+          <details class="sezione piana">
+            <summary>Posizione e misure <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c">
+              <div class="fld"><label class="fld-l" for="c-x">Da sinistra</label><div class="fld-u"><input class="inp" id="c-x" type="number" inputmode="numeric" value="162" autocomplete="off"><label for="c-x">mm</label></div></div>
+              <div class="fld"><label class="fld-l" for="c-y">Dall’alto</label><div class="fld-u"><input class="inp" id="c-y" type="number" inputmode="numeric" value="20" autocomplete="off"><label for="c-y">mm</label></div></div>
+            </div>
+          </details>
+        </aside>
+      </div>
+      <div class="cam-ruolo">
+        <strong>In una scheda</strong>
+        <p>Un comando può stare nel suo modulo, e il nome può essere lungo.</p>
+        <div class="card pieno">
+          <h2 class="scheda-t">Iscrizione n. 128</h2>
+          <div class="comandi">
+            <form method="dialog"><button class="btn nudo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#bell"/></svg>Invia il promemoria</button></form>
+            <form method="dialog"><button class="btn nudo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg>Prepara la ricevuta per l’iscrizione al coordinamento interprovinciale delle associazioni</button></form>
+            <button type="button" class="btn nudo">Precipitevolissimevolmenteprecipitevolissimevolmente</button>
+            <button type="button" class="btn nudo" disabled><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#download"/></svg>Scarica</button>
+            <a class="btn nudo" href="#elenco"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#link"/></svg>Vai all’elenco</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>In un pannello o in una scheda con campi, quando i comandi su una cosa sono tre o più.</li>
+        <li>Un solo pulsante pieno per pannello: gli altri qui, i dettagli in una sezione chiusa.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Dentro una scheda a righe: lì ci sono le righe, o il menu ⋯.</li>
+        <li>Per i comandi di tutta la schermata: la barra.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>comandi</dt><dd>un <code>div</code> attorno ai pulsanti; ognuno può stare nel suo <code>form</code></dd></div>
+        <div><dt>btn nudo</dt><dd>il pulsante senza fondo, o un collegamento con le stesse classi</dd></div>
+        <div><dt>pericolo</dt><dd>l’ultimo, quando cancella</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;aside class="pannello" aria-label="Foto scelta"&gt;
+  &lt;button type="button" class="btn pri"&gt;Usa questa foto&lt;/button&gt;
+  &lt;div class="comandi"&gt;
+    &lt;button type="button" class="btn nudo"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#crop"/&gt;&lt;/svg&gt;Ritaglia
+    &lt;/button&gt;
+    &lt;button type="button" class="btn nudo pericolo"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#trash"/&gt;&lt;/svg&gt;Rimuovi dalla pagina
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;details class="sezione piana"&gt;
+    &lt;summary&gt;Posizione e misure &lt;svg class="ic ic-media chev" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-down"/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class="sezione-c"&gt;…&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/aside&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Tab passa per ogni comando, con l’anello attorno alla riga.</li>
+        <li>La parola dice che cosa fa il comando; l’icona è nascosta ai lettori di schermo.</li>
+        <li>Niente script: sono pulsanti e collegamenti.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

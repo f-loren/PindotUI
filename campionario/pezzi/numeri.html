@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Segmenti, barre, valori · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Segmenti, barre, valori</h1>
+    <p>Somme, voti e conteggi da vedere oltre che da leggere.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Sono fatti di HTML: nessuno script, e il numero è sempre scritto.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Segmenti e legenda</strong>
+        <p>Le parti di un totale: fatto in verde, da seguire in arancio, mancante in rosa.</p>
+        <div class="card pieno">
+          <h2 class="scheda-t">Quote</h2>
+          <div class="segmenti" role="img" aria-label="Versate 26, in attesa di bonifico 3, mancanti 5"><span class="chiave tinta-verde" style="flex-grow:26"></span><span class="chiave righe tinta-arancio" style="flex-grow:3"></span><span class="chiave vuoto tinta-rosa" style="flex-grow:5"></span></div>
+          <ul class="legenda">
+            <li><span class="chiave tinta-verde" aria-hidden="true"></span><span>Versate</span><strong>26</strong><small>1.<wbr>040&nbsp;€</small></li>
+            <li><span class="chiave righe tinta-arancio" aria-hidden="true"></span><span>In attesa di bonifico</span><strong>3</strong><small>120&nbsp;€</small></li>
+            <li><span class="chiave vuoto tinta-rosa" aria-hidden="true"></span><span>Mancanti</span><strong>5</strong><small>200&nbsp;€</small></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Categorie, e un resto senza colore</strong>
+        <p>Tre parti, tre forme: pieno, scuro, vuoto.</p>
+        <div class="card pieno">
+          <h2 class="scheda-t">Approvare il programma</h2>
+          <div class="segmenti" role="img" aria-label="Sì 18, No 6, astenuti 3"><span class="chiave tinta-azzurro" style="flex-grow:18"></span><span class="chiave scuro tinta-viola" style="flex-grow:6"></span><span class="chiave vuoto" style="flex-grow:3"></span></div>
+          <ul class="legenda">
+            <li><span class="chiave tinta-azzurro" aria-hidden="true"></span><span>Sì</span><strong>18</strong><small>67%</small></li>
+            <li><span class="chiave scuro tinta-viola" aria-hidden="true"></span><span>No</span><strong>6</strong><small>22%</small></li>
+            <li><span class="chiave vuoto" aria-hidden="true"></span><span>Astenuti</span><strong>3</strong><small>11%</small></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Barre</strong>
+        <p>Accanto al numero c’è la percentuale: la barra è lunga quella.</p>
+        <div class="card pieno">
+          <h2 class="scheda-t">Tema della mostra</h2>
+          <ul class="barre tinta-azzurro">
+            <li class="alta" style="--v:46%"><span>Il porto</span><span class="barre-n">11 <small>46%</small></span></li>
+            <li style="--v:29%"><span>La notte</span><span class="barre-n">7 <small>29%</small></span></li>
+            <li style="--v:21%"><span>I mestieri</span><span class="barre-n">5 <small>21%</small></span></li>
+            <li style="--v:4%"><span>La neve</span><span class="barre-n">1 <small>4%</small></span></li>
+            <li style="--v:0%"><span>Le finestre</span><span class="barre-n">0 <small>0%</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Barre con il tondo</strong>
+        <p>Senza percentuale la più alta è piena, le altre su quella.</p>
+        <div class="card pieno">
+          <h2 class="scheda-t">Uscite</h2>
+          <ul class="barre">
+            <li class="tinta-azzurro alta" style="--v:100%"><span class="trow-ic tinta-azzurro" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#home"/></svg></span><span>Affitto della sala</span><span class="barre-n">480,00&nbsp;€</span></li>
+            <li class="tinta-viola" style="--v:44.7%"><span class="trow-ic tinta-viola" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#file-text"/></svg></span><span>Stampe</span><span class="barre-n">214,50&nbsp;€</span></li>
+            <li class="tinta-acqua" style="--v:25%"><span class="trow-ic tinta-acqua" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#lock"/></svg></span><span>Assicurazione dei volontari per le attività all’aperto</span><span class="barre-n">120,00&nbsp;€</span></li>
+            <li class="tinta-giallo" style="--v:12%"><span class="trow-ic tinta-giallo" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#archive"/></svg></span><span>Materiali</span><span class="barre-n">57,60&nbsp;€</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Valori</strong>
+        <p>Totali affiancati, con il confronto scritto sotto o uno stato accanto.</p>
+        <div class="card pieno">
+          <dl class="valori">
+            <div><dt>Incassi</dt><dd>1.<wbr>040&nbsp;€<span class="variazione">+80&nbsp;€ sul 2025 (960&nbsp;€)</span></dd></div>
+            <div><dt>Uscite</dt><dd>910,50&nbsp;€<span class="variazione">+40,50&nbsp;€ sul 2025 (870&nbsp;€)</span></dd></div>
+            <div><dt>Votanti</dt><dd>27 su 34<span class="nota">7 mancanti</span></dd></div>
+            <div><dt>Quorum</dt><dd>18<span class="pill tinta-verde"><svg class="ic ic-piccola" aria-hidden="true"><use href="../../pindot/icone.svg#check"/></svg>Raggiunto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Cifre e parole molto lunghe</strong>
+        <p>Il numero scende sotto e va a capo alle migliaia.</p>
+        <div class="card pieno">
+          <dl class="valori">
+            <div><dt>Contributo straordinario per la ristrutturazione</dt><dd>−1.<wbr>284.<wbr>567.<wbr>890,45&nbsp;€<span class="variazione">Precipitevolissimevolmenteprecipitevolissimevolmente</span></dd></div>
+            <div><dt>Iscritti</dt><dd>0</dd></div>
+          </dl>
+          <ul class="barre">
+            <li class="alta" style="--v:100%"><span>Lavori alla sede</span><span class="barre-n">1.<wbr>284.<wbr>567.<wbr>890,45&nbsp;€</span></li>
+          </ul>
+          <div class="segmenti" role="img" aria-label="Versate 1.284, mancanti 1"><span class="chiave tinta-verde" style="flex-grow:1284"></span><span class="chiave vuoto tinta-rosa" style="flex-grow:1"></span></div>
+          <ul class="legenda">
+            <li><span class="chiave tinta-verde" aria-hidden="true"></span><span>Versate</span><strong>1.284</strong><small>51.<wbr>360&nbsp;€</small></li>
+            <li><span class="chiave vuoto tinta-rosa" aria-hidden="true"></span><span>Mancanti per il coordinamento interprovinciale</span><strong>1</strong><small>40&nbsp;€</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Segmenti: le parti di un totale, da due a cinque. Con tre, forme diverse e non solo tinte.</li>
+        <li>Barre: voci da confrontare fra loro, dalla più alta.</li>
+        <li>Valori: due, tre o quattro totali affiancati.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un lavoro che va avanti: l’avanzamento.</li>
+        <li>Per un andamento nel tempo o molte serie: un grafico vero.</li>
+        <li>Per molte colonne di cifre: la tabella.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>segmenti</dt><dd>la striscia; ogni parte è una <code>chiave</code> con <code>flex-grow</code> uguale al suo numero</dd></div>
+        <div><dt>legenda</dt><dd>nome, numero in <code>strong</code> e, se serve, un secondo numero in <code>small</code></dd></div>
+        <div><dt>chiave</dt><dd>il colore di una parte e del suo segno: con una tinta, o neutra</dd></div>
+        <div><dt>scuro, righe, vuoto</dt><dd>su <code>chiave</code>: un tono più scuro, e due forme che si distinguono anche senza colore</dd></div>
+        <div><dt>barre, barre-n</dt><dd>l’elenco e il numero a destra; <code>--v</code> è la lunghezza: la percentuale scritta accanto o, senza, il confronto con la voce più alta</dd></div>
+        <div><dt>alta</dt><dd>la voce più alta, in grassetto</dd></div>
+        <div><dt>trow-ic</dt><dd>il tondo davanti a una barra, facoltativo</dd></div>
+        <div><dt>valori</dt><dd>un <code>dl</code>; ogni coppia in un <code>div</code></dd></div>
+        <div><dt>variazione, nota</dt><dd>sotto il numero: il confronto o una precisazione</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="segmenti" role="img" aria-label="Versate 26, mancanti 5"&gt;
+  &lt;span class="chiave tinta-verde" style="flex-grow:26"&gt;&lt;/span&gt;
+  &lt;span class="chiave vuoto tinta-rosa" style="flex-grow:5"&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;ul class="legenda"&gt;
+  &lt;li&gt;&lt;span class="chiave tinta-verde" aria-hidden="true"&gt;&lt;/span&gt;&lt;span&gt;Versate&lt;/span&gt;&lt;strong&gt;26&lt;/strong&gt;&lt;small&gt;1.040 €&lt;/small&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="chiave vuoto tinta-rosa" aria-hidden="true"&gt;&lt;/span&gt;&lt;span&gt;Mancanti&lt;/span&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;small&gt;200 €&lt;/small&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ul class="barre"&gt;
+  &lt;li class="tinta-azzurro alta" style="--v:100%"&gt;
+    &lt;span class="trow-ic tinta-azzurro" aria-hidden="true"&gt;&lt;svg class="ic ic-media"&gt;&lt;use href="pindot/icone.svg#home"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;span&gt;Affitto della sala&lt;/span&gt;
+    &lt;span class="barre-n"&gt;480,00 €&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;dl class="valori"&gt;
+  &lt;div&gt;&lt;dt&gt;Incassi&lt;/dt&gt;&lt;dd&gt;1.&lt;wbr&gt;040 €&lt;span class="variazione"&gt;+80 € sul 2025 (960 €)&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;dt&gt;Quorum&lt;/dt&gt;&lt;dd&gt;18&lt;span class="pill tinta-verde"&gt;Raggiunto&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>La striscia è un’immagine con un nome: scrivi in <code>aria-label</code> le parti e i numeri. I segni della legenda sono nascosti.</li>
+        <li>Le barre sono un elenco: si leggono nome e numero, la lunghezza è solo da vedere.</li>
+        <li>I valori si leggono a coppie, voce e numero.</li>
+        <li>Niente da toccare: Tab li salta.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

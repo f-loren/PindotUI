@@ -1,4 +1,13 @@
-2026.12.13
+2026.12.14
+
+2026.12.14
+- Aggiunto: comandi in riga, div.comandi di btn nudo in un pannello o in una card pieno. Togli le liste di comandi dell'app; in ogni pannello resta un solo pulsante pieno.
+- Aggiunto: segmenti con legenda, barre e valori (dl.valori con variazione e nota), senza script. Togli i grafici a barre e i riquadri dei totali dell'app.
+- Aggiunto: slider e slider-riga col campo; pindot.js li tiene uguali. Meno e più facoltativi (data-passo sui pulsanti della riga). Togli lo slider dell'app e lo script che lo legava al campo; ascolta input e change sulla riga o sul modulo.
+- Aggiunto: srighe stati, lo stato accanto all'importo: l'etichetta per le eccezioni, hint per ciò che è a posto. Togli la regola dell'app che la spostava.
+- Aggiunto: sezione piana, per le sezioni dentro un pannello. Togli la regola dell'app che toglieva fondo e ombra.
+- Cambiato: la sezione che si apre cresce e si richiude anche in altezza. Togli il movimento dell'app; chi apre da script e subito scorre mette d.style.interpolateSize="numeric-only"; d.open=true; d.offsetHeight; d.style.interpolateSize="".
+- Cambiato: le tinte di stato hanno lo stesso significato in ogni app (verde fatto, arancio attenzione, rosa mancante); quelle di categoria (azzurro, viola, acqua, giallo) lo prendono dall'app. Controlla le tinte dell'app.
 
 2026.12.13
 - Aggiunto: sul telefono finestre e menu a foglio si chiudono trascinandoli in giù col dito (la finestra dal titolo), con una maniglia in cima; vale come Esc. Togli il gesto e la maniglia dell'app.

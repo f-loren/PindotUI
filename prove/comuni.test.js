@@ -319,7 +319,7 @@ for (const pagina of PEZZI.filter((p) => !p.endsWith("/base.html"))) {
         return e.getClientRects().length && ["Top", "Right", "Bottom", "Left"].some((l) => s[`border${l}Style`] === "none" || parseFloat(s[`border${l}Width`]) < minimo);
       }).map(chi);
       return [
-        ...sottili(".btn, .inp:not(.fld-u > .inp, .parole > .inp), .fld-u, .parole, .err.blocco, .card, .scheda, .empty:not(.tab .empty), .sezione:not(.card *), progress, .bar-l, .bar-home, .acts, .choice, .chips :is(label, a) > span", 1),
+        ...sottili(".btn, .inp:not(.fld-u > .inp, .parole > .inp), .fld-u, .parole, .err.blocco, .card, .scheda, .empty:not(.tab .empty), .sezione:not(.card *, .piana), progress, .bar-l, .bar-home, .acts, .choice, .chips :is(label, a) > span", 1),
         ...sottili('.inp[aria-invalid="true"]:not(.fld-u > .inp, .parole > .inp), .fld-u:has(> [aria-invalid="true"]), .parole:has(> [aria-invalid="true"])', 2),
         ...[...document.querySelectorAll(".choice input:disabled + span, .chips input:disabled + span")].filter((e) => getComputedStyle(e).color !== spento).map(chi),
       ];

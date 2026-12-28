@@ -177,7 +177,13 @@
     });
   }
   function apriSezioni(el) {
-    for (var d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    for (var d = el.closest("details"); d; d = d.parentElement.closest("details")) {
+      // di colpo, come dall'elenco degli errori (pindot.js): poi si rimette lo scorrimento, che vuole l'altezza intera
+      d.style.interpolateSize = "numeric-only";
+      d.open = true;
+      d.offsetHeight;
+      d.style.interpolateSize = "";
+    }
   }
   function rimettiModulo() {
     var m = leggi(MODULO), utente = pagina("data-utente");

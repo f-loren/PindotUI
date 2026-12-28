@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pindot/tema.css">
+<link rel="stylesheet" href="../../pindot/pindot.css">
+<link rel="stylesheet" href="../campionario.css">
+<script src="../quadro.js"></script>
+<script src="../../pindot/pindot.js" defer></script>
+<title>Slider · Campionario PindotUI</title>
+</head>
+<body>
+<main class="cam-pagina">
+  <header class="cam-testa">
+    <h1 class="cam-titolo-1">Slider</h1>
+    <p>Un numero fra due limiti, scelto col dito o scritto nel campo accanto.</p>
+  </header>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Esempi</h2>
+    <p>Nessun attributo in più: li collega <code>pindot.js</code>.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Con il campo</strong>
+        <p>Si trascina per un valore approssimato, si scrive per il numero esatto: restano uguali.</p>
+        <form class="card pieno" method="dialog">
+          <div class="fld">
+            <label class="fld-l" id="larghezza-l" for="larghezza">Larghezza della foto</label>
+            <div class="slider-riga">
+              <input type="range" class="slider" min="40" max="300" step="5" value="120" aria-labelledby="larghezza-l larghezza-u" autocomplete="off">
+              <div class="fld-u"><input class="inp" id="larghezza" name="larghezza" type="number" inputmode="numeric" min="40" max="300" step="5" value="120" autocomplete="off"><label id="larghezza-u" for="larghezza">mm</label></div>
+            </div>
+          </div>
+          <div class="fld">
+            <label class="fld-l" id="margine-l" for="margine">Margine della pagina</label>
+            <div class="slider-riga">
+              <input type="range" class="slider" min="0" max="20" step="0.5" value="7.5" aria-labelledby="margine-l margine-u" autocomplete="off">
+              <div class="fld-u"><input class="inp" id="margine" name="margine" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="7.5" autocomplete="off"><label id="margine-u" for="margine">mm</label></div>
+            </div>
+          </div>
+          <button type="reset" class="btn">Ripristina</button>
+        </form>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con meno e più</strong>
+        <p>Per i ritocchi precisi: ogni tocco sposta di cinque.</p>
+        <div class="card pieno">
+          <div class="fld">
+            <label class="fld-l" id="zoom-l" for="zoom">Zoom della pagina</label>
+            <div class="slider-riga">
+              <button type="button" class="btn ib nudo" data-passo="-5" aria-label="Riduci" hidden><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#minus"/></svg></button>
+              <input type="range" class="slider" min="25" max="200" value="100" aria-labelledby="zoom-l zoom-u" autocomplete="off">
+              <button type="button" class="btn ib nudo" data-passo="5" aria-label="Aumenta" hidden><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#plus"/></svg></button>
+              <div class="fld-u"><input class="inp" id="zoom" name="zoom" type="number" inputmode="numeric" min="25" max="200" value="100" autocomplete="off"><label id="zoom-u" for="zoom">%</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Da solo</strong>
+        <p>Quando il numero esatto non serve: si vede il risultato.</p>
+        <div class="card pieno">
+          <label class="fld-l" for="foto">Grandezza delle foto</label>
+          <input type="range" class="slider" id="foto" min="80" max="320" value="160" autocomplete="off">
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Spento</strong>
+        <p>Spenti tutti e due: il numero si legge e non si cambia.</p>
+        <div class="card pieno">
+          <div class="fld">
+            <label class="fld-l" id="posti-l" for="posti">Posti riservati</label>
+            <div class="slider-riga">
+              <input type="range" class="slider" min="0" max="50" value="12" aria-labelledby="posti-l posti-u" autocomplete="off" disabled>
+              <div class="fld-u"><input class="inp" id="posti" name="posti" type="number" inputmode="numeric" min="0" max="50" value="12" autocomplete="off" disabled><label id="posti-u" for="posti">posti</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Numeri grandi e nome lungo</strong>
+        <p>Il nome va a capo. Il campo tiene sei cifre, sette dove c’è più spazio.</p>
+        <div class="card pieno">
+          <div class="fld">
+            <label class="fld-l" id="budget-l" for="budget">Spesa massima da mostrare fra i lavori di ristrutturazione della sede sociale</label>
+            <div class="slider-riga">
+              <input type="range" class="slider" min="0" max="1000000" step="10000" value="120000" aria-labelledby="budget-l budget-u" autocomplete="off">
+              <div class="fld-u"><input class="inp" id="budget" name="spesa" type="number" inputmode="numeric" min="0" max="1000000" step="10000" value="120000" autocomplete="off"><label id="budget-u" for="budget">€</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Quando usarlo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Per regolare un valore fra due limiti noti: una larghezza, un margine, lo zoom.</li>
+        <li>Con il campo quando il numero esatto conta; da solo quando basta guardare il risultato.</li>
+        <li>Con meno e più quando si ritocca di pochi passi e trascinando è difficile fermarsi sul punto.</li>
+      </ul>
+      <h3 class="cam-titolo-3">Quando no</h3>
+      <ul class="cam-elenco">
+        <li>Per un importo da pagare o una misura esatta: il campo da solo.</li>
+        <li>Per scegliere fra poche voci: la scelta o la tendina.</li>
+        <li>Per un numero senza limiti, o con migliaia di passi utili: solo il campo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Le parti</h2>
+    <div class="cam-scheda">
+      <dl class="cam-parti">
+        <div><dt>slider</dt><dd>un <code>input type="range"</code>, con <code>min</code>, <code>max</code> e <code>step</code></dd></div>
+        <div><dt>slider-riga</dt><dd>slider e campo sulla stessa riga; si tengono uguali</dd></div>
+        <div><dt>data-passo</dt><dd>facoltativi: meno e più, due <code>btn ib nudo</code> prima e dopo lo slider. Il numero dice di quanti passi si muove, negativo per il meno. Nascono <code>hidden</code>: li mostra lo script</dd></div>
+        <div><dt>fld-u</dt><dd>il campo con l’unità; va bene anche un <code>inp</code> da solo</dd></div>
+        <div><dt>name</dt><dd>su uno solo dei due: è quello che parte col modulo, e da cui si comincia</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Codice</h2>
+    <pre class="cam-codice"><code>&lt;div class="fld"&gt;
+  &lt;label class="fld-l" id="larghezza-l" for="larghezza"&gt;Larghezza della foto&lt;/label&gt;
+  &lt;div class="slider-riga"&gt;
+    &lt;input type="range" class="slider" min="40" max="300" step="5" value="120" aria-labelledby="larghezza-l larghezza-u"&gt;
+    &lt;div class="fld-u"&gt;
+      &lt;input class="inp" id="larghezza" name="larghezza" type="number" inputmode="numeric" min="40" max="300" step="5" value="120"&gt;
+      &lt;label id="larghezza-u" for="larghezza"&gt;mm&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- con meno e più: nella stessa slider-riga --&gt;
+&lt;div class="slider-riga"&gt;
+  &lt;button type="button" class="btn ib nudo" data-passo="-5" aria-label="Riduci" hidden&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#minus"/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;input type="range" class="slider" min="25" max="200" value="100" aria-label="Zoom della pagina"&gt;
+  &lt;button type="button" class="btn ib nudo" data-passo="5" aria-label="Aumenta" hidden&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#plus"/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- da solo --&gt;
+&lt;label class="fld-l" for="foto"&gt;Grandezza delle foto&lt;/label&gt;
+&lt;input type="range" class="slider" id="foto" name="lato" min="80" max="320" value="160"&gt;</code></pre>
+  </section>
+
+  <section class="cam-sez">
+    <h2 class="cam-titolo-2">Tastiera e lettori di schermo</h2>
+    <div class="cam-scheda">
+      <ul class="cam-elenco">
+        <li>Slider e campo sono due fermate di Tab, con lo stesso nome, unità compresa: nell’<code>aria-labelledby</code> dello slider vanno l’<code>id</code> del nome e quello dell’unità.</li>
+        <li>Sullo slider le frecce fanno un passo, Pag Su e Pag Giù un salto, Inizio e Fine vanno ai limiti.</li>
+        <li>Meno e più sono due fermate di Tab, prima e dopo lo slider, e si chiamano «Riduci» e «Aumenta»: i nomi si cambiano in <code>aria-label</code>. Un tocco fa un solo cambio, anche tenendo premuto; al limite non fa niente.</li>
+        <li>Un numero fuori dai limiti o dal passo si corregge quando si lascia il campo o si preme Invio, non mentre si scrive. Il campo svuotato torna all’ultimo numero confermato. Se Invio trova un numero da correggere, il primo corregge e il secondo invia.</li>
+        <li>Se l’app cambia un valore da script, lanci <code>change</code> su quel comando. Senza script restano i due comandi, ciascuno per sé, e meno e più non si vedono.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

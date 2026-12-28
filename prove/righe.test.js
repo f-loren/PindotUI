@@ -166,7 +166,8 @@ test("nomi lunghissimi e importi enormi: niente esce dalla scheda e l'importo re
       }).map((e) => e.outerHTML.slice(0, 80));
       const spezzati = [...document.querySelectorAll(".srow-a")].filter((e) => e.offsetHeight > 1.5 * parseFloat(getComputedStyle(e).lineHeight)).length;
       // la riga non deve ridurre il testo a una colonnina
-      const strette = [...document.querySelectorAll(".srow-tx,.trow-tx,.drow-t")].filter((e) => e.offsetWidth < 90).map((e) => e.textContent.trim().slice(0, 30));
+      // sotto i 520, con «stati», srow-tx non ha una scatola sua: si misura il nome
+      const strette = [...document.querySelectorAll(".srow-tx,.trow-tx,.drow-t,.stati .srow-t")].filter((e) => getComputedStyle(e).display !== "contents" && e.offsetWidth < 90).map((e) => e.textContent.trim().slice(0, 30));
       return { fuori, spezzati, strette, largo: document.documentElement.scrollWidth };
     });
     assert.deepEqual(r, { fuori: [], spezzati: 0, strette: [], largo: 360 }, hash);
@@ -226,6 +227,22 @@ test("drow con etichetta e ⋯: il ⋯ resta accanto al testo e il testo si stri
         const caso = `${larghezza}${hash}`;
         assert.ok(t.r <= p.x && p.r <= m.x && m.y < t.b && m.b > t.y, `${caso}: a capo ${JSON.stringify({ t, p, m })}`);
         await contesto.close();
+      }
+    }
+  }
+});
+
+test("stati al telefono: l'etichetta comincia dove comincia il nome, anche con nomi lunghi e il ⋯", async () => {
+  for (const larghezza of [320, 360, 390]) {
+    for (const hash of ["", "#grande"]) {
+      for (const [classe, data, lungo] of [["", "30 mag 2025", "Raccolta interprovinciale"], ["brevi ", "30 mag", "Coordinamento interprovinciale"]]) {
+        for (const menu of ["", punti("m")]) {
+          const riga = (nome) => `<div class="srow"><span class="srow-d">${data}</span><span class="srow-tx"><span class="srow-t">${nome}</span><span class="pill tinta-arancio">In attesa di bonifico</span></span><span class="srow-a">40,00&nbsp;€</span>${menu}</div>`;
+          const { page, contesto } = await banco(`<div class="card srighe ${classe}stati">${riga("Ada Ferri")}${riga(lungo)}</div>${menuDi("m")}`, larghezza, hash);
+          const x = await page.locator(".srow").evaluateAll((l) => l.flatMap((r) => [".srow-t", ".pill"].map((s) => Math.round(r.querySelector(s).getBoundingClientRect().left))));
+          assert.equal(new Set(x).size, 1, `${larghezza}${hash} ${classe}${menu && "⋯"}: ${x}`);
+          await contesto.close();
+        }
       }
     }
   }

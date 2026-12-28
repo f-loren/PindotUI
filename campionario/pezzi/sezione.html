@@ -22,7 +22,7 @@
 
   <section class="cam-sez">
     <h2 class="cam-titolo-2">Esempi</h2>
-    <p>Si apre e si chiude con un tocco sul titolo; la freccia si gira.</p>
+    <p>Un tocco sul titolo: la freccia si gira e la sezione cresce in altezza.</p>
     <div class="cam-liberi">
       <div class="cam-ruolo">
         <strong>Da sola</strong>
@@ -71,6 +71,21 @@
             <div class="sezione-c"><p>Le ricevute partono il primo del mese.</p></div>
           </details>
         </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Piana, in un pannello</strong>
+        <p>Con <code>piana</code> è una riga con un filo sopra, senza una scheda dentro il pannello.</p>
+        <aside class="pannello" aria-label="Foto scelta">
+          <h2 class="scheda-t">faro.jpg</h2>
+          <details class="sezione piana">
+            <summary>Posizione e misure <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>A 162 mm da sinistra e 20 mm dall’alto.</p></div>
+          </details>
+          <details class="sezione piana">
+            <summary>Didascalia <small>Manca</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-down"/></svg></summary>
+            <div class="sezione-c"><p>Non è ancora scritta.</p></div>
+          </details>
+        </aside>
       </div>
       <div class="cam-ruolo">
         <strong>Accanto alle righe</strong>
@@ -153,6 +168,7 @@
       <dl class="cam-parti">
         <div><dt>sezione</dt><dd>il <code>details</code>: da solo ha la sua superficie, in una <code>card</code> è una riga</dd></div>
         <div><dt>summary</dt><dd>il titolo che si tocca; dentro non ci vanno altri comandi. Un titolo con <code>strong</code> o <code>em</code> va tutto in uno <code>span</code> o in un <code>h3</code></dd></div>
+        <div><dt>piana</dt><dd>su <code>sezione</code>, dentro un pannello: un filo invece della superficie</dd></div>
         <div><dt>h2, h3</dt><dd>il titolo, se conta fra i titoli della pagina</dd></div>
         <div><dt>small</dt><dd>il conto o lo stato, dopo il titolo</dd></div>
         <div><dt>chev</dt><dd>la freccia, scritta nel <code>summary</code>: senza, non si vede che si apre</dd></div>
@@ -194,6 +210,7 @@
         <li>Chiusa, ciò che sta dentro non si raggiunge con Tab.</li>
         <li>Alcuni lettori di schermo non contano fra i titoli un <code>h3</code> scritto nel <code>summary</code>.</li>
         <li>Un campo obbligatorio dentro una sezione vuole <code>data-errori</code> sul modulo: senza, il browser non dice dov’è.</li>
+        <li>L’altezza si muove dove il browser lo sa fare, e non con «movimento ridotto»: lì resta una dissolvenza.</li>
         <li>Tutto si apre e si chiude anche senza JavaScript.</li>
       </ul>
     </div>

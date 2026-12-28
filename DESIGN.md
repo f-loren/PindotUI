@@ -157,9 +157,15 @@ Sette tinte pastello: rosa, arancio, giallo, verde, acqua, azzurro, viola (grupp
 - **Pieno**: segni piccoli (un pallino, una barra di un grafico) su bianco o tela, mai dietro una scritta; sopra il vetro della stessa tinta si vede poco (sotto 3:1 per giallo, verde, acqua e azzurro).
 - **Scritta**: testo e icone sopra vetro, pastello o bianco.
 
-Un pezzo prende la tinta con una classe (`tinta-azzurro`…). Barra e schede restano bianche. Il colore non è mai l'unico segno: c'è sempre una scritta o un'icona. La tinta gialla non è il **Giallo** del comando principale. Una tinta ha un significato solo dentro la stessa app; `avviso` ed `errore` restano quelli.
+Un pezzo prende la tinta con una classe (`tinta-azzurro`…). Barra e schede restano bianche. Il colore non è mai l'unico segno: c'è sempre una scritta o un'icona. La tinta gialla non è il **Giallo** del comando principale; `avviso` ed `errore` restano quelli.
 
-I colori delle sezioni e dei programmi sono dell'app, non della libreria: sceglie una tinta, o passa il suo con `--c`.
+Le tinte stanno su due livelli. Le tinte di stato hanno lo stesso significato in ogni app; quelle di categoria lo prendono dall'app.
+- **Stato**: verde = fatto, arancio = attenzione, rosa = mancante.
+- **Categorie**: azzurro, viola, acqua e giallo.
+
+Mai sui pannelli né sulle schede. Quando quasi tutto è fatto si segna solo l'eccezione. I **pieni** hanno tutti la stessa luminosità: due segni accanto si distinguono anche per la forma (pieno, righe, vuoto), oppure usando la forma **Scritta**.
+
+I colori delle sezioni e dei programmi sono dell'app, non della libreria: sceglie una delle quattro tinte libere, o passa il suo con `--c`.
 
 **The One Yellow Rule.** In una schermata c'è al massimo un comando giallo. Gli altri sono `tasto` o trasparenti.
 
@@ -186,7 +192,7 @@ Con «testo grande» (gruppo `grande` di `tokens.json`) corpi e interlinee cresc
 - Larghezza massima del contenuto 1040px. Margini: 32px sopra, 24px ai lati; 20px e 16px sotto i 520 px. Spazio in fondo per la pillola dei comandi.
 - Comandi alti 36px, 44px dove si usa il dito (`pointer:coarse`), a ogni larghezza.
 - Con `compatta`, col mouse: pulsante 32, `piccolo` 28 (dentro una riga), `ampio` 36 (il principale della schermata, uno solo, non nella barra); voce di scelta e linguette 28, di chips 35; interruttore 36×21; ⋯ 28. Chi è alto quanto un pulsante (filtro, tondo di riga, giorno del calendario) lo segue. Col dito queste misure restano quelle da dito. Sempre: ai lati del pulsante 14 (piccolo 10, ampio 18) e delle chips 10; corpo 15 (scelte con interlinea 20); l'icona di un pulsante 4 px più vicina al bordo, prima o dopo la parola; ⋯ su `tasto` col segno `inchiostro`; tondo dei passi 26. Pesi: pulsante 410, `pri` 550, `piccolo` 440, voci 370, voce scelta o linguetta aperta 500 (le chips restano 370). Fuori da `compatta`, `piccolo` e `ampio` sono come gli altri pulsanti.
-- Con `compatta`, col mouse: campi 32 (l'area di testo resta alta), voci di menu 32, riga di tabella 35 più il filo, casella o pallino da 16 in una riga di 28. Senza `compatta`: 44, 44, 52 più il filo, 20 in una riga di 36. Col dito restano quelle da dito: campi e righe di casella 44, il lato 20, la tabella coi suoi 12 sopra e sotto, le voci nel foglio dal basso 56. Le pillole della barra e l'avviso breve restano alti 44; i pulsanti dentro sono da 32.
+- Con `compatta`, col mouse: campi 32 (l'area di testo resta alta), voci di menu 32, riga di tabella 35 più il filo, casella o pallino da 16 in una riga di 28, pomello dello slider 16, titolo di una sezione piana 32. Senza `compatta`: 44, 44, 52 più il filo, 20 in una riga di 36. Col dito restano quelle da dito: campi e righe di casella 44, il lato 20, la tabella coi suoi 12 sopra e sotto, le voci nel foglio dal basso 56. Le pillole della barra e l'avviso breve restano alti 44; i pulsanti dentro sono da 32.
 - Con `compatta`, anche col dito: ciò che è spento si attenua al 55% invece che al 40%; la voce scelta di un menu e l'opzione scelta hanno un fondo `tasto` al posto del contorno (la voce col fuoco o col mouse sopra è `tasto` più scuro), l'opzione non scelta non ha fondo e al passaggio prende il `velo`.
 - Finestra: 560px; `largo` 680; `ampio` 860, per contenuti a due colonne. Le ultime due da 760 px in su.
 - Barra fissa (app da computer), da 760 px: alta 52, 48 in `compatta`, 60 col dito (il pulsante e 8 sopra e sotto), larga quanto la finestra, ai lati 24 più le zone sicure; nome a sinistra, comandi a destra, stato all'estremità.
@@ -205,7 +211,7 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 
 ## Components
 - **Barra galleggiante**: pillola alta 44px con Indietro e nome; i comandi in una seconda pillola al centro. Ciò che scorre svanisce nel colore della tela prima delle pillole: nessun comando si vede o si tocca dietro un altro. Il margine alto della barra non fa scorrere la pagina. Da 760 px il nome ha un posto suo (240, o metà barra; 160 se c'è lo stato a destra): il resto va ai comandi.
-- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40% (55% in `compatta`). Chi è solo un'icona ha sempre il nome (`aria-label` e `title`). Dentro una riga o una cella il comando è `nudo`: senza fondo a riposo, col fondo di sempre al passaggio e alla pressione. In un gruppo a scelta unica (`role="radio"`) la voce scelta ha l'aspetto di un comando acceso.
+- **Comandi**: principale giallo, secondario `tasto`, in una riga di scheda nero pieno, quello che toglie qualcosa grigio col testo in `errore` e rosso pieno solo alla pressione. Pressione al 97%. Disattivato al 40% (55% in `compatta`). Chi è solo un'icona ha sempre il nome (`aria-label` e `title`). Dentro una riga o una cella il comando è `nudo`: senza fondo a riposo, col fondo di sempre al passaggio e alla pressione. In un gruppo a scelta unica (`role="radio"`) la voce scelta ha l'aspetto di un comando acceso. In un pannello i comandi senza fondo stanno uno per riga, icona e parola a sinistra sul filo dei testi: **un solo pulsante pieno per pannello**, i dettagli in una sezione chiusa.
 - **Barra fissa**: piena, su `superficie`, col filo `linea` sotto; niente pillole, ombre, velo né sfocatura. Un campo di ricerca dentro è su `velo`, senza ombra.
 - **Casella e pallino**: il controllo del sistema color inchiostro e la sua parola, senza scheda né bordo; si tocca tutta la riga. Per una scelta che non ha bisogno di spiegazione. L'anello del fuoco, qui e nell'opzione, sta attorno a tutta l'etichetta.
 - **Tendina in riga**: larga quanto la parola, senza fondo, la parola allineata alla colonna.
@@ -221,7 +227,7 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Pannello**: colonna di lavoro di lato, alta quanto il contenuto o, a richiesta, quanto lo schermo.
 - **Riquadro a comparsa**: si apre da un pulsante, accanto, galleggiante come il menu ma con campi e testo; non ferma la pagina.
 - **Linguette**: voci larghe quanto la parola su `velo`, l'aperta in bianco; vanno a capo.
-- **Sezione che si apre**: una riga con la freccia, da sola o dentro una scheda.
+- **Sezione che si apre**: una riga con la freccia, da sola o dentro una scheda; dentro un pannello è piana, un filo senza superficie.
 - **Avanzamento**: barra da 8 px, inchiostro o una tinta su `tasto`, con la quantità scritta sopra.
 - **Avviso breve**: pillola bianca, con una tinta sopra il velo se serve, in basso al centro, con ↶ quando l'azione si può disfare. Uno alla volta.
 - **Errore di un campo**: riga in `errore` sotto il campo; errore di tutto il modulo in un riquadro sopra i campi.
@@ -229,6 +235,9 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Ricerca con le parole**: un campo su `velo` con le parole in pillole bianche davanti a ciò che si scrive.
 - **Riepilogo che resta in alto**: scheda galleggiante sotto la barra, testo a sinistra e comandi a destra, al più quattro decimi dello schermo.
 - **Taglio**: linea verticale inchiostro nello spazio fra due foto; spenta, si vede al passaggio e al fuoco (al dito sempre, chiara). Le foto non si spostano.
+- **Somme e voti**: segmenti (una striscia da `pallino`, con la legenda), barre (nome, cifra, sotto la barra) e valori affiancati con il confronto scritto. Con tre parti si usano forme diverse (pieno, righe o scuro, vuoto), non solo tinte. Accanto a una percentuale la barra è lunga quella; senza, si misura sulla voce più alta. Il numero è sempre scritto: la figura non lo sostituisce.
+- **Stato in una riga**: l'etichetta accanto all'importo; sul telefono sotto il nome.
+- **Slider**: per regolazioni. Corsia da `barra` nel grigio dell'interruttore spento (3:1 sul bianco e sul velo), parte percorsa inchiostro, pomello bianco da `casella` col contorno dello stesso grigio; accanto, il campo col numero esatto e l'unità.
 
 ## Do's and Don'ts
 ### Do:
@@ -246,7 +255,7 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Don't** mettere il contorno dei controlli (#8c8a82) sul velo o sul tasto (2,95:1 e 2,85:1, ne servono 3), né `avviso` (#9a5b00) come testo sul tasto (4,47:1, ne servono 4,5).
 
 ## Movimento
-Curva `cubic-bezier(.23,1,.32,1)`; foglio dal basso `cubic-bezier(.32,.72,0,1)` in 400ms. Schermata nuova: dissolvenza con scala da 0,985 in 300ms. Pressione 160ms. Le righe di una scheda salgono una alla volta solo entrando nella schermata (30ms fra l'una e l'altra). Queste due entrate, della schermata e delle righe, le fa l'app: la libreria non le fa. Sul telefono il foglio dal basso segue il dito che lo trascina in giù: rilasciato con uno strappo o oltre un terzo dell'altezza esce, se no torna su. Niente movimento su ciò che si ripete spesso. Con «movimento ridotto» restano solo le dissolvenze.
+Curva `cubic-bezier(.23,1,.32,1)`; foglio dal basso `cubic-bezier(.32,.72,0,1)` in 400ms. Schermata nuova: dissolvenza con scala da 0,985 in 300ms. Pressione 160ms. Le righe di una scheda salgono una alla volta solo entrando nella schermata (30ms fra l'una e l'altra). Queste due entrate, della schermata e delle righe, le fa l'app: la libreria non le fa. La sezione che si apre cresce e si richiude in altezza in `durata-normale`, dove il browser lo sa fare; lo slider segue il dito senza movimento suo. Sul telefono il foglio dal basso segue il dito che lo trascina in giù: rilasciato con uno strappo o oltre un terzo dell'altezza esce, se no torna su. Niente movimento su ciò che si ripete spesso. Con «movimento ridotto» restano solo le dissolvenze.
 
 Restare nella stessa schermata (filtro, Annulla, cambio mese) non è una schermata nuova: niente entrata, fuoco e scorrimento dove erano.
 

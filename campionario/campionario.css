@@ -125,7 +125,7 @@ html{overscroll-behavior-y:auto}
 .cam-liberi{display:flex;flex-direction:column;gap:var(--spazio-8);margin-top:var(--spazio-3)}
 .cam-liberi>.cam-ruolo{max-width:var(--larghezza-modulo)}
 .cam-liberi>.cam-largo{max-width:none}
-.cam-liberi>.cam-ruolo>:is(.card,.schede,.empty,[role=status]){margin-top:var(--spazio-2)}
+.cam-liberi>.cam-ruolo>:is(.card,.schede,.empty,.pannello,[role=status]){margin-top:var(--spazio-2)}
 
 /* pagine campo e scelta: la colonna del modulo sta a sinistra, sotto nome e spiegazione */
 .cam-ruolo>.modulo{margin:var(--spazio-2) 0 0}
@@ -149,6 +149,11 @@ html{overscroll-behavior-y:auto}
 .cam-pagina .cal-l{padding-top:var(--spazio-4)}
 .cam-pagina .cal-v{max-width:none}
 .cam-liberi>.cam-ruolo>.cal{margin-top:var(--spazio-2)}
+
+.cam-liberi .pannello{align-self:stretch} /* nell'app la larghezza la dà la colonna */
+/* comandi e numeri: l'azzeramento degli elenchi qui sopra toglierebbe lo spazio sopra la legenda */
+.cam-pagina .legenda{margin-top:var(--spazio-3)}
+.cam-pagina :is(.valori+.barre,.barre+.segmenti){margin-top:var(--spazio-8)} /* due figure diverse: staccate */
 
 /* sezione che si apre: staccata dalla spiegazione come le schede */
 .cam-liberi>.cam-ruolo>.sezione{margin-top:var(--spazio-2)}

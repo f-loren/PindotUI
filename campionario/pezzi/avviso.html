@@ -69,12 +69,12 @@
         <span class="cam-nota">La tinta sta sopra il bianco: la pagina sotto non si legge.</span>
         <div class="cam-fila">
           <button type="button" class="btn" data-esempio="verde">Segna pagata</button>
-          <button type="button" class="btn" data-esempio="rosa">Segna scaduta</button>
+          <button type="button" class="btn" data-esempio="rosa">Segna mancante</button>
         </div>
         <span class="cam-nota">Fermo, verde:</span>
         <div class="toast cam-fermo tinta-verde"><span>Quota pagata</span><button type="button" class="btn ib" aria-label="Annulla"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg></button></div>
         <span class="cam-nota">Fermo, rosa:</span>
-        <div class="toast cam-fermo tinta-rosa"><span>Quota scaduta</span></div>
+        <div class="toast cam-fermo tinta-rosa"><span>Quota mancante</span></div>
       </div>
       <div class="cam-ruolo">
         <strong>Testo lunghissimo</strong>
@@ -197,7 +197,7 @@
       parola: function () { window.avviso("Invio non riuscito", function () { window.avviso("Inviato"); }, "Riprova"); },
       collegamento: function () { window.avviso("Foto nel cestino", null, "Apri", "#cestino"); },
       verde: function () { window.avviso("Quota pagata", ripristina).classList.add("tinta-verde"); },
-      rosa: function () { window.avviso("Quota scaduta").classList.add("tinta-rosa"); },
+      rosa: function () { window.avviso("Quota mancante").classList.add("tinta-rosa"); },
       lungo: function () { window.avviso(lungo, ripristina); },
       conferma: function () {
         var t = window.avviso("12 foto pronte", function () { window.avviso("Archiviato"); }, "Archivia");

@@ -572,6 +572,9 @@
     if (!el.validity) return;
     spazi(el);
     daRivedere.add(el);
+    // lo slider scrive nel campo accanto senza eventi: si rivede anche quello
+    var riga = el.matches("input.slider") && el.closest(".slider-riga"), campo = riga && riga.querySelector("input.inp");
+    if (campo) daRivedere.add(campo);
     setTimeout(rivedi);
   }
   document.addEventListener("input", cambiato, true);
@@ -605,7 +608,13 @@
     if (meta && !meta.matches("input,select,textarea,button")) meta = meta.querySelector("input:checked:enabled") || meta.querySelector("input:enabled:not([type=hidden]),select:enabled,textarea:enabled");
     if (!meta) return;
     e.preventDefault();
-    for (var d = meta.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    for (var d = meta.closest("details"); d; d = d.parentElement.closest("details")) {
+      // si apre di colpo: mentre l'altezza cresce (pindot.css) lo scorrimento qui sotto si fermerebbe a metà
+      d.style.interpolateSize = "numeric-only";
+      d.open = true;
+      d.offsetHeight;
+      d.style.interpolateSize = "";
+    }
     meta.focus({ preventScroll: true });
     if (riquadroDi(meta)) {
       // «nearest»: la pagina dietro resta ferma. Prima la riga d'errore, poi il campo: non restano sotto il piede
@@ -1612,9 +1621,21 @@
 // con name il browser chiude l'altra senza muovere la pagina: se era lunga e stava sopra, il titolo toccato finisce fuori schermo
 (function () {
   "use strict";
+  var fine = 0;
+  // chi scorre o scrive comanda: non si riporta più il titolo in vista
+  ["wheel", "touchmove", "keydown"].forEach(function (tipo) { addEventListener(tipo, function () { fine = 0; }, { capture: true, passive: true }); });
   document.addEventListener("click", function (e) { // il clic, non «toggle»: al caricamento la pagina non si sposta
     var s = e.target.closest && e.target.closest("details.sezione[name]>summary");
-    if (s) setTimeout(function () { if (s.parentNode.open) s.scrollIntoView({ block: "nearest" }); });
+    if (!s) return;
+    var sezione = s.parentNode; // il titolo può sparire dal documento mentre si segue
+    var altra = document.querySelector('details[open][name="' + CSS.escape(sezione.getAttribute("name")) + '"]'); // prima che il browser la chiuda
+    fine = altra && altra !== sezione ? performance.now() + window.pindot.durata(s, "--durata-normale", 240) : 0;
+    // l'altra si richiude in un movimento (pindot.css): il titolo si tiene in vista finché dura
+    setTimeout(function segui() {
+      if (!sezione.open) return;
+      s.scrollIntoView({ block: "nearest" });
+      if (performance.now() < fine) requestAnimationFrame(function () { if (fine) segui(); });
+    });
   });
 })();
 
@@ -2229,4 +2250,134 @@
     });
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "readonly", "required"] });
   cerca(document);
+})();
+
+// ========== slider ==========
+// .slider: la parte percorsa (--p, da 0 a 1). In una .slider-riga lo slider e il campo accanto hanno lo stesso numero. I limiti sono quelli
+// dello slider: min, max e step li tiene il browser, decimali compresi. Comanda quello dei due che ha il name (se nessuno, il campo).
+// Il campo scritto a mano si corregge al «change», non mentre si scrive. L'app che cambia un valore da script lancia «change» sul comando.
+// Un solo stato, sui due comandi: pindotPrima, il loro ultimo valore a posto. Il campo si riscrive se è stato scritto o se lo slider si è mosso da lì.
+// [data-passo] nella riga (meno e più): muove lo slider di tanti passi, e l'app sente «input» e «change» come col gesto
+(function () {
+  "use strict";
+  // [slider, campo] di cui el è uno dei due (il campo manca se lo slider è da solo); null per tutto il resto
+  function coppia(el) {
+    var riga = el.closest && el.closest(".slider-riga"), s = el.matches && el.matches("input.slider") ? el : riga && riga.querySelector("input.slider");
+    var campo = riga && riga.querySelector("input.inp");
+    return s && (el === s || el === campo) ? [s, campo] : null;
+  }
+  var PASSO = ".slider-riga>[data-passo]";
+  function numero(v) { return v.trim() !== "" && isFinite(v); }
+  function riempi(s) {
+    var min = +s.min || 0, max = s.max === "" ? 100 : +s.max;
+    s.style.setProperty("--p", max > min ? (s.value - min) / (max - min) : 0);
+  }
+  function segna(s, campo) {
+    s.pindotPrima = s.value;
+    if (campo) campo.pindotPrima = campo.value;
+    riempi(s);
+  }
+  // scritto: il campo l'ha cambiato qualcuno, e vale lui. Vuoto torna com'era; se il numero si corregge l'app risente «input»
+  function sistema(s, campo, scritto) {
+    if (!campo) return segna(s);
+    var era = campo.value, noto = campo.pindotPrima !== undefined, torna = scritto && noto && !numero(era);
+    if (torna) campo.value = campo.pindotPrima;
+    if (scritto || !s.name) {
+      if (numero(campo.value)) s.value = campo.value;
+      else if (s.pindotPrima) s.value = s.pindotPrima; // un numero a metà, poi cancellato, l'aveva mosso
+    }
+    var mosso = noto && numero(campo.value) && s.value !== s.pindotPrima; // un valore salvato e mai toccato resta, anche fuori passo
+    if ((s.name || scritto && !torna || mosso) && !(numero(campo.value) && +campo.value === +s.value)) campo.value = s.value; // «2,50» resta com'è scritto
+    segna(s, campo);
+    if (scritto && campo.value !== era) campo.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  // all'avvio e quando l'app cambia qualcosa. Il campo in cui si sta non si tocca: ci si pensa uscendo
+  function guarda(s) {
+    var campo = coppia(s)[1];
+    if (campo && campo === document.activeElement && campo.pindotPrima !== undefined) riempi(s);
+    else sistema(s, campo);
+  }
+  function tutti(dove) { dove.querySelectorAll("input.slider").forEach(guarda); }
+  // si lascia il campo, o si invia da lì: true se il numero è cambiato
+  function lascia(el) {
+    var p = el && coppia(el), era = el && el.value;
+    if (!p || el !== p[1]) return false;
+    sistema(p[0], el, era !== el.pindotPrima);
+    return el.value !== era;
+  }
+
+  // in cattura: l'app legge già il valore a posto
+  function cambiato(e) {
+    var el = e.target, p = coppia(el);
+    if (!p) return;
+    var s = p[0], campo = p[1];
+    if (el === s) {
+      if (campo) campo.value = s.value;
+      return segna(s, campo);
+    }
+    if (e.type === "change") return sistema(s, campo, true);
+    // mentre si scrive vale solo un numero già dentro i limiti, e il campo non si tocca
+    var min = +s.min || 0, max = s.max === "" ? 100 : +s.max;
+    if (!numero(el.value) || +el.value < min || +el.value > max) return;
+    s.value = el.value;
+    riempi(s);
+  }
+  document.addEventListener("input", cambiato, true);
+  document.addEventListener("change", cambiato, true);
+  // un valore scritto dall'app senza eventi: vuoto si torna a quello
+  document.addEventListener("focusin", function (e) {
+    var p = coppia(e.target);
+    if (p && e.target === p[1]) e.target.pindotPrima = e.target.value;
+  });
+  // limiti o valori cambiati mentre si stava nel campo, e nessun «change» (non se esce solo la finestra)
+  document.addEventListener("focusout", function (e) { if (e.target !== document.activeElement) lascia(e.target); }, true);
+  // requestSubmit() dell'app col fuoco nel campo: il «change» non c'è ancora stato
+  document.addEventListener("submit", function (e) {
+    var el = document.activeElement;
+    if (el && el.form === e.target) lascia(el);
+  }, true);
+  // un Invio che corregge ciò che si vede corregge e basta: il secondo invia (tenuto giù, invierebbe subito la correzione)
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.repeat && e.target.closest && e.target.closest(PASSO)) return e.preventDefault(); // tenuto giù non si ripete
+    var el = e.target, p = e.key === "Enter" && !e.defaultPrevented && !e.isComposing && e.keyCode !== 229 && coppia(el);
+    if (p && el === p[1] && el.form && (e.repeat || lascia(el))) e.preventDefault();
+  });
+  document.addEventListener("reset", function (e) {
+    var form = e.target;
+    setTimeout(function () { // l'evento arriva prima dei valori
+      Array.from(form.elements).forEach(function (el) {
+        var p = coppia(el);
+        if (!p || el !== p[0]) return;
+        if (p[1] && !e.defaultPrevented) el.pindotPrima = p[1].pindotPrima = undefined; // si riparte, anche nel campo in cui si sta
+        guarda(el);
+      });
+    });
+  });
+  window.addEventListener("pageshow", function () { tutti(document); }); // con Indietro il browser rimette i valori di prima
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(PASSO), s = b && !e.defaultPrevented && b.parentNode.querySelector("input.slider");
+    if (!s || s.matches(":disabled")) return;
+    var era = s.value, quanti = +b.dataset.passo || 0;
+    if (s.step === "any") s.value = +era + quanti; else s.stepUp(quanti); // con «any» stepUp() lancia un errore
+    if (s.value === era) return;
+    s.dispatchEvent(new Event("input", { bubbles: true }));
+    s.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  // nascono «hidden»: senza script non farebbero niente
+  function scopri(dove) {
+    if (dove.matches && dove.matches(PASSO)) dove.hidden = false;
+    dove.querySelectorAll(PASSO).forEach(function (b) { b.hidden = false; });
+  }
+  // anche gli slider nati dopo, e i limiti cambiati dall'app
+  new MutationObserver(function (cambi) {
+    cambi.forEach(function (c) {
+      (c.type === "attributes" ? [c.target] : c.addedNodes).forEach(function (n) {
+        var p = coppia(n);
+        if (p) guarda(p[0]);
+        if (c.type === "childList" && n.nodeType === 1) { tutti(n); scopri(n); }
+      });
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["min", "max", "step", "value"] });
+  tutti(document);
+  scopri(document);
 })();

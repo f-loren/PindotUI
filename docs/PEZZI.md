@@ -22,14 +22,14 @@ window.pindotParole = {
 <script src="pindot/pindot.js" defer></script>
 ```
 
-**Tinte.** Classe `tinta-rosa`, `-arancio`, `-giallo`, `-verde`, `-acqua`, `-azzurro` o `-viola` sull'elemento; il pezzo legge `--tinta-vetro` (fondo), `--tinta-scritta` (testo e icona), `--tinta-pastello`, `--tinta-pieno`. Quando usarle: `DESIGN.md`, «Tinte». Le usano l'etichetta, il tondo, i chips, il messaggio fisso e l'avviso breve; senza classe restano neutri.
+**Tinte.** Classe `tinta-rosa`, `-arancio`, `-giallo`, `-verde`, `-acqua`, `-azzurro` o `-viola` sull'elemento; il pezzo legge `--tinta-vetro` (fondo), `--tinta-scritta` (testo e icona), `--tinta-pastello`, `--tinta-pieno`. Le tinte di stato hanno lo stesso significato in ogni app; quelle di categoria lo prendono dall’app. Di stato: **verde** fatto, **arancio** attenzione, **rosa** mancante; di categoria: `azzurro`, `viola`, `acqua` e `giallo`. Non si mettono sui pannelli né sulle schede; quando quasi tutto è fatto si segna solo l'eccezione. I pieni hanno tutti la stessa luminosità: due segni accanto si distinguono anche per la forma, o con la scritta. Il resto: `DESIGN.md`, «Tinte». Le usano l'etichetta, il tondo, i chips, il messaggio fisso, l'avviso breve, i segmenti e le barre; senza classe restano neutri.
 
 ## Elenco
 | n | Pezzo | Classi | Stati da mostrare |
 |---|---|---|---|
 | 1 | Pulsante | `btn` `pri` `nero` `pericolo` `ib` `piccolo` `ampio` `nudo` | riposo, sopra, premuto, fuoco, spento, in attesa, conferma; solo icona; icona e parola |
 | 2 | Barra galleggiante e fissa | `bar` `bar-l` `bar-title` `acts` `passo` `bar-stato` `fissa` | con e senza Indietro, titolo lunghissimo, un comando e cinque, passi, con lo stato |
-| 3 | Scheda a righe | `card` `trow` `srow` `drow` | riga che si tocca, con data e importo, con comandi, una sola riga, con titolo e campi |
+| 3 | Scheda a righe | `card` `trow` `srow` `drow` `srighe` `brevi` `stati` | riga che si tocca, con data e importo, con comandi, una sola riga, con titolo e campi |
 | 4 | Schede affiancate e vuoto | `schede` `scheda` `empty` | una, tante, testo lungo, che si tocca o con comandi suoi, «niente qui» |
 | 5 | Campo | `fld` `fld-l` `inp` `hint` `err` `nudo` | vuoto, pieno, fuoco, errore, spento, area, elenco, data, errore di tutto il modulo |
 | 6 | Scelta e chips | `choice` `chips` | due e tre voci, scelta, spenta, che va a capo |
@@ -42,12 +42,17 @@ window.pindotParole = {
 | 13 | Tabella di cifre | `tab` `tab-w` | con piede, più larga del telefono, cifre negative |
 | 14 | Etichetta, tondo, cifra | `pill` `av` `cifra` | corta, lunga, senza nome |
 | 15 | Calendario del mese | `cal` | oggi, giorni con date, mese di sei righe |
-| 16 | Pannello | `pannello` `alto` | accanto a un elenco, poco contenuto, più alto dello schermo, al telefono |
+| 16 | Pannello | `pannello` `alto` `piana` | accanto a un elenco, poco contenuto, più alto dello schermo, al telefono |
 | 17 | Miniature | `miniature` `miniatura` `miniatura-t` `miniatura-vuota` `piena` | scelta, spenta, senza foto, con didascalia, con casella, collegamento, duecento, nessuna |
 | 18 | Sopra la foto | `pill` `miniatura-n` `usata` `esclusa` | etichetta, conto, lato 85, parole lunghe |
 | 19 | Ricerca con le parole | `inp` `data-parole` | vuoto, con parole, parole lunghe, errore, spento, sola lettura, duecento |
 | 20 | Riepilogo che resta in alto | `card` `riepilogo` `riepilogo-t` `riepilogo-az` | sotto la barra, senza barra, testo lungo, comandi a capo |
 | 21 | Taglio | `miniature` `in-fila` `taglio` | acceso, spento, a capo, in tre su due |
+| 22 | Comandi in riga | `comandi` `btn` `nudo` | in un pannello, con un modulo, nome lungo, spento, pericolo |
+| 23 | Segmenti e legenda | `segmenti` `legenda` `chiave` `scuro` `righe` `vuoto` | tre parti, parte minuscola, senza tinta, voce lunga, colori forzati |
+| 24 | Barre | `barre` `barre-n` `alta` | con e senza tondo, nome lungo, cifra lunga, zero |
+| 25 | Valori | `valori` `variazione` `nota` | due, quattro, con uno stato, cifra lunga, testo grande |
+| 26 | Slider | `slider` `slider-riga` | con il campo, con meno e più, da solo, spento, decimali, fuori dai limiti |
 
 In più: messaggio fisso, sezione che si apre, avanzamento, riquadro a comparsa, gesti di pagina.
 
@@ -55,7 +60,7 @@ In più: messaggio fisso, sezione che si apre, avanzamento, riquadro a comparsa,
 
 **Pulsante.** `<button type="button" class="btn pri">Salva</button>`: `btn` da solo è il secondario (`sec` si accetta, non serve), poi `pri`, `nero`, `pericolo`, `ib` (solo icona, col nome in `aria-label`). Grandezze: `piccolo` per un comando dentro una riga, `ampio` per il comando principale della schermata, uno solo e non nella barra; si distinguono solo con `compatta` (piccolo 28, normale 32, ampio 36; col dito tutti 44). L'icona (`ic`) va prima o dopo la parola. Vale anche su `<a>`. Spento: `disabled`, o `aria-disabled="true"` se deve restare raggiungibile (il collegamento spento si scrive senza `href`, con `role="link"` e `tabindex="0"`, se no Tab lo salta). In attesa: l'app mette e toglie `aria-busy="true"`; se dura più di `--durata-attesa` il lettore di schermo dice «In corso» (parole modificabili con `data-attesa` sul pulsante, o per tutta l'app con `window.pindotParole`). Conferma: `data-conferma="Sì, elimina"`; dura `--durata-avviso`; se la schermata cambia da sola l'app la toglie con `window.pindot.disarma()`. Nei comandi della barra (`.acts`) il pulsante non cambia parola: diventa nero (rosso se `pericolo`; uno già `nero` diventa bianco col contorno scuro) e la domanda sta accanto, così niente si sposta. In una riga di pulsanti `flex-wrap:wrap`; il testo accanto a un pulsante vuole `flex:1;min-width:0`. `pindot.js` si carica con `defer`, prima dello script dell'app. Senza script il pulsante funziona, ma non c'è la conferma, e `aria-disabled` e `aria-busy` non bloccano: per ciò che non si può disfare serve anche il server o ↶. Acceso: `aria-pressed="true"` o `"false"` (vale anche per `ib` e dentro `.acts`); lo cambia l'app, la libreria non ha script per questo; il nome resta lo stesso nei due stati. Non si mette su `pri` né su `nero`. In un gruppo a scelta unica, `<button class="btn" role="radio" aria-checked="true">` dentro un `role="radiogroup"` con un nome ha lo stesso aspetto di acceso; solo CSS: `aria-checked`, le frecce e il giro del Tab che quel ruolo chiede li scrive l'app.
 
-**Senza fondo.** `<button type="button" class="btn ib piccolo nudo" aria-label="Scarica">` per i comandi dentro una riga o una cella: trasparente a riposo, col fondo di sempre al passaggio e alla pressione; acceso, conferma, attesa, spento e `pericolo` valgono come sugli altri. Alto 28 in `compatta` col mouse, 44 col dito.
+**Senza fondo.** `<button type="button" class="btn ib piccolo nudo" aria-label="Scarica">` per i comandi dentro una riga o una cella: trasparente a riposo, col fondo di sempre al passaggio e alla pressione; acceso, conferma, attesa, spento e `pericolo` valgono come sugli altri. Alto 28 in `compatta` col mouse, 44 col dito. Vale anche nei pannelli, coi pulsanti di grandezza normale in riga (vedi «Comandi in riga»): **un solo pulsante pieno per pannello**, e i dettagli in una sezione chiusa.
 
 Da sapere:
 - Il testo lungo va a capo e il pulsante cresce (`min-height`, angolo di mezza altezza).
@@ -68,7 +73,31 @@ Da sapere:
 - In una finestra stretta usata col mouse (400 px senza tocco) i pulsanti restano alti 36 (32 in `compatta`).
 - Spento si attenua al 40%, in `compatta` al 55%.
 
-**Scheda a righe.** `<div class="card">` con dentro le righe (almeno 56 px, separate da un filo). Riga che si tocca: `<a class="trow">` o `<button class="trow">` con `trow-ic`, `trow-tx` (`trow-t`, `trow-s`) e `<span class="chev">`; dentro non ha altri comandi. Data e importo: `srow` con `srow-d`, `srow-tx` (`srow-t`, `srow-s`), `srow-a`; il meno si scrive `−`, non `-`. Date di lunghezza diversa: le righe stanno in `<div class="srighe">`; se sono tutte corte («22 dic»), `srighe brevi` stringe la colonna (mai con date che hanno l'anno: non ci stanno). Comandi: `drow` con `drow-t` e `drow-b`. Scheda con un titolo e dei campi invece delle righe: `<div class="card pieno">` (spazio interno `--scheda-spazio`; il titolo è `<h2 class="scheda-t">`). ⋯ in riga (`riga-menu`, ultimo figlio di `drow` o `srow`): non va a capo; nella `srow` sta al centro di tutta la riga. Riga che si apre e ha anche comandi: `class="riga-link"` sul collegamento dentro la `drow` o `srow` (di solito `trow-t` o `srow-t`): tutta la riga apre, mentre ⋯, pulsanti, campi e altri collegamenti della riga restano sopra; l'anello del fuoco sta sulla riga. Con `data-menu` sulla riga valgono tasto destro e pressione lunga. Uno solo per riga; il testo di quella riga non si seleziona col mouse.
+**Scheda a righe.** `<div class="card">` con dentro le righe (almeno 56 px, separate da un filo). Riga che si tocca: `<a class="trow">` o `<button class="trow">` con `trow-ic`, `trow-tx` (`trow-t`, `trow-s`) e `<span class="chev">`; dentro non ha altri comandi. Data e importo: `srow` con `srow-d`, `srow-tx` (`srow-t`, `srow-s`), `srow-a`; il meno si scrive `−`, non `-`. Negli importi (`srow-a`) un `<wbr>` dopo ogni punto delle migliaia, come in `cifra`: un importo che non sta nella riga va a capo lì. Date di lunghezza diversa: le righe stanno in `<div class="srighe">`; se sono tutte corte («22 dic»), `srighe brevi` stringe la colonna (mai con date che hanno l'anno: non ci stanno). Comandi: `drow` con `drow-t` e `drow-b`. Stato accanto all'importo: `srighe stati` (anche `srighe brevi stati`), con lo stato dentro `srow-tx` dopo `srow-t`: da 520 px sta accanto all’importo, più stretto sotto il nome; la seconda riga (`srow-s`) va per ultima, dopo lo stato. Sotto i 520 px lo stato e la seconda riga usano tutta la larghezza sotto il nome, anche sotto l'importo. Lì, con «testo grande» o col ⋯ nelle righe, la data sta sopra il nome. Quando quasi tutte le righe sono a posto, lo stato normale è testo semplice (`<span class="hint">Versata</span>`, la riga resta più bassa) e l'etichetta `pill` resta alle eccezioni:
+
+```html
+<div class="card srighe brevi stati">
+  <div class="srow">
+    <span class="srow-d">8 gen</span>
+    <span class="srow-tx">
+      <span class="srow-t">Ada Ferri</span>
+      <span class="hint">Versata</span>
+    </span>
+    <span class="srow-a">40,00&nbsp;€</span>
+  </div>
+  <div class="srow">
+    <span class="srow-d">15 dic</span>
+    <span class="srow-tx">
+      <span class="srow-t">Gina Pace</span>
+      <span class="pill tinta-arancio">In attesa di bonifico</span>
+      <span class="srow-s">Iscrizione n. 128</span>
+    </span>
+    <span class="srow-a">40,00&nbsp;€</span>
+  </div>
+</div>
+```
+
+ Scheda con un titolo e dei campi invece delle righe: `<div class="card pieno">` (spazio interno `--scheda-spazio`; il titolo è `<h2 class="scheda-t">`). ⋯ in riga (`riga-menu`, ultimo figlio di `drow` o `srow`): non va a capo; nella `srow` sta al centro di tutta la riga. Riga che si apre e ha anche comandi: `class="riga-link"` sul collegamento dentro la `drow` o `srow` (di solito `trow-t` o `srow-t`): tutta la riga apre, mentre ⋯, pulsanti, campi e altri collegamenti della riga restano sopra; l'anello del fuoco sta sulla riga. Con `data-menu` sulla riga valgono tasto destro e pressione lunga. Uno solo per riga; il testo di quella riga non si seleziona col mouse.
 
 Da sapere:
 - La riga si vede premuta anche al tocco (`:active`); l'anello del fuoco sta dentro la scheda.
@@ -215,9 +244,11 @@ Da sapere:
 - Nome del mese in peso 600 (500 in `compatta`). La colonna della data cresce col «testo grande». Il collegamento dell'elenco si tocca su 44 senza distanziare le righe.
 - `data-stessa`: un clic annullato dall'app resta annullato anche se l'ascoltatore dell'app nasce dopo `pindot.js`; `#…` di questa pagina resta del browser anche con `#` vuoto.
 
-**Sezione che si apre.** `<details class="sezione"><summary>Titolo <small>12</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="…/pindot/icone.svg#chevron-down"/></svg></summary><div class="sezione-c">…</div></details>`. La freccia si scrive nell'HTML: senza, non si vede che si apre. Il titolo può essere un `h2` o `h3` dentro `summary` (alcuni lettori di schermo non lo contano fra i titoli); `small` è il conto o lo stato: sta accanto al titolo, o sotto a destra se non ci sta. Se il titolo contiene altri elementi (`strong`, `em`, `mark`) va racchiuso tutto in uno `span` o in un `h3`: nel `summary` ogni elemento sta per conto suo, con lo spazio fra l'uno e l'altro. Da sola ha la sua superficie; più d'una dentro una `.card`, o dentro `.card>form`, sono righe, anche accanto a `.trow`. Stesso `name` su più sezioni: una sola aperta (lo fa il browser; dove non lo sa, restano indipendenti). Se quella che si chiude è lunga e sta sopra, il titolo toccato uscirebbe dallo schermo: `pindot.js` lo riporta in vista; senza script resta dov'è finito. `open` la apre in partenza. Dentro `summary` non ci vanno altri comandi. Un campo obbligatorio in una sezione vuole `data-errori` sul modulo: la voce dell'elenco degli errori la apre; senza, il browser non riesce a mostrare il campo. Senza script si apre e si chiude lo stesso.
+**Sezione che si apre.** `<details class="sezione"><summary>Titolo <small>12</small> <svg class="ic ic-media chev" aria-hidden="true"><use href="…/pindot/icone.svg#chevron-down"/></svg></summary><div class="sezione-c">…</div></details>`. La freccia si scrive nell'HTML: senza, non si vede che si apre. Il titolo può essere un `h2` o `h3` dentro `summary` (alcuni lettori di schermo non lo contano fra i titoli); `small` è il conto o lo stato: sta accanto al titolo, o sotto a destra se non ci sta. Se il titolo contiene altri elementi (`strong`, `em`, `mark`) va racchiuso tutto in uno `span` o in un `h3`: nel `summary` ogni elemento sta per conto suo, con lo spazio fra l'uno e l'altro. Da sola ha la sua superficie; più d'una dentro una `.card`, o dentro `.card>form`, sono righe, anche accanto a `.trow`. Stesso `name` su più sezioni: una sola aperta (lo fa il browser; dove non lo sa, restano indipendenti). Se quella che si chiude è lunga e sta sopra, il titolo toccato uscirebbe dallo schermo: `pindot.js` lo riporta in vista mentre l'altra si richiude, e si ferma se intanto si scorre o si preme un tasto; senza script resta dov'è finito. `open` la apre in partenza. Dentro `summary` non ci vanno altri comandi. Un campo obbligatorio in una sezione vuole `data-errori` sul modulo: la voce dell'elenco degli errori la apre; senza, il browser non riesce a mostrare il campo. Senza script si apre e si chiude lo stesso.
 
-Si muovono solo la freccia e una dissolvenza del contenuto, non l'altezza; con «movimento ridotto» la freccia cambia di scatto.
+Dentro un pannello o un'altra superficie, `class="sezione piana"`: niente fondo né ombra, un filo sopra, il titolo sul filo degli altri testi; due di fila nel pannello stanno attaccate. Con `compatta`, col mouse, il titolo è alto quanto un pulsante (32).
+
+La freccia si gira, il contenuto entra in dissolvenza e l'altezza cresce e si richiude in `--durata-normale`. L'altezza si muove dove il browser lo sa fare (`interpolate-size` e `::details-content`: oggi Chrome, Edge e derivati); altrove la sezione si apre di colpo. Con «movimento ridotto» restano le dissolvenze. Aperta da `pindot.js` o `gesti.js` (elenco degli errori, pagina rimessa com'era) si apre di colpo, così lo scorrimento arriva al punto giusto; l'app che apre e subito scorre fa lo stesso con `d.style.interpolateSize="numeric-only"; d.open=true; d.offsetHeight; d.style.interpolateSize="";`.
 
 **Avanzamento.** La quantità ha le cifre tutte larghe uguali. `<div class="avanzamento"><div class="avanzamento-t"><label for="exp">Esportazione</label><span>12 di 40</span></div><progress id="exp" max="40" value="12"></progress></div>`. Per lavori lunghi di cui si conosce la quantità; per l'attesa dopo un comando basta il pulsante con `aria-busy="true"`. Senza `value` la durata è sconosciuta (nello `span`, «In corso»). Dopo la barra può stare un `btn` («Annulla»), oppure `<p class="err" role="alert">` e «Riprova»: con una riga d'errore scritta la barra diventa rossa e va a tutta larghezza; se era senza `value` si ferma, piena. Dentro una `.card`, o dentro `.card>form`, fatta di righe (`trow`, `srow`, `drow`, `srighe`, `sezione`, `avanzamento`, moduli di righe, campi nascosti, errori) prende il posto di una riga, con rientro e fili; se la card ha anche altro (un titolo che si vede, paragrafi) sta com'è, e gli spazi li dà l'app. Una classe dell'app basta a cambiarli; il conto è in corpo secondario, quindi non direttamente sui puntini. Colore: inchiostro, o `--tinta-pieno` con `tinta-…`. **`progress` non viene annunciato quando cambia**: l'app dice la fine con `window.pindot.parla(elemento, testo)` (`pindot.js`) o con un `role="status"` già nella pagina, e non a ogni passo.
 
@@ -235,7 +266,7 @@ Limiti:
 - In Safari, se il comando del riquadro sta in un contenitore dell'app che prende il fuoco (`<main tabindex="-1">`): aperto da tastiera e chiuso cliccando «Chiudi», il fuoco resta al contenitore; se è l'app a portare il fuoco proprio a quel contenitore, torna invece al comando.
 - In Firefox col tocco, a 360 px, con un piede di due pulsanti andati a capo la voce col fuoco può finire sotto il piede fino a 8,5 px.
 
-**Pannello.** `<aside class="pannello" aria-label="Filtri">` per una colonna di lavoro di lato: vetro, angolo di pannello, i figli in colonna con le distanze già messe (un `form` figlio non aggiunge un livello). Le colonne della pagina le fa l'app, per esempio una griglia `var(--larghezza-scheda) minmax(0,1fr)`, e sotto i 760 px una colonna sola. Il pannello sta fermo sotto la barra (senza barra, in cima) e, se è più alto dello schermo, scorre da sé senza trascinare la pagina. Con `class="pannello alto"`, da 760 px è a tutta altezza anche con poco contenuto. Sotto i 760 px (e in stampa) è un blocco normale nel flusso. Perché stia fermo, il suo contenitore deve essere alto quanto il contenuto accanto. L'altezza della barra la misura `pindot.js`; senza script conta una riga. Se scorre e dentro non ha comandi, `tabindex="0"`.
+**Pannello.** `<aside class="pannello" aria-label="Filtri">` per una colonna di lavoro di lato: vetro, angolo di pannello, i figli in colonna con le distanze già messe (un `form` figlio non aggiunge un livello). Le colonne della pagina le fa l'app, per esempio una griglia `var(--larghezza-scheda) minmax(0,1fr)`, e sotto i 760 px una colonna sola. Il pannello sta fermo sotto la barra (senza barra, in cima) e, se è più alto dello schermo, scorre da sé senza trascinare la pagina. Con `class="pannello alto"`, da 760 px è a tutta altezza anche con poco contenuto. Dentro: un solo pulsante pieno, gli altri comandi in `comandi`, i dettagli in `sezione piana` chiuse. Sotto i 760 px (e in stampa) è un blocco normale nel flusso. Perché stia fermo, il suo contenitore deve essere alto quanto il contenuto accanto. L'altezza della barra la misura `pindot.js`; senza script conta una riga. Se scorre e dentro non ha comandi, `tabindex="0"`.
 
 **Miniature.** `<div class="miniature">` con dentro le `miniatura`, a scelta fra quattro: `<button type="button" class="miniatura" aria-pressed="false">`, `<a class="miniatura" href="…">` (quella aperta con `aria-current="true"`), `<label class="miniatura"><img …><input type="checkbox" name="foto" value="1" aria-label="…"></label>`, o il `button type="submit"` di un `form` (il server segna la scelta con `aria-pressed="true"`). Dentro: l'`img` col suo `alt`, oppure `<span class="miniatura-vuota">Foto non raggiungibile</span>`; sotto, se serve, `<span class="miniatura-t">` con la didascalia. La griglia riempie la riga: il lato minimo è `--mini-lato` (di norma `--miniatura-larghezza`, e al telefono almeno due per riga), la proporzione del riquadro `--mini-forma` (di norma 1; `3/2`, `2/3`). La foto si vede intera; con `piena` sulla griglia riempie il riquadro, tagliata. Senza script si aprono, si spuntano e si inviano coi controlli del browser. Le didascalie sono in grigio: la griglia con `miniatura-t` sta dentro una `card`.
 
@@ -252,6 +283,86 @@ document.addEventListener("scelta", (e) => conto.textContent = e.detail.scelte.l
 **Riepilogo che resta in alto.** `<div class="card riepilogo"><div class="riepilogo-t"><strong>12 foto scelte</strong><span class="hint">Da 2 schede</span></div><div class="riepilogo-az"><button type="button" class="btn pri">Copia</button></div></div>`: resta sotto la barra (galleggiante, `fissa`, o senza barra) sopra ciò che scorre, coi comandi a destra che vanno a capo; ciò che riceve il fuoco non gli resta sotto. Non prende più di quattro decimi dello schermo (il resto scorre dentro) e su uno schermo più basso di 420 px, per esempio il telefono di traverso, scorre con la pagina. Uno per schermata, e non dentro un contenitore con `overflow` diverso da `visible` che non sia quello che scorre.
 
 **Taglio.** In fila, con `<div class="miniature in-fila">`, le foto hanno la larghezza di `--mini-lato` e vanno a capo; dopo una foto ci può stare `<button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 3"></button>`: una linea verticale quando è acceso, appena visibile al passaggio e al fuoco quando è spento (al dito si vede sempre, chiara). Sta nello spazio fra le foto: accendendolo non si sposta niente, e a capo resta con la foto che precede. Lo accende e lo spegne l'app, cambiando `aria-pressed`.
+
+**Comandi in riga.** `<div class="comandi">` con dentro i `<button type="button" class="btn nudo">`, uno per riga, con l'icona `ic-media` e la parola a sinistra; ognuno può stare in un suo `<form>`, e vale anche su `<a>`. Per i comandi di un pannello o di una `card pieno`, che hanno spazio ai lati: icona e parola (anche senza icona) stanno sul filo dei testi, e il fondo al passaggio sporge di 8. Non in una `card` a righe (verrebbe tagliato: lì ci sono le righe e il ⋯). `pericolo` per ultimo. In una `card pieno`, dopo un altro elemento, stanno a `spazio-3`. Nessuno script.
+
+```html
+<div class="comandi">
+  <button type="button" class="btn nudo">
+    <svg class="ic ic-media" aria-hidden="true"><use href="pindot/icone.svg#crop"/></svg>Ritaglia
+  </button>
+  <button type="button" class="btn nudo pericolo">
+    <svg class="ic ic-media" aria-hidden="true"><use href="pindot/icone.svg#trash"/></svg>Rimuovi dalla pagina
+  </button>
+</div>
+```
+
+**Segmenti e legenda.** Le parti di un totale: una `chiave` per parte nella striscia, col numero in `flex-grow`, e la stessa `chiave` in legenda (`small` facoltativo).
+
+```html
+<div class="segmenti" role="img" aria-label="Versate 26, mancanti 5">
+  <span class="chiave tinta-verde" style="flex-grow:26"></span>
+  <span class="chiave vuoto tinta-rosa" style="flex-grow:5"></span>
+</div>
+<ul class="legenda">
+  <li><span class="chiave tinta-verde" aria-hidden="true"></span><span>Versate</span><strong>26</strong><small>1.<wbr>040&nbsp;€</small></li>
+  <li><span class="chiave vuoto tinta-rosa" aria-hidden="true"></span><span>Mancanti</span><strong>5</strong><small>200&nbsp;€</small></li>
+</ul>
+```
+
+`chiave` senza tinta è neutra; `righe` e `vuoto` sono due forme che si distinguono anche senza colore, `scuro` è un tono più scuro della stessa tinta (il colore della scritta): due pieni accanto hanno la stessa luminosità. L'etichetta dell'immagine e la legenda le scrive l'app, coi numeri. Con tre parti si usano forme diverse, non solo tinte: piena, `righe` o `scuro`, `vuoto`, uguali nella striscia e in legenda. In `flex-grow` vanno conteggi interi o percentuali, mai frazioni: con una somma sotto 1 la striscia resta incompleta. Negli importi della legenda un `<wbr>` dopo ogni punto delle migliaia: un numero che non sta nella voce va a capo lì. Una parte minuscola si vede lo stesso (4 px); una parte a zero si toglie dalla striscia e resta in legenda. Nessuno script.
+
+**Barre.** Voci da confrontare: `<ul class="barre">` con `<li style="--v:64%"><span>Notte</span><span class="barre-n">7 <small>29%</small></span></li>`. `--v` è la lunghezza della barra, calcolata dall'app (senza, è vuota): se accanto al numero c'è una percentuale, è quella percentuale; senza percentuale si misura sulla voce più alta, che è piena. `alta` sulla voce più alta la mette in grassetto. La tinta va sull'elenco o sulla singola voce. Davanti può stare un `<span class="trow-ic tinta-…" aria-hidden="true">` con un'icona, primo figlio: la tinta va anche sul tondo, quella della voce non gli basta. Il nome sta in uno `span`. `--v` è una percentuale; per un valore non nullo almeno `2%`, se no la barra non si vede. Il nome va a capo accanto alla cifra; la cifra che non ci sta scende sotto, intera; se non sta nemmeno da sola va a capo, prima la percentuale e poi le migliaia: un `<wbr>` dopo ogni punto, come in `cifra`. Si legge come un elenco: la barra è solo da vedere. Nessuno script.
+
+```html
+<ul class="barre">
+  <li class="tinta-azzurro alta" style="--v:100%">
+    <span class="trow-ic tinta-azzurro" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="pindot/icone.svg#home"/></svg></span>
+    <span>Affitto della sala</span>
+    <span class="barre-n">1.<wbr>480,00&nbsp;€</span>
+  </li>
+  <li class="tinta-viola" style="--v:14.5%">
+    <span class="trow-ic tinta-viola" aria-hidden="true"><svg class="ic ic-media" aria-hidden="true"><use href="pindot/icone.svg#file-text"/></svg></span>
+    <span>Stampe</span>
+    <span class="barre-n">214,50&nbsp;€</span>
+  </li>
+</ul>
+```
+
+**Valori.** Totali affiancati: `<dl class="valori">` con un `<div><dt>Incassi</dt><dd>1.<wbr>040&nbsp;€</dd></div>` per totale, quanti ce ne stanno per riga (con «testo grande» al telefono uno per riga). Dentro `dd`, sotto il numero: `<span class="variazione">+80 € sul 2025</span>` per il confronto, scritto per intero col segno e il termine di paragone, `<span class="nota">` per una precisazione, o un'etichetta `pill` per lo stato. Come in `cifra`, un `<wbr>` dopo ogni punto delle migliaia. Nessuno script.
+
+**Slider.** Per regolazioni (una larghezza, un margine, lo zoom): un importo da pagare o una misura esatta va in un campo da solo. Un `<input type="range" class="slider">` in `<div class="slider-riga">` con il campo accanto (`fld-u` con l'unità, o un `inp`), dentro un `fld` con la sua etichetta; oppure da solo, sempre con un'etichetta.
+
+```html
+<div class="fld">
+  <label class="fld-l" id="larghezza-l" for="larghezza">Larghezza della foto</label>
+  <div class="slider-riga">
+    <input type="range" class="slider" min="40" max="300" step="5" value="120" aria-labelledby="larghezza-l larghezza-u">
+    <div class="fld-u">
+      <input class="inp" id="larghezza" name="larghezza" type="number" inputmode="numeric" min="40" max="300" step="5" value="120">
+      <label id="larghezza-u" for="larghezza">mm</label>
+    </div>
+  </div>
+</div>
+
+<!-- da solo -->
+<label class="fld-l" for="foto">Grandezza delle foto</label>
+<input type="range" class="slider" id="foto" name="lato" min="80" max="320" value="160">
+```
+
+ Il nome letto dello slider non dice l'unità: si mette un `id` sull'etichetta dell'unità e sullo slider `aria-labelledby="nome unità"`, come nell'esempio. `pindot.js` tiene uguali i due comandi della stessa `slider-riga` e riempie la corsia: niente attributi. `name` va su **uno solo**: è quello che parte col modulo, e comanda sempre lui, anche quando cambiano i limiti o `value` (senza `name`, il campo). Il valore salvato nel campo non si riscrive all'avvio, nemmeno se è fuori passo; e finché nessuno l'ha toccato, cambiando i limiti si riscrive solo se i limiti nuovi muovono lo slider. I limiti e il passo sono quelli dello slider: scrivili uguali sul campo, per la tastiera e per chi è senza script. Un numero fuori dai limiti o dal passo si corregge al `change` o quando si muove lo slider, non mentre si scrive; con Invio, se il numero va corretto, il primo Invio corregge e il secondo invia; il campo svuotato torna all'ultimo numero confermato. Seguiti da sé: `reset` del modulo, righe aggiunte dopo, `min`, `max`, `step` e l'attributo `value` cambiati; se in quel momento si sta scrivendo nel campo, uscendo si riallinea ai limiti nuovi. L'attributo `value` è il valore di partenza: dopo che l'utente ha toccato il comando si usa la proprietà. Uno slider ha sempre un valore: per un numero facoltativo si usa solo il campo. Da script si scrive il valore (`campo.value = …`) e si lancia `change`, non `input`, su quel comando, che riallinea l'altro e corregge: `campo.dispatchEvent(new Event("change",{bubbles:true}))`. Per sapere di un cambio si ascoltano `input` e `change` sulla riga o sul modulo, non su un comando solo: chi trascina non fa scattare il `change` del campo. Con «€» il campo tiene sei o sette cifre (sette non ci stanno a 320 px con «testo grande»); con un’unità più lunga («mm», «posti») ce ne stanno meno. Il campo si stringe con `--slider-campo` sulla riga o più su (per valori corti come «77 %» o «120 mm») e non supera mai il 42% della riga. Accanto allo slider il campo è sempre `type="number"` (con `type="text"` e la virgola non funziona); per i decimali `inputmode="decimal"`. Senza script i due comandi restano, ciascuno per sé (parte quello col `name`), e lo slider non ha la parte scura, tranne in Firefox che la disegna da sé.
+
+Meno e più sono facoltativi: due pulsanti nella stessa `slider-riga`, prima e dopo lo slider, con il campo o senza. `data-passo` dice di quanti passi dello slider si muove (negativo per il meno: con `step="1"`, `5` sposta di 5).
+
+```html
+<div class="slider-riga">
+  <button type="button" class="btn ib nudo" data-passo="-1" aria-label="Riduci" hidden><svg class="ic ic-media" aria-hidden="true"><use href="pindot/icone.svg#minus"/></svg></button>
+  <input type="range" class="slider" min="25" max="200" value="100" aria-label="Zoom della pagina">
+  <button type="button" class="btn ib nudo" data-passo="1" aria-label="Aumenta" hidden><svg class="ic ic-media" aria-hidden="true"><use href="pindot/icone.svg#plus"/></svg></button>
+</div>
+```
+
+Si scrivono con `hidden` e li mostra `pindot.js`, anche se aggiunti dopo. Un tocco arriva all'app come il gesto sullo slider, un `input` e un `change`; al limite o a slider spento non succede niente (per spegnere la riga, `disabled` anche sui pulsanti). Tenendo premuto non si ripete. Se non c'è posto per una corsia usabile il campo scende sotto, a destra.
 
 **Gesti di pagina.** File a parte, per le app che ricaricano la pagina a ogni gesto: `<script src="pindot/gesti.js" defer></script>` dopo `pindot.js`. Sul `<body>` (o su `<html>`): `data-utente="42"` chi è entrato; `data-gettone` se il server legge il gettone; `data-non-inviato` su una pagina che dice che l'invio non è passato (senza rete, o un errore con risposta riuscita). La pagina di accesso non ha `data-utente`. **Posto**: dopo un gesto che rimanda lo stesso percorso tornano lo scorrimento e, solo a chi usa la tastiera, il fuoco sul comando o sul suo gemello (fra moduli uguali, quello con gli stessi campi nascosti, senza contare `data-cambia` e `data-rimetti`); non si riporta su una pagina d'errore o che ha un suo `autofocus`; Avanti, Indietro e ricarica restano del browser, e un `#ancora` nuovo o chiesto dal gesto vince (per partire dall'alto, per esempio fra le pagine di un elenco, il collegamento porta `#top`; dentro una linguetta, al posto di `#top`, l'`id` di un elemento in cima al pannello, per esempio il titolo dell'elenco: `#top` farebbe tornare la prima linguetta). Il file non vuole niente di sincrono nella testa: la libreria non anima l'entrata della schermata. **Modulo scritto** (solo `method="post"`, e solo con `data-utente`): a invio riuscito, cioè se la risposta a quell'invio arriva con un reindirizzamento (303), anche ricaricando la pagina d'errore del browser, la copia sparisce. Dopo un errore, un invio senza rete o una sessione scaduta il testo torna nel modulo con la stessa `action` e gli stessi campi, anche in una `dialog.foglio` che si riapre, aprendo prima la sezione e la linguetta che la contengono (se resta nascosta, per esempio in un riquadro chiuso, la finestra non si apre e il testo sta già nei suoi campi); una volta sola, entro 10 minuti, allo stesso utente, lanciando `input` (mai `change`, mai un invio; non sui campi con un errore scritto dal server, che resta). Se la pagina d'errore contiene già il modulo (un 422), la copia resta anche dopo: con Indietro, Avanti o ricaricando quella pagina il testo torna un'altra volta, riaprendo la finestra; la butta un invio riuscito, «Annulla» o un `reset` di quel modulo sulla pagina d'errore (Esc no), e una pagina senza errori raggiunta in altro modo (un'altra pagina d'errore raggiunta così la tiene, senza rimetterla nel modulo). Ciò che torna è il testo inviato, non le correzioni fatte dopo senza reinviare. Caselle, radio e scelte multiple si ritrovano dal `value`, non dal posto: se l'elenco cambia ordine la scelta segue la sua voce, e una voce sparita non accende niente. Un campo spento riceve il suo testo e resta spento: chi lo accende ascolta `input`. Restano fuori password, file, campi con `autocomplete` di password, carta o codice usa e getta (una password mostrata in chiaro lo vuole scritto) e tutto ciò che sta in `data-non-salvare`. Un campo nascosto diverso fa un altro modulo (il testo di una riga non va in un'altra): `data-cambia` su quello che cambia a ogni pagina (protezione CSRF), `data-rimetti` su quello che deve tornare com'era (la versione). Quando un altro ha salvato intanto, nella risposta 409 il server scrive la versione nuova con `data-rimetti="no"`: quel campo resta come l'ha scritto la pagina (vedi «Da sapere»). **Doppio invio**: un modulo `post` partito non riparte; il pulsante prende `aria-busy="true"`, non `disabled`. Si libera tornando dalla cache del browser, se uno script annulla il `submit`, se si chiude la sua finestra, se si interrompe il caricamento o si preme un collegamento, anche un allegato (dove il browser ha `navigation`) o un collegamento a telefono, posta o SMS (ovunque; se il browser non ha annullato l'invio, con `data-gettone` il secondo non si scrive due volte). Non si blocca con `target` diverso, `method="dialog"` o `data-scaricamento` sul modulo o sul pulsante (ci vuole per ogni risposta che non cambia pagina: scaricamento, 204). Da script si invia con `pulsante.click()` o `requestSubmit()`: `form.submit()` salta tutto. **Cambiando pagina mentre si aspetta** (un collegamento, uno script, un altro modulo) la pagina che arriva non è la risposta: testo e gettone restano in sospeso. **Gettone**: con `data-gettone` ogni modulo `post` che parte ha il campo `gettone`, lo stesso solo se della volta prima non è arrivata la risposta e il contenuto è uguale; con una password o un file è sempre nuovo. Arrivata la risposta di un modulo, si buttano anche i gettoni rimasti in sospeso da prima per la stessa riga (stesso utente, indirizzo, nomi dei campi e valori nascosti): lo stesso voto si può rifare. Per gli invii da script, `window.gesti.invia(indirizzo, opzioni)` è `fetch` con l'intestazione `X-Gettone` (sulla stessa origine, non per GET); una risposta di errore (400 e oltre) tiene il gettone, come nessuna risposta; `window.fetch` resta quello del browser. **Il server deve**: leggere il gettone dal campo o dall'intestazione (nei moduli con file dopo il limite di peso; oltre 64 caratteri lo ignora); tenere per almeno 15 minuti le risposte riuscite (sotto 400) di ogni invio che scrive, per utente, percorso e gettone; allo stesso gettone ridare quella risposta senza rifare il gesto; far aspettare un doppione arrivato mentre il primo è in corso; non tenere gli errori, così riprovando si rifà (è un errore anche un invio non accettato che risponde 200 o reindirizza a una pagina con `data-non-inviato`, come «al completo»: quella risposta non si tiene, oppure si risponde 422); mettere un tetto al peso di ciò che tiene. Un interruttore manda lo stato voluto (`si=1` o `si=0`), mai «cambia», nel `value` del pulsante (`name="si" value="1"`): i campi nascosti dicono di quale riga si tratta, e se lo stato sta in uno di quelli vuole `data-rimetti`. Senza JavaScript tutto si invia come sempre, senza queste comodità.
 
