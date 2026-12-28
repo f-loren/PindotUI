@@ -66,6 +66,34 @@ async function apri(browser, url, opzioni) {
   return { page, contesto, errori };
 }
 
+// dito vero: tocco tenuto, con gli stessi eventi di un telefono. Si appoggia a 20 px dal bordo sinistro di `dove`, a metà altezza
+async function dito(contesto, page, dove) {
+  const cdp = await contesto.newCDPSession(page);
+  const b = await page.locator(dove).boundingBox();
+  const p = { x: Math.round(b.x + 20), y: Math.round(b.y + b.height / 2) };
+  const manda = (type, q, timestamp) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: q ? [q] : [], timestamp });
+  // il browser consegna i movimenti al disegno: senza aspettarlo la pagina non li ha ancora visti
+  const disegno = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  const d = {
+    giu: () => manda("touchStart", p),
+    muovi: async (dy, dx = 0) => { await manda("touchMove", { x: p.x + dx, y: p.y + dy }); await disegno(); },
+    su: async () => { await manda("touchEnd"); await disegno(); },
+    // giù, un passo ogni `ms` (0: uno strappo), la sosta col dito fermo, su (o il gesto se lo prende il sistema).
+    // `orari`: l'ora degli eventi è scritta, `ms` esatti l'uno dall'altro anche a macchina carica
+    trascina: async (passi, { ms = 30, sosta = 0, annulla = false, orari = false } = {}) => {
+      let ora = Date.now() / 1000 - 0.4; // le ore contano da quando la pagina è nata
+      const quando = () => (orari ? (ora += ms / 1000) : undefined);
+      await manda("touchStart", p, quando());
+      for (const y of passi) { await manda("touchMove", { x: p.x, y: p.y + y }, quando()); if (ms && !orari) await page.waitForTimeout(ms); }
+      await page.waitForTimeout(sosta);
+      if (orari) ora += sosta / 1000;
+      await manda(annulla ? "touchCancel" : "touchEnd", undefined, quando());
+      await disegno();
+    },
+  };
+  return d;
+}
+
 // eseguita nella pagina: contrasti, bersagli, scorrimento di lato. Anche con una finestra o un menu aperti
 function esamina(dito) {
   const colore = (s) => {
@@ -123,4 +151,4 @@ function esamina(dito) {
   };
 }
 
-module.exports = { RADICE, LARGHEZZE, PEZZI, PAGINE, avvia, misure, apri, esamina, senzaConteggio };
+module.exports = { RADICE, LARGHEZZE, PEZZI, PAGINE, avvia, misure, apri, dito, esamina, senzaConteggio };

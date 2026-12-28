@@ -1,7 +1,7 @@
 // Menu: riquadro col mouse e la tastiera, foglio dal basso col dito, tasto destro, pressione lunga, voci, window.menu.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { avvia, misure, apri, esamina, senzaConteggio } = require("./aiuto");
+const { avvia, misure, apri, dito, esamina, senzaConteggio } = require("./aiuto");
 const { chromium } = require(process.env.PW || "playwright");
 
 const PAGINA = "campionario/pezzi/menu.html";
@@ -50,14 +50,6 @@ const scatti = (page) => page.evaluate(() => window.scatti);
 const un_attimo = (page, ms = 60) => page.waitForTimeout(ms);
 const rett = (page, s) => page.locator(s).evaluate((e) => { const r = e.getBoundingClientRect(); return { l: e.offsetLeft, t: e.offsetTop, r: e.offsetLeft + e.offsetWidth, b: e.offsetTop + e.offsetHeight, w: e.offsetWidth, h: e.offsetHeight, rl: r.left, rt: r.top, rr: r.right, rb: r.bottom }; });
 
-// dito vero: tocco tenuto, con gli stessi eventi di un telefono
-async function dito(contesto, page, dove) {
-  const cdp = await contesto.newCDPSession(page);
-  const manda = (type, p) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: p ? [p] : [] });
-  const b = await page.locator(dove).boundingBox();
-  const p = { x: Math.round(b.x + 20), y: Math.round(b.y + b.height / 2) };
-  return { giu: () => manda("touchStart", p), muovi: (dy) => manda("touchMove", { x: p.x, y: p.y + dy }), su: () => manda("touchEnd") };
-}
 // ciò che Chrome su Android manda alla pressione lunga (l'emulazione non lo fa)
 const contextmenu = (page, sel) => page.locator(sel).evaluate((e) => !e.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 })));
 
@@ -997,5 +989,248 @@ test("da tastiera il fuoco parte dalla prima voce che si può usare; le spente r
   await page.locator("#c-m2").focus();
   await page.keyboard.press("Enter");
   assert.equal(await fuoco(page), "Uno");
+  await contesto.close();
+});
+
+// ----- il foglio si chiude trascinandolo in giù -----
+const SEI = tre("m1") + menu("m1", `<p class="menu-t" aria-hidden="true">Verbale</p>${v("Apri")}${v("Rinomina")}${v("Sposta")}${v("Stampa")}
+  <form action="#invio" id="elimina"><button class="menu-v pericolo" data-conferma="Sì, elimina">Elimina</button></form>`);
+const attributo = (page, id = "m1") => page.locator(`#${id}`).evaluate((m) => m.hasAttribute("data-tira"));
+const cima = (page, id = "m1") => page.locator(`#${id}`).evaluate((m) => m.getBoundingClientRect().top);
+async function foglio(opzioni = tel(), html = SEI) {
+  const r = await banco(opzioni, html);
+  await r.page.locator("#c-m1").tap();
+  await un_attimo(r.page, 550);
+  return r;
+}
+const chiusoDaGesto = async (page, contesto, errori) => {
+  await un_attimo(page, 600);
+  assert.deepEqual([(await stato(page)).aperto, await page.locator("#c-m1").getAttribute("aria-expanded"), await fuoco(page), await scatti(page), errori], [false, "false", "c-m1", [], []]);
+  assert.equal(await page.locator("#m1").getAttribute("style") || "", "");
+  await contesto.close();
+};
+
+// [nome, passi, resta aperto, come]
+for (const [nome, passi, resta, come] of [
+  ["lungo chiude", [40, 120, 240, 320], false, { sosta: 200 }],
+  ["strappo chiude", [30, 100], false, { orari: true }],
+  ["corto torna su", [20, 40, 60], true, { ms: 60, sosta: 200 }],
+]) {
+  test(`menu trascinato da una voce: ${nome}, e la voce non scatta`, async () => {
+    const { page, contesto, errori } = await foglio();
+    const riposo = await cima(page);
+    const d = await dito(contesto, page, "#m1 .menu-v >> nth=1");
+    await d.trascina(passi, come);
+    if (!resta) return chiusoDaGesto(page, contesto, errori);
+    await un_attimo(page, 600);
+    assert.deepEqual([(await stato(page)).aperto, await cima(page), await scatti(page), errori], [true, riposo, [], []]);
+    await page.locator("#m1 .menu-v").nth(1).tap(); // il tocco resta la scelta
+    await un_attimo(page, 500);
+    assert.deepEqual([await scatti(page), (await stato(page)).aperto], [["Rinomina"], false]);
+    await contesto.close();
+  });
+}
+
+test("menu: dopo un trascinamento corto il clic non sceglie la voce, né conferma; dal velo non si trascina", async () => {
+  const { page, contesto } = await foglio();
+  const elimina = page.locator("#elimina .menu-v");
+  await elimina.tap(); // armata
+  await un_attimo(page, 600);
+  const d = await dito(contesto, page, "#elimina .menu-v");
+  // fino a circa 15 px il browser manda il clic anche se intanto il foglio è stato trascinato
+  await d.trascina([14, 12], { sosta: 200 });
+  await un_attimo(page, 500);
+  assert.deepEqual([(await stato(page)).aperto, (await elimina.textContent()).trim(), await page.evaluate(() => window.scatti.filter((x) => x.startsWith("inviato")))], [true, "Sì, elimina", []]);
+  const riposo = await cima(page);
+  const cdp = await contesto.newCDPSession(page);
+  const tocco = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: y === undefined ? [] : [{ x: 100, y }] });
+  await tocco("touchStart", 40);
+  await tocco("touchMove", 200);
+  await tocco("touchMove", 700);
+  assert.equal(await cima(page), riposo);
+  await tocco("touchEnd");
+  await contesto.close();
+});
+
+test("menu: l'app trattiene la chiusura e il foglio torna su", async () => {
+  const { page, contesto } = await foglio();
+  await page.evaluate(() => m1.addEventListener("cancel", (e) => e.preventDefault()));
+  const riposo = await cima(page);
+  await (await dito(contesto, page, "#m1 .menu-t")).trascina([40, 320], { sosta: 200 });
+  await un_attimo(page, 600);
+  assert.deepEqual([(await stato(page)).aperto, await cima(page), await page.locator("#c-m1").getAttribute("aria-expanded")], [true, riposo, "true"]);
+  await contesto.close();
+});
+
+test("menu: la maniglia c'è solo sul foglio col gesto; afferrato mentre entra non salta", async () => {
+  const maniglia = (page) => page.locator("#m1").evaluate((m) => getComputedStyle(m, "::before").content !== "none");
+  for (const [opzioni, attesa] of [[tel(), true], [misure(600), true], [misure(1440), false], [tel({ javaScriptEnabled: false }), false]]) {
+    const { page, contesto } = await banco(opzioni, SEI);
+    if (opzioni.hasTouch) await page.locator("#c-m1").tap(); else await page.locator("#c-m1").click();
+    await un_attimo(page, 500);
+    assert.equal(await maniglia(page), attesa, JSON.stringify(opzioni));
+    await contesto.close();
+  }
+  const { page, contesto } = await banco(tel(), SEI);
+  await page.locator("#c-m1").tap();
+  await page.evaluate(() => m1.getAnimations().forEach((a) => { a.pause(); a.currentTime = 60; }));
+  const prima = await cima(page);
+  const d = await dito(contesto, page, "#m1 .menu-t");
+  await d.giu();
+  await d.muovi(11); // appena oltre la soglia
+  assert.ok(Math.abs(await cima(page) - prima) < 2, "preso dov'era");
+  await d.muovi(50);
+  assert.ok(Math.abs(await cima(page) - prima - 40) < 1);
+  await contesto.close();
+});
+
+test("un menu che scorre non ha maniglia e scorre col dito", async () => {
+  const lungo = tre("m1") + menu("m1", Array.from({ length: 20 }, (_, i) => v("Voce " + i)).join(""));
+  const { page, contesto } = await foglio(tel(), lungo);
+  assert.equal(await attributo(page), false);
+  await (await dito(contesto, page, "#m1 .menu-v >> nth=6")).trascina([-40, -120, -220]);
+  await un_attimo(page, 500);
+  assert.ok(await page.locator("#m1").evaluate((m) => m.scrollTop > 0), "scorre");
+  await page.locator("#m1").evaluate((m) => { m.scrollTop = 0; });
+  await (await dito(contesto, page, "#m1 .menu-v >> nth=1")).trascina([40, 300]);
+  await un_attimo(page, 500);
+  assert.equal((await stato(page)).aperto, true);
+  await contesto.close();
+});
+
+test("un avviso che fa scorrere il menu toglie il gesto, e l'ultima voce si raggiunge; dall'avviso non si trascina", async () => {
+  const voci = (n) => tre("m1") + menu("m1", Array.from({ length: n }, (_, i) => v("Voce " + i)).join(""));
+  // tredici voci stanno nello schermo; con l'avviso, che sopra non ci sta, no
+  let r = await foglio(tel(), voci(13));
+  assert.equal(await attributo(r.page), true, "senza avviso il gesto c'è");
+  await r.page.evaluate(() => avviso("Spostato. ".repeat(12), () => {}));
+  await un_attimo(r.page, 500);
+  assert.equal(await attributo(r.page), false);
+  await (await dito(r.contesto, r.page, "#m1 .menu-v >> nth=6")).trascina([-40, -150, -300, -450]);
+  await un_attimo(r.page, 500);
+  const [u, a] = [await r.page.locator("#m1 .menu-v").last().boundingBox(), await r.page.locator("#m1 > .toast").boundingBox()];
+  assert.ok(u.y + u.height <= a.y + 1, `l'ultima voce sta sopra l'avviso ${JSON.stringify([u, a])}`);
+  // ↶, o l'app che lo toglie: il menu non scorre più e il gesto torna
+  await r.page.locator("#m1 > .toast button").tap();
+  await un_attimo(r.page, 100);
+  assert.equal(await attributo(r.page), true, "tolto con ↶");
+  await r.page.evaluate(() => { window.tt = avviso("Spostato. ".repeat(12), () => {}); });
+  await un_attimo(r.page, 500);
+  assert.equal(await attributo(r.page), false);
+  await r.page.evaluate(() => tt.remove());
+  await un_attimo(r.page, 100);
+  assert.equal(await attributo(r.page), true, "tolto dall'app");
+  await r.contesto.close();
+  // il testo lungo di un avviso sopra un menu che si trascina scorre col dito
+  r = await foglio(tel(), voci(2));
+  await r.page.evaluate(() => avviso("parola ".repeat(400), () => {}));
+  await un_attimo(r.page, 600);
+  assert.equal(await attributo(r.page), true);
+  await (await dito(r.contesto, r.page, "#m1 > .toast > span")).trascina([-20, -60, -100]);
+  await r.page.waitForFunction(() => document.querySelector("#m1 > .toast > span").scrollTop > 0, null, { timeout: 2000 });
+  await r.contesto.close();
+  // l'avviso che sta sopra il foglio: il gesto resta al foglio, non all'avviso
+  r = await foglio();
+  await r.page.evaluate(() => avviso("Spostato", () => {}));
+  await un_attimo(r.page, 500);
+  const riposo = await cima(r.page);
+  await (await dito(r.contesto, r.page, "#m1 > .toast > span")).trascina([40, 320], { sosta: 200 });
+  await un_attimo(r.page, 500);
+  assert.deepEqual([(await stato(r.page)).aperto, await cima(r.page), await attributo(r.page)], [true, riposo, true]);
+  await r.contesto.close();
+});
+
+test("menu creato da window.menu: trascinato in giù se ne va (anche dove «overlay» non c'è)", async () => {
+  for (const safari of [false, true]) {
+    const { page, contesto, errori } = await banco(tel(), '<button type="button" class="btn" id="s">Apri</button>');
+    if (safari) await page.evaluate(() => { const s = CSS.supports.bind(CSS); CSS.supports = (p, v) => p === "overlay" ? false : s(p, v); });
+    await page.evaluate(() => { s.onclick = () => window.menu.apri(s, [{ testo: "Uno", azione: () => window.scatti.push("uno") }, { testo: "Due" }]); });
+    await page.locator("#s").tap();
+    await un_attimo(page, 550);
+    await (await dito(contesto, page, "dialog[data-creato] .menu-v >> nth=0")).trascina([40, 300], { sosta: 200 });
+    await page.locator("dialog[data-creato]").waitFor({ state: "detached" });
+    assert.deepEqual([await fuoco(page), await scatti(page), errori], ["s", [], []]);
+    await contesto.close();
+  }
+});
+
+test("menu: un tocco che trema sceglie la voce, e così il tocco dopo un dito veloce in su", async () => {
+  for (const prima of ["trema", "in su"]) {
+    const { page, contesto } = await foglio();
+    const b = await page.locator("#m1 .menu-v").nth(1).boundingBox();
+    const d = await dito(contesto, page, "#m1 .menu-v >> nth=1");
+    if (prima === "trema") {
+      await d.giu();
+      await d.muovi(3);
+      await d.su();
+    } else {
+      await d.trascina([-30, -70, -110, -150], { ms: 0 });
+      await un_attimo(page, 200);
+      await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+    }
+    await un_attimo(page, 400);
+    assert.deepEqual(await scatti(page), ["Rinomina"], prima);
+    await contesto.close();
+  }
+});
+
+// in Safari un «touchmove» annullato toglie il clic: Chromium non lo mostra, quindi si guarda l'evento
+test("menu e finestra: il movimento del dito si annulla solo oltre la soglia, e mai in un menu dentro il titolo", async () => {
+  const { page, contesto } = await foglio();
+  const annullati = (sel, da) => page.evaluate(([sel, da]) => {
+    const el = document.querySelector(da || sel), r = document.querySelector(sel).getBoundingClientRect(), x = r.left + 30, y = r.top + 20;
+    el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, isPrimary: true, pointerId: 7, pointerType: "touch", clientX: x, clientY: y }));
+    const esito = [2, 9, 14, -14].map((giu) => {
+      const tocco = new Touch({ identifier: 7, target: el, clientX: x, clientY: y + giu });
+      return !el.dispatchEvent(new TouchEvent("touchmove", { bubbles: true, cancelable: true, touches: [tocco] }));
+    });
+    el.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true, isPrimary: true, pointerId: 7, pointerType: "touch" }));
+    return esito;
+  }, [sel, da]);
+  assert.deepEqual(await annullati("#m1 .menu-v"), [false, false, true, true]);
+  await page.evaluate(() => {
+    m1.close();
+    document.body.insertAdjacentHTML("beforeend", '<dialog class="foglio" id="f9"><h2 class="sh-t">Titolo</h2><div class="sh-body">Testo</div></dialog>');
+    f9.showModal();
+    const dentro = document.createElement("dialog"); // il menu di un ⋯ scritto nel titolo
+    dentro.id = "f9m";
+    f9.querySelector(".sh-t").append(dentro);
+  });
+  await un_attimo(page, 500);
+  assert.deepEqual(await annullati("#f9 .sh-t"), [false, false, true, true]);
+  assert.deepEqual(await annullati("#f9 .sh-t", "#f9m"), [false, false, false, false]);
+  await contesto.close();
+});
+
+test("menu che scende per chiudersi (dove «overlay» non c'è): le voci non si premono più", async () => {
+  const { page, contesto } = await foglio();
+  await page.evaluate(() => { const s = CSS.supports.bind(CSS); CSS.supports = (p, v) => p === "overlay" ? false : s(p, v); });
+  await (await dito(contesto, page, "#m1 .menu-t")).trascina([30, 120], { orari: true });
+  // la discesa ferma a metà strada
+  assert.equal(await page.evaluate(() => m1.getAnimations().filter((a) => !a.transitionProperty).map((a) => { a.pause(); a.currentTime = 40; }).length), 1);
+  const b = await page.locator("#m1 .menu-v").first().boundingBox();
+  await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  await un_attimo(page, 100);
+  assert.deepEqual([await scatti(page), (await stato(page)).aperto], [[], true]);
+  await page.evaluate(() => m1.getAnimations().forEach((a) => a.play()));
+  await un_attimo(page, 500);
+  assert.equal((await stato(page)).aperto, false);
+  await contesto.close();
+});
+
+test("menu ingrandito con le dita: niente gesto, e il dito in giù non lo chiude", async () => {
+  const { page, contesto } = await foglio();
+  assert.equal(await page.locator("#m1").evaluate((m) => getComputedStyle(m).touchAction), "pinch-zoom");
+  const cdp = await contesto.newCDPSession(page);
+  await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 2 });
+  await page.waitForFunction(() => !m1.hasAttribute("data-tira"), null, { timeout: 2000 });
+  const tocco = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: y === undefined ? [] : [{ x: 100, y }] });
+  await tocco("touchStart", 500);
+  for (const y of [550, 650, 750]) await tocco("touchMove", y);
+  await tocco("touchEnd");
+  await un_attimo(page, 400);
+  assert.equal((await stato(page)).aperto, true);
+  await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+  await page.waitForFunction(() => m1.hasAttribute("data-tira"), null, { timeout: 2000 });
   await contesto.close();
 });

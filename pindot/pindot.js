@@ -898,6 +898,7 @@
       if (valori) d.style.setProperty("--finestra-" + n, valori[n] + "px");
       else d.style.removeProperty("--finestra-" + n);
     });
+    window.pindot.tirabile(d);
   }
   function segui() { document.querySelectorAll("dialog.foglio[open]").forEach(misura); }
   if (vista) {
@@ -922,6 +923,142 @@
       d.showModal();
     });
   });
+})();
+
+// ========== foglio dal basso: si chiude trascinandolo in giù ==========
+// La finestra dal titolo, il menu da tutta la sua superficie, dove c'è data-tira: lo mette e lo toglie solo tirabile(). Vale come Esc.
+// Sta prima del menu: il suo ascoltatore del clic deve arrivare prima.
+(function () {
+  "use strict";
+  // PARTE: quanto scende il dito prima che sia un trascinamento; STRAPPO in px/ms, contato sugli ultimi ULTIMI_MS
+  var PARTE = 10, STRAPPO = .5, ULTIMI_MS = 100, QUOTA = 1 / 3, CLIC_MS = 450;
+  var telefono = matchMedia("(max-width:519.98px)"), grosso = matchMedia("(pointer:coarse)"), ridotto = matchMedia("(prefers-reduced-motion:reduce)");
+  var tiro = null, uscita = null, trascinato = false;
+
+  function pulisci(d) {
+    if (!d.pindotMosso) return;
+    d.pindotMosso = false;
+    d.style.transform = d.style.transition = "";
+  }
+
+  // preventDefault sul movimento di un dito solo: senza, dopo uno strappo Chromium si mangia il tocco successivo.
+  // Con due dita no: ingrandiscono. E il testo lungo di un avviso dentro il menu continua a scorrere
+  // Entro PARTE nemmeno: in Safari un movimento annullato toglie il clic al dito che trema
+  function tieni(e) {
+    var t = e.touches[0];
+    if (!e.cancelable || e.touches.length !== 1 || e.target.closest(".toast") || e.target.closest("dialog") !== e.currentTarget.closest("dialog")) return;
+    if (!tiro || Math.hypot(t.clientX - tiro.x, t.clientY - tiro.y) > PARTE) e.preventDefault();
+  }
+
+  // una superficie che scorre resta al dito che la scorre, e a pagina ingrandita il dito la sposta
+  function tirabile(d) {
+    if ((!tiro || tiro.d !== d) && (!uscita || uscita.d !== d)) pulisci(d); // riaperta dopo un «movimento ridotto»: niente resti
+    var titolo = d.matches(".foglio") && d.querySelector(":scope>.sh-t,:scope>form>.sh-t"), menu = d.matches(".menu");
+    var vv = window.visualViewport, intera = !(vv && vv.scale > 1.01);
+    d.toggleAttribute("data-tira", intera && (menu ? d.matches("[data-modo=foglio][open]")
+      : !!titolo && d.matches(":modal") && d.getAttribute("role") !== "alertdialog" && telefono.matches && grosso.matches));
+    // si misura con la maniglia addosso: è anche lei a poter far scorrere il menu. La finestra intera scorre sugli schermi bassi
+    if (d.scrollHeight > d.clientHeight || titolo && titolo.scrollHeight > titolo.clientHeight) d.removeAttribute("data-tira");
+    var superficie = menu ? d : titolo;
+    if (superficie) superficie[d.hasAttribute("data-tira") ? "addEventListener" : "removeEventListener"]("touchmove", tieni, { passive: false });
+  }
+  window.pindot.tirabile = tirabile; // per la finestra, il menu e l'avviso
+
+  function ricalcola() { document.querySelectorAll("dialog.foglio[open],dialog.menu[open]").forEach(tirabile); }
+  window.addEventListener("resize", ricalcola);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", ricalcola); // l'ingrandimento con le dita
+
+  // il gesto cade: la finestra si è chiusa o è stata tolta intanto
+  function molla() {
+    if (tiro) pulisci(tiro.d);
+    tiro = null;
+  }
+
+  // come Esc: l'app può trattenerla
+  function chiudi(d) {
+    if (d.requestClose) return d.requestClose();
+    if (d.dispatchEvent(new Event("cancel", { cancelable: true }))) d.close();
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    // un secondo dito ingrandisce la pagina, anche senza pointercancel: il foglio torna su.
+    // Uno primo nuovo: il gesto di prima è rimasto senza fine
+    molla();
+    if (!e.isPrimary || !e.target.closest) return;
+    trascinato = false;
+    var d = e.target.closest("dialog");
+    if (!d || !d.matches(".foglio,.menu") || uscita && uscita.d === d) return;
+    tirabile(d); // il contenuto può essere cambiato a dialog aperto
+    if (e.pointerType === "mouse" || !d.hasAttribute("data-tira") || e.target.closest(".toast") || d.matches(".foglio") && !e.target.closest(".sh-t")) return;
+    var r = d.getBoundingClientRect(); // anche il velo ha per bersaglio il dialog
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    tiro = { d: d, id: e.pointerId, x: e.clientX, y: e.clientY, base: null, ora: 0, passi: [{ t: e.timeStamp, y: e.clientY }] };
+  }, true);
+
+  document.addEventListener("pointermove", function (e) {
+    var g = tiro;
+    if (!g || e.pointerId !== g.id) return;
+    if (!g.d.open || !g.d.isConnected) return molla();
+    g.passi.push({ t: e.timeStamp, y: e.clientY });
+    var giu = e.clientY - g.y;
+    if (g.base === null) {
+      if (giu <= PARTE || Math.abs(e.clientX - g.x) > giu) return; // un tocco, o un gesto di lato
+      // da dove il foglio è, anche mentre sta ancora entrando o tornando su: niente salti
+      // meno la soglia e basta: un primo passo lungo (uno strappo) non lascia il foglio indietro
+      g.base = new DOMMatrix(getComputedStyle(g.d).transform).m42 - PARTE;
+      g.d.style.transition = "none";
+      g.d.pindotMosso = true;
+    }
+    g.ora = Math.max(0, g.base + giu);
+    g.d.style.transform = "translateY(" + g.ora + "px)";
+  }, true);
+
+  function lascia(e) {
+    var g = tiro;
+    if (!g || e.pointerId !== g.id) return;
+    var d = g.d;
+    if (g.base === null || !d.open || !d.isConnected) return molla();
+    tiro = null;
+    trascinato = true;
+    setTimeout(function () { trascinato = false; }, CLIC_MS); // il clic, se arriva, arriva subito
+    var p = g.passi.filter(function (x) { return e.timeStamp - x.t < ULTIMI_MS; });
+    var v = p.length > 1 ? (p[p.length - 1].y - p[0].y) / (p[p.length - 1].t - p[0].t || 1) : 0;
+    // oltre la quota torna su solo chi la rimanda indietro: un tremolio al rilascio non conta
+    var chiude = e.type === "pointerup" && (v > STRAPPO || v > -STRAPPO && g.ora > d.offsetHeight * QUOTA);
+    function via() {
+      uscita = null;
+      d.offsetHeight; // la transizione riparte da dov'è il dito
+      d.style.transition = "";
+      if (chiude && d.open) chiudi(d);
+      if (d.open || !ridotto.matches) pulisci(d); // col movimento ridotto svanisce da dov'è
+    }
+    if (!chiude || ridotto.matches || CSS.supports("overlay", "auto")) return via();
+    // senza «overlay» (Safari, Firefox) chiusa sparirebbe di colpo: prima scende, poi si chiude
+    d.style.transform = "translateY(100%)";
+    uscita = { d: d, a: d.animate([{ transform: "translateY(" + g.ora + "px)" }, { transform: "translateY(100%)" }], {
+      duration: window.pindot.durata(d, "--durata-normale", 240), easing: getComputedStyle(d).getPropertyValue("--movimento-curva-foglio").trim() || "ease" }) };
+    uscita.a.onfinish = via;
+  }
+  document.addEventListener("pointerup", lascia, true);
+  document.addEventListener("pointercancel", lascia, true);
+
+  // chiusa da altri (Esc, Indietro, l'app) a metà del gesto o della discesa
+  document.addEventListener("close", function (e) {
+    if (tiro && tiro.d === e.target) molla();
+    if (!uscita || uscita.d !== e.target) return;
+    uscita.a.cancel();
+    pulisci(uscita.d);
+    uscita = null;
+  }, true);
+
+  // dopo un trascinamento il clic non è un tocco: non deve azionare la voce da cui si è partiti.
+  // E sul foglio che sta scendendo per chiudersi non si preme più niente
+  window.addEventListener("click", function (e) {
+    if (!(uscita && uscita.d.contains(e.target)) && !(trascinato && e.detail)) return;
+    trascinato = false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
 })();
 
 // ========== menu ==========
@@ -994,6 +1131,7 @@
     if (tocco && innerWidth > document.documentElement.clientWidth) document.documentElement.style.scrollbarGutter = "stable";
     if (tocco) m.showModal(); else m.showPopover();
     window.pindot.sepolte(m);
+    window.pindot.tirabile(m);
     m.pindotDa = da;
     aperto = { m: m, ancora: ancora, da: da, prima: prima };
     comandiDi(m).concat(da && da.matches && da.matches("[aria-haspopup]") ? da : []).forEach(function (c) { c.setAttribute("aria-expanded", "true"); });
@@ -1322,8 +1460,12 @@
       // sopra, l'avviso sta a --spazio-2 dal foglio: deve starci anche lo stacco
       if (f.offsetTop >= t.offsetHeight + parseFloat(getComputedStyle(t).getPropertyValue("--spazio-2"))) {
         f.style.removeProperty("--avviso-posto");
+        window.pindot.tirabile(f); // prima di misurare: la maniglia cambia l'altezza
         t.style.setProperty("--sotto", Math.max(sotto, innerHeight - f.offsetTop) + "px");
-      } else f.style.setProperty("--avviso-posto", parseFloat(getComputedStyle(t).bottom) + t.offsetHeight + "px");
+      } else {
+        f.style.setProperty("--avviso-posto", parseFloat(getComputedStyle(t).bottom) + t.offsetHeight + "px");
+        window.pindot.tirabile(f); // il menu può cominciare a scorrere
+      }
       return;
     }
     if (!piede || !piede.offsetHeight) return;
@@ -1353,6 +1495,7 @@
       if (prima && prima.isConnected) prima.focus({ preventScroll: true });
     }
     t.remove();
+    document.querySelectorAll("dialog.menu[open]").forEach(window.pindot.tirabile); // senza avviso il menu può smettere di scorrere
     if (t === attuale) { vita.cancel(); attuale = null; attese.forEach(clearTimeout); }
   }
 

@@ -211,7 +211,7 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Tendina in riga**: larga quanto la parola, senza fondo, la parola allineata alla colonna.
 - **Scheda a righe**: righe da 56px, testo a sinistra, cifre o miniature a destra, separatore `linea`.
 - **Schede affiancate**: colonne da almeno 272px, una sola sul telefono.
-- **Finestra**: al centro sopra i 520 px, dal basso sotto. Titolo, campi, ✕ Annulla e ✓ Salva come icone col nome; a parole i comandi con un significato proprio.
+- **Finestra**: al centro sopra i 520 px, dal basso sotto. Titolo, campi, ✕ Annulla e ✓ Salva come icone col nome; a parole i comandi con un significato proprio. Dal basso, col dito, si chiude trascinandola in giù, e lo dice una maniglia in cima (`spazio-8` × `spazio-1`, del colore del contorno dei controlli), anche sul menu a foglio. La maniglia c'è solo dove il gesto c'è: non sulle conferme, su una finestra, un titolo o un menu che scorre, a pagina ingrandita, senza script.
 - **Scelta a pillola**: due o tre voci su `velo`, la scelta in bianco con ombra leggera.
 - **Voci da accendere (chips), tendina scelta**: bianco con contorno inchiostro da 2px, mai pieno nero.
 - **Opzione**: riga su `velo` con il pallino nativo color inchiostro, titolo e una riga di spiegazione; la scelta è bianca col contorno inchiostro (in `compatta` fondo `tasto`, le altre senza fondo); spenta, solo il titolo al 55% e il motivo scritto resta pieno.
@@ -246,7 +246,7 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Don't** mettere il contorno dei controlli (#8c8a82) sul velo o sul tasto (2,95:1 e 2,85:1, ne servono 3), né `avviso` (#9a5b00) come testo sul tasto (4,47:1, ne servono 4,5).
 
 ## Movimento
-Curva `cubic-bezier(.23,1,.32,1)`; foglio dal basso `cubic-bezier(.32,.72,0,1)` in 400ms. Schermata nuova: dissolvenza con scala da 0,985 in 300ms. Pressione 160ms. Le righe di una scheda salgono una alla volta solo entrando nella schermata (30ms fra l'una e l'altra). Niente movimento su ciò che si ripete spesso. Con «movimento ridotto» restano solo le dissolvenze.
+Curva `cubic-bezier(.23,1,.32,1)`; foglio dal basso `cubic-bezier(.32,.72,0,1)` in 400ms. Schermata nuova: dissolvenza con scala da 0,985 in 300ms. Pressione 160ms. Le righe di una scheda salgono una alla volta solo entrando nella schermata (30ms fra l'una e l'altra). Queste due entrate, della schermata e delle righe, le fa l'app: la libreria non le fa. Sul telefono il foglio dal basso segue il dito che lo trascina in giù: rilasciato con uno strappo o oltre un terzo dell'altezza esce, se no torna su. Niente movimento su ciò che si ripete spesso. Con «movimento ridotto» restano solo le dissolvenze.
 
 Restare nella stessa schermata (filtro, Annulla, cambio mese) non è una schermata nuova: niente entrata, fuoco e scorrimento dove erano.
 

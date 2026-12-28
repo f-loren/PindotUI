@@ -810,6 +810,10 @@ html:has(.foglio:modal){overflow:hidden} /* la pagina sotto non scorre, nemmeno 
   .foglio::backdrop{transition-duration:var(--durata-normale)}
   .foglio[open]::backdrop{transition-duration:var(--durata-foglio)}
   .sh-t{padding:var(--spazio-5) var(--spazio-5) var(--spazio-3)}
+  /* si chiude trascinandola in giù dal titolo, e la maniglia lo dice, dentro il margine che il titolo ha già.
+     Solo con data-tira, che scrive pindot.js: senza script il gesto non c'è */
+  .foglio[data-tira]>.sh-t,.foglio[data-tira]>form>.sh-t{position:relative;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none}
+  .foglio[data-tira]>.sh-t::before,.foglio[data-tira]>form>.sh-t::before{content:"";position:absolute;inset:var(--spazio-2) 0 auto;margin:0 auto;width:var(--spazio-8);height:var(--spazio-1);border-radius:var(--pillola-angolo);background:var(--bordo-controllo)}
   .sh-body{padding:var(--spazio-1) var(--spazio-5) var(--spazio-4)}
   .sh-foot{padding:var(--spazio-3) var(--spazio-5) calc(var(--spazio-5) + env(safe-area-inset-bottom))} /* sotto la barra dei gesti */
   .sh-foot .btn{flex:1 1 auto}
@@ -829,6 +833,7 @@ html:has(.foglio:modal){overflow:hidden} /* la pagina sotto non scorre, nemmeno 
 }
 @media (forced-colors:active){
   .foglio{border:1px solid CanvasText}
+  .foglio[data-tira]>.sh-t::before,.foglio[data-tira]>form>.sh-t::before{background:CanvasText}
 }
 
 /* ========== menu ========== */
@@ -883,6 +888,10 @@ html:has(.foglio:modal){overflow:hidden} /* la pagina sotto non scorre, nemmeno 
 @starting-style{.menu[data-modo="foglio"][open]{transform:translateY(100%)}}
 .menu[data-modo="foglio"]:not([open]){pointer-events:none} /* mentre esce non si tocca */
 .menu[data-modo="foglio"] .menu-v{min-height:var(--riga-altezza)}
+/* si trascina in giù per chiudere, con la maniglia in alto: solo con data-tira (pindot.js), cioè quando il menu non scorre e la pagina non è ingrandita */
+.menu[data-modo="foglio"][data-tira]{padding-top:var(--spazio-2);touch-action:pinch-zoom}
+.menu[data-modo="foglio"][data-tira]::before{content:"";flex:none;align-self:center;width:var(--spazio-8);height:var(--spazio-1);margin-bottom:var(--spazio-2);border-radius:var(--pillola-angolo);background:var(--bordo-controllo)}
+.menu[data-modo="foglio"][data-tira]>.menu-t{-webkit-user-select:none;user-select:none}
 /* un avviso che sopra il foglio non ci sta (--avviso-posto, da pindot.js): spazio per scorrere oltre */
 .menu[data-modo="foglio"]:has(>.toast){--avviso-posto:0px;padding-bottom:calc(var(--spazio-4) + env(safe-area-inset-bottom) + var(--avviso-posto))}
 .menu[data-modo="foglio"]::backdrop{background:var(--velo-foglio);opacity:0;transition:opacity var(--durata-normale) ease,overlay var(--durata-normale) allow-discrete,display var(--durata-normale) allow-discrete}
@@ -910,6 +919,7 @@ html:has(.menu[data-modo="foglio"][open]){overflow:hidden} /* il dito sul velo n
 }
 @media (forced-colors:active){
   .menu,.riga-menu{border:1px solid CanvasText}
+  .menu[data-modo="foglio"][data-tira]::before{background:CanvasText}
   .menu-v[aria-current]:not([aria-current="false"]){border:2px solid CanvasText}
 }
 
@@ -1065,7 +1075,7 @@ html:has(.menu[data-modo="foglio"][open]){overflow:hidden} /* il dito sul velo n
 /* z-index: un interruttore o un pulsante spento di un'altra cella, scorrendo, le passa sotto */
 .tab :is(thead tr:first-child>*,tbody th,tfoot th):first-child:not([colspan]){position:sticky;z-index:var(--livello-fisso);left:calc(var(--tab-stretta) * -1);max-width:var(--tab-nome);
   background:linear-gradient(var(--superficie),var(--superficie)) 0 0/max(0px,100% - var(--tab-stretta)) 100% no-repeat} /* il fondo c'è solo quando sta ferma */
-/* il suo orlo. Dove il browser non sa quanto si è scorso (Firefox): una dissolvenza larga quanto il margine della cella accanto, che si vede solo su ciò che le passa sotto;
+/* il suo orlo. Dove il browser non sa quanto si è scorso (Firefox prima della 159): una dissolvenza larga quanto il margine della cella accanto, che si vede solo su ciò che le passa sotto;
    e l'ombra ferma di tab-w resta in vista accanto al titolo */
 .tab :is(thead tr:first-child>*,tbody th,tfoot th):first-child:not([colspan])::after{content:"";position:absolute;inset:0 auto 0 100%;width:max(0px,var(--tab-fra) - var(--tab-stretta));
   background:linear-gradient(90deg,var(--superficie),transparent);pointer-events:none}

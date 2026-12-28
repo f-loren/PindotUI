@@ -1,7 +1,7 @@
 // Finestra: apertura, forma, testo scritto, tocco fuori, fuoco, contenuto alto, tastiera del telefono.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { avvia, misure, apri, esamina, senzaConteggio } = require("./aiuto");
+const { avvia, misure, apri, dito, esamina, senzaConteggio } = require("./aiuto");
 const { chromium } = require(process.env.PW || "playwright");
 
 const PAGINA = "campionario/pezzi/finestra.html";
@@ -667,6 +667,356 @@ test("ampio: fino a 860 da 760 in su, coi margini di «largo»; sotto è come le
     await page.locator("#apri-f").click();
     await assesta(page);
     assert.equal(await page.locator("#f").evaluate((e) => e.offsetWidth), attesa, `${larghezza}`);
+    await contesto.close();
+  }
+});
+
+// ----- si chiude trascinandola in giù -----
+const CAMPI4 = campo("nome") + campo("due") + campo("tre") + campo("quattro");
+const TIRO = bottone("f") + foglio("f", CAMPI4) + bottone("c") + foglio("c", "<p>Non si recupera.</p>", { modulo: "", piede: annulla("c"), altro: 'role="alertdialog"' });
+// Safari e Firefox: niente «overlay», e chiusa la finestra sparisce di colpo
+const SENZA_OVERLAY = () => {
+  const s = CSS.supports.bind(CSS);
+  CSS.supports = (p, v) => p === "overlay" ? false : s(p, v);
+  addEventListener("DOMContentLoaded", () => { const st = document.createElement("style"); st.textContent = ".foglio:not([open]){transition:none!important}"; document.head.append(st); });
+};
+const maniglia = (page, sel = "#f .sh-t") => page.locator(sel).evaluate((e) => getComputedStyle(e, "::before").content !== "none");
+const tira = (page, id = "f") => page.locator(`#${id}`).evaluate((d) => d.hasAttribute("data-tira"));
+const stile = (page, id = "f") => page.locator(`#${id}`).evaluate((d) => d.getAttribute("style") || "");
+const cima = (page, id = "f") => page.locator(`#${id}`).evaluate((d) => d.getBoundingClientRect().top);
+
+// apre la finestra col dito, scrive, trascina dal bersaglio, aspetta che tutto si fermi
+async function tiro(passi, { id = "f", bersaglio = ".sh-t", html = TIRO, opzioni = misure(390), prima, preparo, ...come } = {}) {
+  const r = await banco(html, opzioni, { prima });
+  const { page, contesto } = r;
+  if (preparo) await page.evaluate(preparo);
+  await premi(page, `#apri-${id}`);
+  if (await page.locator("#nome").count() && id === "f") await page.locator("#nome").fill("scritto");
+  const d = await dito(contesto, page, `#${id} ${bersaglio}`);
+  await d.trascina(passi, come);
+  await assesta(page);
+  return r;
+}
+
+// [nome, passi, resta aperta, come]
+const GESTI = [
+  ["lento e lungo chiude", [40, 100, 180, 260, 320], false, { sosta: 200 }],
+  ["corto torna su", [20, 40, 60], true, { ms: 60, sosta: 200 }],
+  ["strappo chiude", [30, 100], false, { orari: true }],
+  ["strappo poi sosta torna su", [30, 100], true, { orari: true, sosta: 250 }],
+  ["in su non si muove", [-20, -80], true],
+  ["preso dal sistema torna su", [100, 300], true, { annulla: true }],
+  ["di lato non si muove", [[15, 60], [20, 200]], true],
+];
+for (const [nome, passi, resta, come] of GESTI) {
+  test(`trascinata dal titolo: ${nome}`, async () => {
+    const { page, contesto, errori } = await banco(TIRO, misure(390));
+    await premi(page, "#apri-f");
+    await page.locator("#nome").fill("scritto");
+    const riposo = await cima(page);
+    const d = await dito(contesto, page, "#f .sh-t");
+    if (Array.isArray(passi[0])) {
+      await d.giu();
+      for (const [y, x] of passi) await d.muovi(y, x);
+      assert.equal(await cima(page), riposo, "non si è mossa");
+      await d.su();
+    } else await d.trascina(passi, come);
+    await assesta(page);
+    assert.equal(await aperta(page), resta);
+    assert.equal(await valore(page, "nome"), "scritto", "il testo resta");
+    assert.equal(await stile(page), "", "nessuno stile del gesto rimasto");
+    if (resta) assert.equal(await cima(page), riposo);
+    else assert.equal((await fuoco(page)).id, "apri-f");
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  });
+}
+
+test("trascinata: segue il dito, e chiude come Esc; se l'app la trattiene torna su (anche senza requestClose e come in Safari)", async () => {
+  for (const [dove, prima] of [["Chromium"], ["senza overlay", SENZA_OVERLAY], ["senza requestClose", () => delete HTMLDialogElement.prototype.requestClose]]) {
+    for (const trattiene of [false, true]) {
+      const { page, contesto, errori } = await banco(TIRO, misure(390), { prima });
+      await page.evaluate((trattiene) => { window.annulli = 0; f.addEventListener("cancel", (e) => { annulli++; if (trattiene) e.preventDefault(); }); }, trattiene);
+      await premi(page, "#apri-f");
+      const riposo = await cima(page);
+      const d = await dito(contesto, page, "#f .sh-t");
+      await d.giu();
+      for (const y of [30, 200]) await d.muovi(y);
+      assert.equal(Math.round(await cima(page) - riposo), 190, `${dove}: sotto il dito, meno la soglia`);
+      await d.su();
+      await assesta(page);
+      // la discesa di Safari finisce, poi chiude o torna su: un altro giro
+      await assesta(page);
+      assert.deepEqual([await aperta(page), await page.evaluate(() => annulli), await stile(page), errori], [trattiene, 1, "", []], `${dove} ${trattiene}`);
+      if (trattiene) assert.equal(await cima(page), riposo, dove);
+      await contesto.close();
+    }
+  }
+});
+
+test("dove «overlay» non c'è, prima scende da dov'è il dito e poi si chiude", async () => {
+  const { page, contesto } = await banco(TIRO, misure(390), { prima: SENZA_OVERLAY });
+  await premi(page, "#apri-f");
+  const riposo = await cima(page);
+  const d = await dito(contesto, page, "#f .sh-t");
+  await d.trascina([30, 260], { sosta: 200 });
+  const [aperto, discesa] = await page.evaluate(() => [f.open, f.getAnimations().filter((a) => !a.transitionProperty).map((a) => [a.effect.getTiming().duration, a.effect.getTiming().easing, a.effect.getKeyframes()[0].transform])]);
+  assert.equal(aperto, true, "non ancora chiusa");
+  assert.deepEqual(discesa, [[240, "cubic-bezier(0.32, 0.72, 0, 1)", "translateY(250px)"]]);
+  assert.ok(await cima(page) >= riposo + 250, "non salta su");
+  await assesta(page);
+  assert.equal(await aperta(page), false);
+  await contesto.close();
+});
+
+test("«movimento ridotto»: segue il dito, svanisce da dov'è senza saltare su, e riaperta non ha resti", async () => {
+  const { page, contesto } = await banco(TIRO, misure(390, { reducedMotion: "reduce" }));
+  await premi(page, "#apri-f");
+  const riposo = await cima(page);
+  const d = await dito(contesto, page, "#f .sh-t");
+  await d.trascina([30, 260], { sosta: 200 });
+  assert.equal(Math.round(await cima(page) - riposo), 250, "mentre svanisce resta lì");
+  await assesta(page);
+  assert.match(await stile(page), /translateY\(250px\)/, "chiusa, lo stile resta fino alla riapertura");
+  assert.equal(await page.evaluate(() => f.open), false);
+  await assesta(page);
+  await premi(page, "#apri-f");
+  assert.deepEqual([await cima(page), await stile(page)], [riposo, ""]);
+  await contesto.close();
+});
+
+test("conferma, corpo e titolo che scorre non si trascinano", async () => {
+  const lungo = () => { document.getElementById("f-t").textContent = "Titolo molto lungo ".repeat(60); };
+  for (const [nome, passi, come] of [
+    ["conferma", [60, 200], { id: "c" }],
+    ["dal corpo", [60, 300], { bersaglio: ".sh-body" }],
+    ["titolo che scorre, in giù", [60, 300], { preparo: lungo }],
+  ]) {
+    const { page, contesto, errori } = await tiro(passi, come);
+    assert.deepEqual([await aperta(page, come.id), await stile(page, come.id), errori], [true, "", []], nome);
+    await contesto.close();
+  }
+  // il dito in su su un titolo che scorre lo legge
+  const { page, contesto } = await tiro([-30, -60, -90, -120], { preparo: lungo });
+  assert.ok(await aperta(page));
+  assert.ok(await page.locator("#f .sh-t").evaluate((t) => t.scrollTop > 0), "il titolo è scorso");
+  assert.equal(await tira(page), false);
+  await contesto.close();
+});
+
+test("la maniglia c'è solo dove il gesto c'è, non alza la finestra, e il contenuto cambiato si corregge al tocco", async () => {
+  for (const [dove, opzioni, attesa] of [
+    ["telefono", misure(390), true],
+    ["finestra stretta col mouse", { viewport: { width: 390, height: 844 } }, false],
+    ["al centro col dito", misure(600), false],
+    ["computer", misure(900), false],
+    ["senza script", misure(390, { javaScriptEnabled: false }), false],
+  ]) {
+    const { page, contesto } = await banco(TIRO, opzioni);
+    for (const [id, c] of [["f", attesa], ["c", false]]) {
+      if (opzioni.javaScriptEnabled === false) await page.locator(`#apri-${id}`).tap();
+      else await premi(page, `#apri-${id}`);
+      await page.waitForTimeout(500);
+      assert.equal(await maniglia(page, `#${id} .sh-t`), c, `${dove} ${id}`);
+      if (c) {
+        const alta = () => page.locator(`#${id}`).evaluate((d) => [d.offsetHeight, d.querySelector(".sh-t").offsetHeight]);
+        const con = await alta();
+        await page.locator(`#${id}`).evaluate((d) => d.removeAttribute("data-tira"));
+        assert.deepEqual(await alta(), con, "la stessa altezza senza maniglia");
+      }
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(400);
+    }
+    await contesto.close();
+  }
+  // coi colori forzati un fondo dell'autore sparisce: la maniglia prende quello del testo, con e senza modulo
+  for (const id of ["f", "c"]) {
+    const html = TIRO.replace(/ role="alertdialog"/, ""); // «c» non ha il modulo
+    const forzati = await banco(html, misure(390, { forcedColors: "active" }));
+    await premi(forzati.page, `#apri-${id}`);
+    assert.deepEqual(await forzati.page.locator(`#${id} .sh-t`).evaluate((t) => [getComputedStyle(t, "::before").backgroundColor]), [await forzati.page.locator(`#${id} .sh-t`).evaluate((t) => getComputedStyle(t).color)], id);
+    await forzati.contesto.close();
+  }
+  // ruotato o allargato a finestra aperta, la maniglia va e viene
+  const { page, contesto } = await banco(TIRO, misure(390));
+  await premi(page, "#apri-f");
+  for (const [w, c] of [[700, false], [390, true]]) {
+    await page.setViewportSize({ width: w, height: 844 });
+    await page.waitForFunction((c) => f.hasAttribute("data-tira") === c, c, { timeout: 2000 });
+  }
+  // l'app allunga il titolo a finestra aperta: al primo tocco il gesto non c'è più
+  await assesta(page);
+  await page.evaluate(() => { document.getElementById("f-t").textContent = "Titolo molto lungo ".repeat(60); });
+  const d = await dito(contesto, page, "#f .sh-t");
+  await d.trascina([60, 300]);
+  await assesta(page);
+  assert.deepEqual([await aperta(page), await tira(page)], [true, false]);
+  await (await dito(contesto, page, "#f .sh-t")).trascina([-30, -60, -90]);
+  await page.waitForFunction(() => document.getElementById("f-t").scrollTop > 0, null, { timeout: 2000 });
+  await contesto.close();
+});
+
+test("il gesto non si mangia i tocchi: un pulsante nel titolo scatta; dopo un trascinamento il clic non passa", async () => {
+  const html = bottone("f") + foglio("f", CAMPI4).replace("Titolo f</h2>", 'Titolo f <button type="button" class="btn" id="nel">Aiuto</button></h2>');
+  const { page, contesto } = await banco(html, misure(390));
+  await page.evaluate(() => { window.premuti = 0; nel.addEventListener("click", () => premuti++); });
+  await premi(page, "#apri-f");
+  await page.locator("#nel").tap();
+  assert.equal(await page.evaluate(() => premuti), 1);
+  // fino a circa 15 px il browser manda il clic anche se intanto la finestra è stata trascinata
+  await (await dito(contesto, page, "#nel")).trascina([14, 12], { sosta: 200 });
+  assert.equal(await page.evaluate(() => premuti), 1, "il trascinamento non preme");
+  await assesta(page);
+  await page.locator("#nel").tap();
+  assert.equal(await page.evaluate(() => premuti), 2, "il tocco dopo sì");
+  await assesta(page);
+  assert.ok(await aperta(page));
+  await contesto.close();
+});
+
+test("afferrata mentre sta ancora entrando parte da dov'è, senza salti", async () => {
+  const { page, contesto } = await banco(TIRO, misure(390));
+  await page.locator("#apri-f").tap();
+  // l'entrata ferma a un terzo della sua durata
+  await page.evaluate(() => f.getAnimations().forEach((a) => { a.pause(); a.currentTime = 60; }));
+  const prima = await cima(page);
+  const d = await dito(contesto, page, "#f .sh-t");
+  await d.giu();
+  assert.equal(await cima(page), prima, "il solo tocco non la sposta");
+  await d.muovi(11); // appena oltre la soglia
+  assert.ok(Math.abs(await cima(page) - prima) < 2, `presa dov'era: ${await cima(page)} e ${prima}`);
+  await d.muovi(50);
+  assert.ok(Math.abs(await cima(page) - prima - 40) < 1, "poi segue il dito");
+  await contesto.close();
+});
+
+test("chiusa o tolta da altri a metà del gesto: nessun errore, nessuno stile, riaperta è al suo posto", async () => {
+  for (const [nome, via, prima] of [
+    ["Esc", (page) => page.keyboard.press("Escape")],
+    ["l'app", (page) => page.evaluate(() => f.close())],
+    ["Esc durante la discesa di Safari", null, SENZA_OVERLAY],
+    ["tolta", (page) => page.evaluate(() => { window.tolta = f; f.remove(); })],
+  ]) {
+    const { page, contesto, errori } = await banco(TIRO, misure(390), { prima });
+    await page.evaluate(() => { window.chiusure = 0; f.addEventListener("close", () => chiusure++); });
+    await premi(page, "#apri-f");
+    const riposo = await cima(page);
+    const d = await dito(contesto, page, "#f .sh-t");
+    await d.giu();
+    for (const y of [30, 200]) await d.muovi(y);
+    if (via) {
+      await via(page);
+      await page.waitForTimeout(100);
+      await d.muovi(220);
+      await d.su();
+    } else {
+      await d.su();
+      await page.keyboard.press("Escape");
+    }
+    await assesta(page);
+    assert.deepEqual(errori, [], nome);
+    if (nome === "tolta") assert.equal(await page.evaluate(() => tolta.getAttribute("style") || ""), "", nome);
+    else {
+      assert.deepEqual([await aperta(page), await stile(page), await page.evaluate(() => chiusure)], [false, "", 1], nome);
+      await premi(page, "#apri-f");
+      assert.deepEqual([await cima(page), await stile(page)], [riposo, ""], nome);
+    }
+    await contesto.close();
+  }
+});
+
+test("chiusa e riaperta dall'app a metà del gesto o della discesa: resta aperta e al suo posto", async () => {
+  for (const [nome, lasciata, prima] of [["col dito ancora giù", false], ["durante la discesa di Safari", true, SENZA_OVERLAY]]) {
+    const { page, contesto, errori } = await banco(TIRO, misure(390), { prima });
+    await premi(page, "#apri-f");
+    const riposo = await cima(page);
+    const d = await dito(contesto, page, "#f .sh-t");
+    await d.giu();
+    for (const y of [30, 200]) await d.muovi(y);
+    if (lasciata) await d.su();
+    await page.evaluate(() => { f.close(); f.showModal(); });
+    await page.waitForTimeout(100);
+    if (!lasciata) { await d.muovi(220); await d.su(); }
+    await assesta(page);
+    await assesta(page);
+    assert.deepEqual([await aperta(page), await cima(page), await stile(page), errori], [true, riposo, "", []], nome);
+    await contesto.close();
+  }
+});
+
+test("dopo uno strappo il tocco successivo vale; un tocco che trema resta un tocco", async () => {
+  const html = bottone("f") + foglio("f", CAMPI4).replace("Titolo f</h2>", 'Titolo f <button type="button" class="btn" id="nel">Aiuto</button></h2>');
+  const { page, contesto } = await banco(html, misure(390));
+  await page.evaluate(() => { window.premuti = 0; nel.addEventListener("click", () => premuti++); });
+  await premi(page, "#apri-f");
+  const d = await dito(contesto, page, "#nel");
+  await d.giu();
+  await d.muovi(3);
+  await d.su();
+  assert.equal(await page.evaluate(() => premuti), 1, "col tremolio");
+  const b = await riquadro(page, "#apri-f");
+  await (await dito(contesto, page, "#f .sh-t")).trascina([30, 200], { ms: 0 });
+  await assesta(page);
+  assert.equal(await aperta(page), false);
+  await page.touchscreen.tap(b.x + b.w / 2, b.y + b.h / 2);
+  await assesta(page);
+  assert.equal(await aperta(page), true, "il primo tocco riapre");
+  await contesto.close();
+});
+
+test("oltre un terzo, un tremolio al rilascio non la rimanda su; uno strappo in su sì", async () => {
+  for (const [nome, indietro, resta] of [["tremolio", [321, 320, 319], false], ["rimandata su", [300, 270, 240], true]]) {
+    const { page, contesto } = await banco(TIRO, misure(390));
+    await premi(page, "#apri-f");
+    assert.ok(indietro.at(-1) - 10 > await page.evaluate(() => f.offsetHeight / 3), "si lascia ancora oltre un terzo");
+    const d = await dito(contesto, page, "#f .sh-t");
+    // giù e fermo lì (la velocità di prima non conta più), poi indietro e via subito, un passo ogni 30 ms
+    await d.trascina([40, ...Array(8).fill(320), ...indietro], { orari: true });
+    await assesta(page);
+    assert.equal(await aperta(page), resta, nome);
+    await contesto.close();
+  }
+});
+
+test("se scorre la finestra intera (schermo basso) niente gesto: il dito la scorre", async () => {
+  const piede = annulla("f") + '<button type="button" class="btn">Salva e aggiungi un altro</button><button type="submit" class="btn pri">Salva movimento</button>';
+  const { page, contesto } = await banco(bottone("f") + foglio("f", CAMPI4, { piede }).replace("Titolo f</h2>", "Modifica il movimento di cassa del gruppo</h2>"),
+    misure(360, { viewport: { width: 360, height: 300 } }));
+  await premi(page, "#apri-f");
+  assert.ok(await page.evaluate(() => f.scrollHeight > f.clientHeight), "scorre tutta");
+  assert.equal(await tira(page), false);
+  await (await dito(contesto, page, "#f .sh-t")).trascina([-20, -40, -60]);
+  await page.waitForFunction(() => f.scrollTop > 0, null, { timeout: 2000 });
+  await (await dito(contesto, page, "#f .sh-t")).trascina([60, 200]);
+  await assesta(page);
+  assert.equal(await aperta(page), true);
+  await contesto.close();
+});
+
+test("due dita ingrandiscono anche dal titolo e il foglio torna su; a pagina ingrandita il gesto non c'è", async () => {
+  for (const trascinata of [false, true]) {
+    const { page, contesto, errori } = await banco(TIRO, misure(390));
+    await premi(page, "#apri-f");
+    assert.equal(await page.locator("#f .sh-t").evaluate((t) => getComputedStyle(t).touchAction), "pinch-zoom");
+    const riposo = await cima(page), b = await riquadro(page, "#f .sh-t"), cdp = await contesto.newCDPSession(page);
+    let y = b.y + b.h / 2;
+    const tocco = (type, ...x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: x.map((x, id) => ({ x, y, id })) });
+    const disegno = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+    if (trascinata) {
+      await tocco("touchStart", 120);
+      for (const giu of [30, 50]) { y += giu; await tocco("touchMove", 120); }
+      await disegno();
+      assert.ok(await cima(page) > riposo, "intanto segue il dito");
+    }
+    await tocco("touchStart", 120, 250);
+    for (let k = 1; k <= 8; k++) { await tocco("touchMove", 120 - k * 12, 250 + k * 12); await disegno(); }
+    await tocco("touchEnd");
+    await assesta(page);
+    assert.ok(await page.evaluate(() => visualViewport.scale > 1.01), "ingrandita");
+    assert.deepEqual([await aperta(page), await cima(page), await stile(page), errori], [true, riposo, "", []], `${trascinata}`);
+    await page.waitForFunction(() => !f.hasAttribute("data-tira"), null, { timeout: 2000 });
+    await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+    await page.waitForFunction(() => f.hasAttribute("data-tira"), null, { timeout: 2000 });
     await contesto.close();
   }
 });
