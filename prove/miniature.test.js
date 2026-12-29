@@ -349,6 +349,7 @@ test("il passaggio del mouse si vince con una classe sola dell'app", async () =>
   await contesto.close();
 });
 
+const FILO = "rgb(222, 218, 208) 0px 0px 0px 1px"; // --linea, senza sfocatura
 // orizzontale, verticale, quadrata, panoramica, altissima, piccola, senza foto
 const MISTE = [[1500, 1000], [1000, 1500], [800, 800], [2000, 500], [500, 2000], [70, 90]];
 const segni = `<span class="pill">Usata</span><span class="miniatura-n">2×</span>`;
@@ -388,7 +389,7 @@ test("libere: proporzioni vere dentro il lato, centrate, e i segni stanno sulla 
       if (i < 3) assert.ok(Math.abs(v.f.w / v.f.h - MISTE[i][0] / MISTE[i][1]) < .02 && Math.abs(Math.max(v.f.w, v.f.h) - r.lato) < 1, `${nome}: proporzioni`);
       if (i < 5) assert.ok(v.f.w >= 67.5 && v.f.h >= 51.5, `${nome}: troppo sottile per i segni`);
       if (i === 5) assert.ok(v.f.w <= 70.5 && v.f.h <= 90.5, `${nome}: ingrandita`);
-      if (i < 6) assert.deepEqual([v.fondo, v.ombra !== "none"], ["rgba(0, 0, 0, 0)", true], nome);
+      if (i < 6) assert.deepEqual([v.fondo, v.ombra], ["rgba(0, 0, 0, 0)", FILO], `${nome}: un filo, senza sfocatura`);
       if (i === 6) assert.ok(Math.abs(v.f.w - r.lato) < 1 && Math.abs(v.f.h - r.lato) < 1 && v.fondo !== "rgba(0, 0, 0, 0)", `${nome}: la vuota resta un riquadro`);
     });
     assert.deepEqual(errori, []);
@@ -440,7 +441,7 @@ test("miniatura-c: il secondo comando sta sulla foto in alto a destra, non copre
       assert.ok(Math.abs(v.f.r - v.az.r - 4) < 1 && Math.abs(v.az.y - v.f.y - 4) < 1, `${n}: in alto a destra`);
       if (w < 760) assert.ok(v.az.r - v.az.x >= 43.9 && v.az.b - v.az.y >= 43.9, `${n}: bersaglio`);
       assert.ok(v.t.y >= v.f.b - .5 && v.t.x >= v.c.x - .5 && v.t.r <= v.c.r + .5, `${n}: didascalia`);
-      assert.ok(v.fondo === "rgb(255, 255, 255)" && v.ombra !== "none", `${n}: fondo pieno`);
+      assert.deepEqual([v.fondo, v.ombra], ["rgb(255, 255, 255)", FILO], `${n}: fondo pieno e filo`);
     });
     const esame = await page.evaluate(esamina, w < 760);
     assert.deepEqual([esame.piccoli, esame.largo, errori], [[], w, []], nome);
@@ -490,4 +491,74 @@ test("a 75 px il conto da solo si legge intero, sta sulla foto e non tocca la sp
     assert.deepEqual(guasti, [], `${w}${hash}`);
     await contesto.close();
   }
+});
+
+// due gruppi da 6 e 3 foto; il secondo titolo è una parola lunghissima, il terzo gruppo non ha foto
+const voceG = (i) => `<button type="button" class="miniatura" id="b${i}" aria-pressed="false">${foto(300, 200)}</button>`;
+const gruppo = (id, titolo, voci) => `<div class="miniature-gruppo" id="${id}"><h3 class="scheda-t">${titolo}</h3>${voci.map(voceG).join("")}</div>`;
+const gruppi = (classe, stile = "") => `<div class="miniature ${classe}" data-scelta id="g" style="${stile}">${gruppo("g1", "Sabato", [0, 1, 2, 3, 4, 5])}${gruppo("g2", "Precipitevolissimevolmente".repeat(4), [6, 7, 8])}${gruppo("g3", "Vuoto", [])}</div>`;
+
+test("a gruppi: il titolo è alto quanto il testo, le colonne sono quelle della griglia, niente esce", async () => {
+  for (const w of [320, 1440]) {
+    for (const classe of ["", "piena", "libere"]) {
+      const { page, contesto, errori } = await apri(amb.browser, amb.url(PAGINA), misure(w));
+      await monta(page, gruppi(classe));
+      await caricate(page);
+      const r = await page.evaluate(() => {
+        const g = document.getElementById("g"), q = g.getBoundingClientRect(), s = getComputedStyle(g);
+        const colonne = s.gridTemplateColumns.split(" ").map(parseFloat), buco = parseFloat(s.columnGap);
+        const rett = (e) => { const b = e.getBoundingClientRect(); return { x: b.x, w: b.width, h: b.height }; };
+        return { largo: document.documentElement.scrollWidth, sporge: g.scrollWidth - g.clientWidth, x: q.x, w: q.width,
+          centri: colonne.map((c, i) => q.x + i * (c + buco) + c / 2), lato: Math.min(160, innerWidth * .34),
+          titoli: [...g.querySelectorAll("h3")].map((h) => ({ ...rett(h), riga: parseFloat(getComputedStyle(h).lineHeight) })),
+          voci: [...g.querySelectorAll(".miniatura")].map(rett), sotto: q.bottom - document.getElementById("g3").getBoundingClientRect().bottom };
+      });
+      const nome = `${w} ${classe}`;
+      assert.deepEqual([r.largo, r.sporge, errori], [w, 0, []], nome);
+      r.titoli.forEach((t, i) => assert.ok(Math.abs(t.x - r.x) < 1 && Math.abs(t.w - r.w) < 1 && (i === 1 || Math.abs(t.h - t.riga) < 1), `${nome}: titolo ${i} ${JSON.stringify(t)}`));
+      assert.ok(Math.abs(r.sotto) < 1, `${nome}: sotto il gruppo senza foto restano ${r.sotto} px`);
+      r.voci.forEach((v, i) => {
+        const colonna = (i < 6 ? i : i - 6) % r.centri.length;
+        assert.ok(Math.abs(v.x + v.w / 2 - r.centri[colonna]) < 1, `${nome}: foto ${i} fuori colonna`);
+      });
+      await contesto.close();
+    }
+  }
+});
+
+test("a gruppi: ⇧clic, ⌘A e freccia giù passano da un gruppo all'altro; in libere le righe del gruppo tengono il lato", async () => {
+  const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(1440));
+  await page.route("**/mai-*", () => {});
+  // quattro colonne: b0 b1 b2 b3 / b4 b5, poi b6 b7 b8
+  await monta(page, `<div style="width:460px">${gruppi("libere", "--mini-lato:100px")}</div>`);
+  await caricate(page);
+  await page.locator("#b4").click();
+  await page.locator("#b7").click({ modifiers: ["Shift"] });
+  assert.equal(await scelte(page), "b4 b5 b6 b7");
+  await page.keyboard.press("Control+a");
+  assert.equal(await scelte(page), "b0 b1 b2 b3 b4 b5 b6 b7 b8");
+  await page.locator("#b5").focus();
+  for (const [tasto, qui] of [["ArrowDown", "b7"], ["ArrowUp", "b5"], ["ArrowRight", "b6"], ["ArrowLeft", "b5"]]) {
+    await page.keyboard.press(tasto);
+    assert.equal(await fuoco(page), qui, tasto);
+  }
+  const alta = await page.evaluate(() => { b6.firstElementChild.src = "mai-1.jpg"; b7.firstElementChild.src = "mai-2.jpg"; b8.firstElementChild.src = "mai-3.jpg";
+    g2.querySelectorAll("img").forEach((i) => { i.removeAttribute("width"); i.removeAttribute("height"); }); return b6.parentElement.offsetHeight - g2.querySelector("h3").offsetHeight; });
+  assert.ok(alta >= 100, `foto non arrivate: ${alta}`);
+  await contesto.close();
+});
+
+test("a gruppi: il titolo sta più vicino alle sue foto che al gruppo prima, anche in card pieno e dopo un gruppo nascosto", async () => {
+  const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(1440));
+  for (const scheda of ["card", "card pieno"]) for (const classe of ["", "libere"]) {
+    await monta(page, `<div class="${scheda}">${gruppi(classe, "--mini-lato:100px")}</div>`);
+    const r = await page.evaluate(() => {
+      const y = (e) => e.getBoundingClientRect(), g = (id) => y(document.getElementById(id));
+      const sopra = g("g2").y - g("g1").bottom, t = document.querySelector("#g2>h3"), sotto = parseFloat(getComputedStyle(t).marginBottom) + parseFloat(getComputedStyle(t.parentElement).rowGap);
+      document.getElementById("g1").hidden = true;
+      return { sopra, sotto, cima: g("g2").y - g("g").y };
+    });
+    assert.deepEqual(r, { sopra: 32, sotto: 16, cima: 0 }, `${scheda} ${classe}`);
+  }
+  await contesto.close();
 });

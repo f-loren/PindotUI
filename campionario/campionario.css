@@ -29,6 +29,11 @@ html{overscroll-behavior-y:auto}
 .cam-due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--larghezza-scheda)),1fr));gap:0 var(--spazio-5);align-items:start}
 .cam-esempio{margin-top:var(--spazio-1);padding:var(--spazio-3) var(--spazio-4);border-radius:var(--campo-angolo);background:var(--velo)}
 
+/* la pillola di vetro appoggiata su una foto: la posizione è del campionario */
+.cam-sopra{position:relative;max-width:var(--larghezza-modulo);margin-top:var(--spazio-3)}
+.cam-sopra>img{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:var(--scheda-angolo)}
+.cam-sopra>.comandi{position:absolute;left:var(--spazio-3);bottom:var(--spazio-3);max-width:calc(100% - var(--spazio-6))}
+
 /* comandi: bersagli da 44 px */
 .cam-azione{display:inline-flex;align-items:center;min-height:var(--tocco-minimo)}
 .cam-fila.cam-misure{column-gap:var(--spazio-6);row-gap:0} /* più che fra casella e parola: ogni casella resta con la sua */

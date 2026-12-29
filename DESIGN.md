@@ -206,7 +206,7 @@ Tre livelli, sempre ombre morbide con spostamento verso il basso.
 - **Finestra** (`--ombra-foglio`): sopra un velo nero al 18%.
 Con «trasparenza ridotta» le pillole diventano bianche piene.
 
-**Vetro**, facoltativo, solo dove sotto passano foto: barra, pannello e riepilogo al 76% di bianco (gruppo `vetro`), sfocatura 24px e saturazione 1,5, orlo chiaro all'interno e `--ombra-vetro`. Dentro, contorni e corsie dei controlli sono inchiostro al 58%, le tinte opache, gli errori su `superficie`. Mai vetro sopra vetro.
+**Vetro**, facoltativo, solo dove sotto passano foto: barra, pannello, riepilogo e pillola di comandi al 76% di bianco (gruppo `vetro`), sfocatura 24px e saturazione 1,5, orlo chiaro all'interno e `--ombra-vetro`. Dentro, contorni e corsie dei controlli sono inchiostro al 58%, le tinte opache, gli errori su `superficie`, il verde e l'arancio dello slider a fasce al 70% (col resto inchiostro). Mai vetro sopra vetro.
 
 ## Shapes
 Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 26px, comandi e scelte a pillola. Un oggetto dentro un altro ha l'angolo più piccolo del contenitore.
@@ -227,7 +227,7 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Messaggio fisso**: i comandi accanto al testo stanno al centro in verticale.
 - **Tabella di cifre**: senza intestazione, nessun filo sopra la prima riga.
 - **Pannello**: colonna di lavoro di lato, alta quanto il contenuto o, a richiesta, quanto lo schermo. Può galleggiare sopra il contenuto, a destra o a sinistra; al telefono in basso, al più quattro decimi dello schermo.
-- **Miniature senza riquadro**: nelle proporzioni della foto, col lato lungo uguale per tutte, centrate, con l'ombra bassa e nessun fondo. I segni stanno sulla foto. Un secondo comando (la lente) sta in alto a destra, in un tondo bianco pieno.
+- **Miniature senza riquadro**: nelle proporzioni della foto, col lato lungo uguale per tutte, centrate, con un filo attorno (non un'ombra: con tante foto lo scorrimento rallenta) e nessun fondo. I segni stanno sulla foto. Un secondo comando (la lente) sta in alto a destra, in un tondo bianco pieno.
 - **Riquadro a comparsa**: si apre da un pulsante, accanto, galleggiante come il menu ma con campi e testo; non ferma la pagina.
 - **Linguette**: voci larghe quanto la parola su `velo`, l'aperta in bianco; vanno a capo.
 - **Sezione che si apre**: una riga con la freccia, da sola o dentro una scheda; dentro un pannello è piana, un filo senza superficie.
@@ -241,6 +241,8 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Somme e voti**: segmenti (una striscia da `pallino`, con la legenda), barre (nome, cifra, sotto la barra) e valori affiancati con il confronto scritto. Con tre parti si usano forme diverse (pieno, righe o scuro, vuoto), non solo tinte. Accanto a una percentuale la barra è lunga quella; senza, si misura sulla voce più alta. Il numero è sempre scritto: la figura non lo sostituisce.
 - **Stato in una riga**: l'etichetta accanto all'importo; sul telefono sotto il nome.
 - **Slider**: per regolazioni. Corsia da `barra` nel grigio dell'interruttore spento (3:1 sul bianco e sul velo), parte percorsa inchiostro, pomello bianco da `casella` col contorno dello stesso grigio; accanto, il campo col numero esatto e l'unità.
+- **Slider a fasce**: dove lo stato del valore conta. Corsia da `pallino` in tre tratti, verde e arancio pieni e `errore` (non il rosa, che dice «mancante»), o l'inverso, con uno stacco da 2 px; niente parte percorsa. Lo stato è sempre scritto accanto.
+- **Pillola di comandi**: comandi di vetro appoggiati su una foto, in riga, larga quanto il contenuto e a capo; angolo, spazi e pulsanti come il gruppo dei comandi nella barra.
 
 ## Do's and Don'ts
 ### Do:

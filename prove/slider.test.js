@@ -572,3 +572,140 @@ test("meno e più in riga: il campo scende sotto a destra quando la corsia non c
     await contesto.close();
   }
 });
+
+// ---------- fasce di stato ----------
+const COLORI = { verde: [71, 147, 90], arancio: [180, 108, 54], rosso: [179, 38, 30], bianco: [255, 255, 255] };
+const fasce = (id, uno, due, { cls = "", val = 0, altro = "" } = {}) =>
+  `<input type="range" class="slider fasce ${cls}" id="${id}" min="0" max="100" value="${val}" style="--fascia-1:${uno}${due === "" ? "" : `;--fascia-2:${due}`}" aria-label="${id}" ${altro}>`;
+const scatola = (h, largo = 300) => `<div style="width:${largo}px;padding:16px;background:#fff">${h}</div>`;
+
+// i pixel di una riga dello slider (a dy px dal centro), a 2x; x è in px CSS dal bordo sinistro
+async function pixel(page, sel, dy = 0) {
+  const foto = (await page.locator(sel).screenshot()).toString("base64");
+  return page.evaluate(async ([dati, dy]) => {
+    const img = await createImageBitmap(await (await fetch("data:image/png;base64," + dati)).blob());
+    const c = new OffscreenCanvas(img.width, img.height).getContext("2d");
+    c.drawImage(img, 0, 0);
+    const d = c.getImageData(0, Math.floor(img.height / 2) + dy * 2, img.width, 1).data;
+    return Array.from({ length: img.width }, (_, i) => [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+  }, [foto, dy]);
+}
+const chi = (p, scarto = 12) => Object.keys(COLORI).find((n) => COLORI[n].every((v, i) => Math.abs(v - p[i]) <= scarto)) || "misto";
+// i tratti di colore pieno da sinistra, col loro inizio e fine in px CSS; il mezzo pixel sfumato non conta
+function tratti(riga) {
+  const out = [];
+  riga.forEach((p, i) => {
+    const n = chi(p);
+    if (n === "misto") return;
+    const u = out[out.length - 1];
+    if (u && u.n === n) u.a = (i + 1) / 2; else out.push({ n, da: i / 2, a: (i + 1) / 2 });
+  });
+  return out;
+}
+const nomi = (t) => t.map((x) => x.n).join(" ");
+const centroStacchi = (t) => t.filter((x, i) => x.n === "bianco" && i && i < t.length - 1).map((x) => (x.da + x.a) / 2);
+// il centro del pomello visto: il suo contorno, sopra la corsia
+async function centroPomello(page, sel) {
+  const scuri = (await pixel(page, sel, -7)).map((p, i) => [p[0], i]).filter(([v]) => v < 200).map(([, i]) => i);
+  return (scuri[0] + scuri[scuri.length - 1] + 1) / 4;
+}
+const metti = (page, sel, v) => page.locator(sel).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, v);
+
+test("fasce: ogni confine cade dove sta il centro del pomello a quel valore, anche in «compatta», al dito, col campo e cambiando le soglie", async () => {
+  for (const [w, radice] of [[1440, ""], [1440, "compatta"], [390, ""]]) {
+    const col = `<div class="slider-riga">${fasce("b", .6, .85)}<input class="inp" type="number" min="0" max="100" value="0" aria-label="b" name="b"></div>`;
+    const { page, contesto, errori } = await banco(misure(w, { deviceScaleFactor: 2 }), scatola(fasce("a", .25, .5)) + scatola(col, 340));
+    await page.evaluate((c) => { if (c) document.documentElement.classList.add(c); }, radice);
+    for (const [sel, soglie] of [["#a", [.25, .5]], ["#b", [.6, .85]], ["#a", [.1, .9]]]) {
+      await page.locator(sel).evaluate((e, [u, d]) => { e.style.setProperty("--fascia-1", u); e.style.setProperty("--fascia-2", d); }, soglie);
+      await metti(page, sel, 100);
+      const primo = centroStacchi(tratti(await pixel(page, sel)))[0];
+      await metti(page, sel, 0);
+      const t = tratti(await pixel(page, sel));
+      const stacchi = centroStacchi(t).slice(-2); // a sinistra c'è il pomello
+      const visti = [primo, stacchi[1]];
+      for (let i = 0; i < 2; i++) {
+        await metti(page, sel, soglie[i] * 100);
+        const c = await centroPomello(page, sel);
+        assert.ok(Math.abs(c - visti[i]) <= 1, `${w} ${radice} ${sel} soglia ${soglie[i]}: confine a ${visti[i]}, pomello a ${c}`);
+      }
+      // stacco di 2 px
+      await metti(page, sel, 0);
+      for (const s of tratti(await pixel(page, sel)).filter((x, i, l) => x.n === "bianco" && i > 1 && i < l.length - 1)) assert.ok(s.a - s.da >= 1 && s.a - s.da <= 2.5, `stacco ${s.a - s.da}`);
+    }
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  }
+});
+
+test("fasce: verde, arancio, rosso, al contrario l'inverso; soglie a 0, a 1, fuori, uguali o rovesciate senza resti ai bordi; niente parte percorsa", async () => {
+  const casi = [
+    ["normale", .3, .6, "verde bianco arancio bianco rosso"],
+    ["contrario", .3, .6, "rosso bianco arancio bianco verde", "al-contrario"],
+    ["zero", 0, .6, "arancio bianco rosso"],
+    ["uno", .4, 1, "verde bianco arancio"],
+    ["tutto-verde", 1, 1, "verde"],
+    ["tutto-rosso", 0, 0, "rosso"],
+    ["tutto-arancio", -.3, 1.4, "arancio"],
+    ["oltre", 1.4, -.3, "verde"],
+    ["sotto", -.3, -.3, "rosso"],
+    ["uguali", .5, .5, "verde bianco rosso"],
+    ["rovesciate", .7, .2, "verde bianco rosso"],
+    ["senza-seconda", .5, "", "verde bianco arancio"],
+  ];
+  for (const js of [true, false]) {
+    // il pomello nascosto: si guarda la sola corsia, bordi compresi
+    const html = casi.map(([id, u, d, , cls]) => scatola(fasce(id, u, d, { cls, val: 50 }))).join("") + "<style>.slider::-webkit-slider-thumb{visibility:hidden}</style>";
+    const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(1440, { deviceScaleFactor: 2, javaScriptEnabled: js }));
+    await page.evaluate((h) => { document.querySelector("main").innerHTML = h; }, html);
+    for (const [id, , , atteso] of casi) {
+      // oltre il quarto pixel: le punte tonde sfumano nel bianco
+      const riga = (await pixel(page, "#" + id)).slice(4, -4);
+      assert.equal(nomi(tratti(riga)), atteso, `${js} ${id}`);
+      for (const i of [0, riga.length - 1]) assert.notEqual(chi(riga[i]), "bianco", `${js} ${id}: resto di stacco al bordo`);
+    }
+    await contesto.close();
+  }
+});
+
+test("fasce: 3:1 col bianco, stacchi e pomello anche spente; in stampa restano; in colori forzati restano le tacche e il pomello", async (t) => {
+  const html = scatola(fasce("a", .33, .66) + fasce("s", .33, .66, { altro: "disabled" }));
+  const { page, contesto } = await banco(misure(1440, { deviceScaleFactor: 2 }), html);
+  const luce = (c) => [0.2126, 0.7152, 0.0722].reduce((s, k, i) => { const v = c[i] / 255; return s + k * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+  for (const n of ["verde", "arancio", "rosso"]) {
+    const r = 1.05 / (luce(COLORI[n]) + 0.05);
+    t.diagnostic(`${n} sul bianco: ${r.toFixed(2)}`);
+    assert.ok(r >= 3, n);
+  }
+  assert.equal(nomi(tratti((await pixel(page, "#a")).slice(60, -4))), "verde bianco arancio bianco rosso");
+  assert.equal(await page.locator("#s").evaluate((e) => getComputedStyle(e).opacity), "0.4");
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator("#a").evaluate((e) => getComputedStyle(e).printColorAdjust), "exact");
+  await contesto.close();
+  const f = await banco(misure(1440, { deviceScaleFactor: 2, forcedColors: "active" }), scatola(fasce("a", .33, .66)) + scatola(fasce("b", 0, 1)));
+  const scure = async (sel) => (await pixel(f.page, sel)).slice(60, -6).map((p) => p[0] < 100);
+  const gruppi = (l) => l.filter((v, i) => v && !l[i - 1]).length;
+  assert.equal(gruppi(await scure("#a")), 2, "due tacche");
+  assert.equal(gruppi(await scure("#b")), 0, "senza soglie dentro la corsa, nessuna tacca");
+  assert.ok((await pixel(f.page, "#a"))[20][0] < 100, "il pomello è pieno");
+  await f.contesto.close();
+});
+
+test("fasce nel campionario: la parola segue il valore dallo slider e dal campo, con le soglie dello stile", async () => {
+  const { page, contesto, errori } = await apri(amb.browser, amb.url(PAGINA), misure(1440));
+  const s = page.locator('[aria-describedby="ingr-stato"]'), parola = page.locator("#ingr-stato");
+  await s.focus();
+  await page.keyboard.press("End");
+  assert.equal(await parola.textContent(), "Foto sgranata");
+  await page.locator("#ingr").fill("160");
+  assert.equal(await parola.textContent(), "Qualità ridotta");
+  await page.keyboard.press("Tab");
+  await s.evaluate((e) => e.style.setProperty("--fascia-1", ".5"));
+  await s.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await parola.textContent(), "Qualità buona");
+  await page.locator("#ris").fill("120");
+  assert.equal(await page.locator("#ris-stato").textContent(), "Risoluzione insufficiente");
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});

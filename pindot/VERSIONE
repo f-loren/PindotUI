@@ -1,4 +1,12 @@
-2026.12.15
+2026.12.16
+
+2026.12.16
+Nomi nuovi, da cercare nel foglio dell'app prima di aggiornare: miniature-gruppo, fasce, al-contrario, comandi vetro. Variabili nuove: --fascia-1, --fascia-2.
+- Aggiunto: slider fasce, la corsia a tre tratti (verde, arancio, rosso; con al-contrario l'inverso) con le soglie --fascia-1 e --fascia-2. La parola dello stato la scrive l'app. Togli lo slider colorato dell'app.
+- Aggiunto: comandi vetro, pillola di comandi da appoggiare sulle foto, con btn, interruttore e testo breve; un collegamento con aria-current lì è acceso. Togli la barretta di comandi dell'app.
+- Aggiunto: miniature-gruppo, titoli di gruppo dentro una griglia di miniature, sulle stesse colonne. Togli le griglie separate per gruppo e le regole dell'app sull'altezza delle righe dei titoli.
+- Aggiunto: in PEZZI.md, quando spegnere la sfocatura di un pannello di vetro (--barra-sfocatura:none) e quando non usare bar vetro. Controlla i pannelli di vetro che scorrono con molte miniature.
+- Corretto: con migliaia di foto e senza scheda grafica le miniature libere scorrevano a fatica per l'ombra. Ora hanno un filo, come miniatura-az. Togli la regola dell'app che cambiava l'ombra.
 
 2026.12.15
 Nomi nuovi, da cercare nel foglio dell'app prima di aggiornare: vetro, galleggia, a-sinistra, libere, miniatura-c, miniatura-az, a-filo. Variabili nuove: --vetro-*, --ombra-vetro, --barra-sfocatura, --barra-ombra, --piede. Attributo riservato: data-scorre, lo scrive pindot.js sopra il titolo di una finestra.

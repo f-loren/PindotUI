@@ -105,6 +105,25 @@ document.addEventListener("click", (e) => {
         </div>
       </div>
       <div class="cam-ruolo">
+        <strong>A gruppi</strong>
+        <span class="cam-nota">Ogni <code>miniature-gruppo</code> ha il suo titolo e sta sulle colonne della griglia. ⇧ e frecce passano da un gruppo all’altro.</span>
+        <div class="miniature libere" data-scelta style="margin-top:var(--spazio-2)">
+          <div class="miniature-gruppo">
+            <h3 class="scheda-t">Sabato 12 ottobre</h3>
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></button>
+            <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='140'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Scale del faro"></button>
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20300'%20width='1200'%20height='300'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H1200V300H0z'/%3E%3Ccircle%20cx='864'%20cy='84'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20216L360%20135L660%20198L900%20165L1200%20210V300H0z'/%3E%3C/svg%3E" alt="Tutta la costa"></button>
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%20width='300'%20height='300'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H300V300H0z'/%3E%3Ccircle%20cx='210'%20cy='90'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20216L90%20135L165%20198L225%20165L300%20210V300H0z'/%3E%3C/svg%3E" alt="Tetti rossi"></button>
+          </div>
+          <div class="miniature-gruppo">
+            <h3 class="scheda-t">Domenica 13 ottobre</h3>
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23f2e8c7'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Porto di notte"></button>
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20200'%20width='300'%20height='200'%3E%3Cpath%20fill='%23ffffff'%20d='M0%200H300V200H0z'/%3E%3Ccircle%20cx='210'%20cy='60'%20r='22'%20fill='%23efede7'/%3E%3Cpath%20fill='%23f4f4f2'%20d='M0%20144L90%2090L165%20132L225%20110L300%20140V200H0z'/%3E%3C/svg%3E" alt="Neve sul passo"></button>
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20300'%20width='200'%20height='300'%3E%3Cpath%20fill='%23b7c9c0'%20d='M0%200H200V300H0z'/%3E%3Ccircle%20cx='60'%20cy='90'%20r='22'%20fill='%23ffffff'/%3E%3Cpath%20fill='%2324382f'%20d='M0%20216L60%20135L110%20198L150%20165L200%20210V300H0z'/%3E%3C/svg%3E" alt="Bosco di abeti"></button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
         <strong>Con un secondo comando</strong>
         <span class="cam-nota"><code>miniatura-c</code> tiene la miniatura, il comando sopra la foto e una didascalia fuori dal pulsante. Il comando non sceglie la foto.</span>
         <div class="miniature libere" data-scelta style="margin-top:var(--spazio-2)">
@@ -261,6 +280,7 @@ document.addEventListener("click", (e) => {
         <div><dt><code>miniatura-t</code></dt><dd>La didascalia sotto.</dd></div>
         <div><dt><code>miniatura-vuota</code></dt><dd>Le parole al posto di una foto che manca.</dd></div>
         <div><dt><code>libere</code></dt><dd>Foto senza riquadro, nelle loro proporzioni, lato lungo al più <code>--mini-lato</code>. Non va con <code>in-fila</code>.</dd></div>
+        <div><dt><code>miniature-gruppo</code></dt><dd>Un titolo, primo figlio, e le sue miniature, dentro la griglia. Non va con <code>in-fila</code>.</dd></div>
         <div><dt><code>miniatura-c</code></dt><dd>La cella con un secondo comando, <code>miniatura-az</code>, sopra la foto in alto a destra: prende il posto del conto.</dd></div>
         <div><dt><code>in-fila, taglio</code></dt><dd>La fila a larghezza fissa e il segno di taglio fra due foto.</dd></div>
       </dl>
@@ -293,6 +313,13 @@ document.addEventListener("click", (e) => {
       &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#search"/&gt;&lt;/svg&gt;
     &lt;/button&gt;
     &lt;div class="miniatura-t"&gt;Molo&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="miniature libere" data-scelta&gt;
+  &lt;div class="miniature-gruppo"&gt;
+    &lt;h3 class="scheda-t"&gt;Sabato 12 ottobre&lt;/h3&gt;
+    &lt;button type="button" class="miniatura" aria-pressed="false"&gt;&lt;img src="data:," alt="Molo"&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 

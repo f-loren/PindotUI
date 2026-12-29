@@ -1,4 +1,4 @@
-// La forma «vetro» di barra, pannello e riepilogo, e il pannello che galleggia.
+// La forma «vetro» di barra, pannello, riepilogo e comandi, e il pannello che galleggia.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { avvia, misure, apri } = require("./aiuto");
@@ -51,6 +51,10 @@ const trasparenzaRidotta = async (contesto, page) => {
 
 const BIANCO = "rgb(255, 255, 255)", NIENTE = "rgba(0, 0, 0, 0)";
 const OMBRA_ALTA = "rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 2px 8px 0px, rgba(0, 0, 0, 0.1) 0px 12px 32px 0px";
+const pillola = (cls = "") => `<div class="comandi ${cls}" role="group" aria-label="Vista"><button type="button" class="btn ib" aria-label="Riduci">${ICONA("minus")}</button><span>75 %</span>
+  <label class="drow sola"><span class="drow-t">Margini</span><input type="checkbox" role="switch" class="sw"></label>
+  <a class="btn" href="#x" aria-current="true">Dettagli</a><button type="button" class="btn">Ritaglia</button><button type="button" class="btn pericolo">Rimuovi</button></div>`;
+const FASCE = '<input type="range" class="slider fasce" min="0" max="100" value="0" style="--fascia-1:.33;--fascia-2:.66" aria-label="Stato">';
 const tutto = (cls) => `${barra(cls)}<main>${riepilogo(cls)}${pannello(cls)}${muro(12)}</main>`;
 
 test("senza «vetro» niente cambia: veli, sfocatura, ombra, fondi e colori di sempre", async () => {
@@ -68,7 +72,8 @@ test("senza «vetro» niente cambia: veli, sfocatura, ombra, fondi e colori di s
 
 test("con «vetro»: fondo, sfocatura, orlo; errore su fondo pieno, pericolo più scuro, tinte opache, premuto e conferma come prima", async () => {
   const { page, contesto, errori } = await banco(1440, tutto("vetro"));
-  for (const sel of [".bar-l", ".acts", ".bar-stato", ".pannello", ".riepilogo"]) {
+  await page.evaluate((h) => document.querySelector("main").insertAdjacentHTML("afterbegin", h), pillola("vetro"));
+  for (const sel of [".bar-l", ".acts", ".bar-stato", ".pannello", ".riepilogo", ".comandi"]) {
     const [fondo, sfoca, ombra] = await stile(page, sel, ["backgroundColor", "backdropFilter", "boxShadow"]);
     assert.deepEqual([fondo, sfoca], ["rgba(255, 255, 255, 0.76)", "blur(24px) saturate(1.5)"], sel);
     assert.match(ombra, /^rgba\(255, 255, 255, 0\.55\) 0px 0px 0px 1px inset/, sel);
@@ -94,6 +99,12 @@ test("con «vetro»: fondo, sfocatura, orlo; errore su fondo pieno, pericolo pi�
   assert.match((await stile(page, ".bar-back", ["backgroundImage"]))[0], /gradient/);
   assert.equal((await stile(page, ".bar-back", ["backgroundColor"]))[0], "rgba(255, 255, 255, 0.76)");
   assert.deepEqual(errori, []);
+  await contesto.close();
+});
+
+test("--barra-sfocatura:none sull'elemento spegne la sfocatura di un pannello di vetro, il resto resta", async () => {
+  const { page, contesto } = await banco(1440, `<aside class="pannello vetro" style="--barra-sfocatura:none">Foto</aside>`);
+  assert.deepEqual(await stile(page, ".pannello", ["backgroundColor", "backdropFilter"]), ["rgba(255, 255, 255, 0.76)", "none"]);
   await contesto.close();
 });
 
@@ -142,7 +153,8 @@ async function contrasti(page) {
   const controlli = await page.evaluate(() => [
     ...[...document.querySelectorAll(".vetro .passo>b")].map((e) => { const q = e.getBoundingClientRect(); return { nome: "contorno del passo", dentro: [q.left + 0.7, q.top + q.height / 2], fuori: [q.left - 3, q.top + q.height / 2] }; }),
     ...[...document.querySelectorAll(".vetro .sw")].map((e) => { const q = e.getBoundingClientRect(); return { nome: "interruttore spento", dentro: [q.right - 6, q.top + q.height / 2], fuori: [q.right + 3, q.top + q.height / 2] }; }),
-    ...[...document.querySelectorAll(".vetro .slider")].map((e) => { const q = e.getBoundingClientRect(); return { nome: "corsia dello slider", dentro: [q.left + q.width * 0.8, q.top + q.height / 2], fuori: [q.left + q.width * 0.8, q.top + q.height / 2 - 8] }; }),
+    ...[...document.querySelectorAll(".vetro .slider.fasce")].flatMap((e) => { const q = e.getBoundingClientRect(); return [["verde", .2], ["arancio", .5], ["rossa", .85]].map(([n, x]) => ({ nome: "fascia " + n, dentro: [q.left + q.width * x, q.top + q.height / 2], fuori: [q.left + q.width * x, q.top + q.height / 2 - 8] })); }),
+    ...[...document.querySelectorAll(".vetro .slider:not(.fasce)")].map((e) => { const q = e.getBoundingClientRect(); return { nome: "corsia dello slider", dentro: [q.left + q.width * 0.8, q.top + q.height / 2], fuori: [q.left + q.width * 0.8, q.top + q.height / 2 - 8] }; }),
   ].filter((c) => c.dentro[1] < innerHeight));
   const scatto = async () => (await page.screenshot()).toString("base64");
   const pieno = await scatto();
@@ -174,19 +186,19 @@ async function contrasti(page) {
 
 for (const [nome, dietro] of [["nero", "black"], ["bianco", "white"]]) {
   test(`dietro il ${nome} pieno: testi a 4,5:1, contorni, corsie e icone a 3:1`, async (t) => {
-    const html = `${barra("vetro")}<main style="display:grid;grid-template-columns:1fr var(--larghezza-pannello);gap:var(--spazio-4);padding:var(--spazio-4);align-items:start"><div>${riepilogo("vetro")}</div>${pannello("vetro").replace("</aside>", SCHEDA + "</aside>")}</main>`;
+    const html = `${barra("vetro")}<main style="display:grid;grid-template-columns:1fr var(--larghezza-pannello);gap:var(--spazio-4);padding:var(--spazio-4);align-items:start"><div>${riepilogo("vetro")}${pillola("vetro")}</div>${pannello("vetro").replace("</aside>", FASCE + SCHEDA + "</aside>")}</main>`;
     const { page, contesto } = await banco(1440, html, { deviceScaleFactor: 2 }); // a 1x il filetto da 1,5 px sfuma
     await page.setViewportSize({ width: 1440, height: 1300 });
     await page.addStyleTag({ content: `html,body{background:${dietro}}` });
     await page.waitForTimeout(200);
     const tutti = await contrasti(page);
     assert.ok(tutti.length > 25, `${tutti.length} voci`);
-    for (const chi of ["contorno del passo", "interruttore spento", "corsia dello slider", "icona", "Scrivi il titolo", "Elimina", "Da rivedere", "Manca la data", "Controlla i campi", "Togli"]) assert.ok(tutti.some((v) => v.nome === chi), chi);
+    for (const chi of ["contorno del passo", "interruttore spento", "corsia dello slider", "icona", "Scrivi il titolo", "Elimina", "Da rivedere", "Manca la data", "Controlla i campi", "Togli", "75 %", "Margini", "Dettagli", "Ritaglia", "Rimuovi", "fascia verde", "fascia arancio", "fascia rossa"]) assert.ok(tutti.some((v) => v.nome === chi), chi);
     for (const soglia of [4.5, 3]) {
       const min = tutti.filter((v) => v.soglia === soglia).sort((a, b) => a.rapporto - b.rapporto)[0];
       t.diagnostic(`soglia ${soglia}: minimo ${min.rapporto.toFixed(2)} («${min.nome}»)`);
     }
-    for (const v of tutti.filter((v) => ["Elimina", "Scrivi il titolo", "6000 per 4000"].includes(v.nome) || v.nome.startsWith("co") || v.nome.startsWith("interr"))) t.diagnostic(`${v.nome}: ${v.rapporto.toFixed(2)}`);
+    for (const v of tutti.filter((v) => ["Elimina", "Scrivi il titolo", "6000 per 4000"].includes(v.nome) || v.nome.startsWith("co") || v.nome.startsWith("interr") || v.nome.startsWith("fascia") || ["75 %", "Rimuovi"].includes(v.nome))) t.diagnostic(`${v.nome}: ${v.rapporto.toFixed(2)}`);
     assert.deepEqual(tutti.filter((v) => v.rapporto < v.soglia).map((v) => `${v.nome} ${v.rapporto.toFixed(2)}`), []);
     await contesto.close();
   });
@@ -304,10 +316,11 @@ for (const comandi of [true, false]) {
 test("trasparenza ridotta: bianco pieno e i valori di fuori, anche in «compatta»", async () => {
   for (const radice of ["", "compatta"]) {
     for (const barraCls of ["vetro", "fissa vetro"]) {
-      const { page, contesto } = await banco(1440, `${barra(barraCls)}<main>${riepilogo("vetro")}${pannello("vetro")}</main>`);
+      const { page, contesto } = await banco(1440, `${barra(barraCls)}<main>${riepilogo("vetro")}${pannello("vetro")}${pillola("vetro")}${FASCE}</main>`);
       await page.evaluate((c) => { if (c) document.documentElement.classList.add(c); }, radice);
       await trasparenzaRidotta(contesto, page);
-      for (const sel of [barraCls === "vetro" ? ".bar-l" : ".bar", ".pannello", ".riepilogo"]) assert.deepEqual(await stile(page, sel, ["backgroundColor", "backdropFilter"]), [BIANCO, "none"], sel);
+      for (const sel of [barraCls === "vetro" ? ".bar-l" : ".bar", ".pannello", ".riepilogo", ".comandi"]) assert.deepEqual(await stile(page, sel, ["backgroundColor", "backdropFilter"]), [BIANCO, "none"], sel);
+      assert.equal((await stile(page, ".comandi", ["--fasce-tono"]))[0] || "", "");
       assert.deepEqual(await stile(page, "#via", ["color"]), ["rgb(179, 38, 30)"], "il pericolo torna del suo colore");
       assert.deepEqual(await stile(page, ".passo>b", ["borderTopColor"]), ["rgb(140, 138, 130)"]);
       assert.deepEqual(await stile(page, ".pannello .btn:not(.passo,.pericolo)", ["backgroundColor"]), ["rgb(236, 233, 225)"]);

@@ -95,6 +95,49 @@
         </div>
       </div>
     </div>
+    <div class="cam-sez" id="fasce">
+    <h3 class="cam-titolo-3">Con fasce di stato</h3>
+    <p>La corsia dice in che stato è il valore; la riga sotto lo dice a parole.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Verde, arancio, rosso</strong>
+        <p>Più il numero sale, peggio è.</p>
+        <div class="card pieno">
+          <div class="fld">
+            <label class="fld-l" id="ingr-l" for="ingr">Ingrandimento</label>
+            <div class="slider-riga">
+              <input type="range" class="slider fasce" min="100" max="300" value="130" style="--fascia-1:.25;--fascia-2:.5" aria-labelledby="ingr-l ingr-u" aria-describedby="ingr-stato" data-stati="Qualità buona|Qualità ridotta|Foto sgranata" autocomplete="off">
+              <div class="fld-u"><input class="inp" id="ingr" name="ingrandimento" type="number" inputmode="numeric" min="100" max="300" value="130" autocomplete="off"><label id="ingr-u" for="ingr">%</label></div>
+            </div>
+            <span class="hint" id="ingr-stato" role="status">Qualità buona</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Al contrario</strong>
+        <p>Poco è male: rosso, arancio, verde.</p>
+        <div class="card pieno">
+          <div class="fld">
+            <label class="fld-l" id="ris-l" for="ris">Risoluzione di stampa</label>
+            <div class="slider-riga">
+              <input type="range" class="slider fasce al-contrario" min="100" max="400" step="5" value="200" style="--fascia-1:.2;--fascia-2:.5" aria-labelledby="ris-l ris-u" aria-describedby="ris-stato" data-stati="Risoluzione insufficiente|Risoluzione sufficiente|Risoluzione buona" autocomplete="off">
+              <div class="fld-u"><input class="inp" id="ris" name="risoluzione" type="number" inputmode="numeric" min="100" max="400" step="5" value="200" autocomplete="off"><label id="ris-u" for="ris">dpi</label></div>
+            </div>
+            <span class="hint" id="ris-stato" role="status">Risoluzione sufficiente</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Spento</strong>
+        <p>Si legge dove sta il valore e non si cambia.</p>
+        <div class="card pieno">
+          <label class="fld-l" for="fatto">Spazio occupato</label>
+          <input type="range" class="slider fasce" id="fatto" min="0" max="100" value="92" style="--fascia-1:.6;--fascia-2:.85" aria-describedby="fatto-stato" autocomplete="off" disabled>
+          <span class="hint" id="fatto-stato">Spazio quasi esaurito</span>
+        </div>
+      </div>
+    </div>
+    </div>
   </section>
 
   <section class="cam-sez">
@@ -104,6 +147,7 @@
         <li>Per regolare un valore fra due limiti noti: una larghezza, un margine, lo zoom.</li>
         <li>Con il campo quando il numero esatto conta; da solo quando basta guardare il risultato.</li>
         <li>Con meno e più quando si ritocca di pochi passi e trascinando è difficile fermarsi sul punto.</li>
+        <li>Con le fasce quando da un certo valore in poi il risultato peggiora, e l’app sa da quale. La parola accanto c’è sempre: il colore da solo non basta.</li>
       </ul>
       <h3 class="cam-titolo-3">Quando no</h3>
       <ul class="cam-elenco">
@@ -121,6 +165,10 @@
         <div><dt>slider</dt><dd>un <code>input type="range"</code>, con <code>min</code>, <code>max</code> e <code>step</code></dd></div>
         <div><dt>slider-riga</dt><dd>slider e campo sulla stessa riga; si tengono uguali</dd></div>
         <div><dt>data-passo</dt><dd>facoltativi: meno e più, due <code>btn ib nudo</code> prima e dopo lo slider. Il numero dice di quanti passi si muove, negativo per il meno. Nascono <code>hidden</code>: li mostra lo script</dd></div>
+        <div><dt>fasce</dt><dd>sullo slider: tre tratti, verde, arancio, rosso. Niente parte percorsa</dd></div>
+        <div><dt>al-contrario</dt><dd>con <code>fasce</code>: rosso, arancio, verde</dd></div>
+        <div><dt>--fascia-1 --fascia-2</dt><dd>le due soglie, frazioni della corsa da 0 a 1; le cambia l’app. A 0 o a 1 il tratto sparisce</dd></div>
+        <div><dt>hint</dt><dd>la parola dello stato, legata allo slider con <code>aria-describedby</code>; la riscrive l’app</dd></div>
         <div><dt>fld-u</dt><dd>il campo con l’unità; va bene anche un <code>inp</code> da solo</dd></div>
         <div><dt>name</dt><dd>su uno solo dei due: è quello che parte col modulo, e da cui si comincia</dd></div>
       </dl>
@@ -147,6 +195,13 @@
   &lt;button type="button" class="btn ib nudo" data-passo="5" aria-label="Aumenta" hidden&gt;&lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#plus"/&gt;&lt;/svg&gt;&lt;/button&gt;
 &lt;/div&gt;
 
+&lt;!-- con fasce di stato: la parola la scrive l'app --&gt;
+&lt;input type="range" class="slider fasce" style="--fascia-1:.6;--fascia-2:.85" aria-label="Spazio occupato" aria-describedby="stato"&gt;
+&lt;span class="hint" id="stato" role="status"&gt;Spazio disponibile&lt;/span&gt;
+
+&lt;!-- poco è male --&gt;
+&lt;input type="range" class="slider fasce al-contrario" min="100" max="400" value="200" style="--fascia-1:.2;--fascia-2:.5" aria-label="Risoluzione di stampa"&gt;
+
 &lt;!-- da solo --&gt;
 &lt;label class="fld-l" for="foto"&gt;Grandezza delle foto&lt;/label&gt;
 &lt;input type="range" class="slider" id="foto" name="lato" min="80" max="320" value="160"&gt;</code></pre>
@@ -161,9 +216,24 @@
         <li>Meno e più sono due fermate di Tab, prima e dopo lo slider, e si chiamano «Riduci» e «Aumenta»: i nomi si cambiano in <code>aria-label</code>. Un tocco fa un solo cambio, anche tenendo premuto; al limite non fa niente.</li>
         <li>Un numero fuori dai limiti o dal passo si corregge quando si lascia il campo o si preme Invio, non mentre si scrive. Il campo svuotato torna all’ultimo numero confermato. Se Invio trova un numero da correggere, il primo corregge e il secondo invia.</li>
         <li>Se l’app cambia un valore da script, lanci <code>change</code> su quel comando. Senza script restano i due comandi, ciascuno per sé, e meno e più non si vedono.</li>
+        <li>Con le fasce lo stato è scritto nella riga legata allo slider con <code>aria-describedby</code>; con <code>role="status"</code> si annuncia quando cambia.</li>
       </ul>
     </div>
   </section>
 </main>
+<script>
+// del campionario, non della libreria: la parola segue il valore, con le soglie lette dallo stile
+for (const s of document.querySelectorAll(".slider[data-stati]")) {
+  const riga = s.parentElement, campo = riga.querySelector("input[type=number]");
+  const stato = document.getElementById(s.getAttribute("aria-describedby"));
+  const dice = () => {
+    const f = (s.value - s.min) / (s.max - s.min);
+    const uno = Number(s.style.getPropertyValue("--fascia-1")), due = Math.max(uno, Number(s.style.getPropertyValue("--fascia-2")));
+    const testo = s.dataset.stati.split("|")[f <= uno ? 0 : f <= due ? 1 : 2];
+    if (stato.textContent !== testo) stato.textContent = testo; // si annuncia solo quando cambia
+  };
+  for (const c of [s, campo]) for (const tipo of ["input", "change"]) c.addEventListener(tipo, dice);
+}
+</script>
 </body>
 </html>

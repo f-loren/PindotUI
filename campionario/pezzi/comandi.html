@@ -60,6 +60,40 @@
         </div>
       </div>
     </div>
+    <div class="cam-sez" id="vetro">
+    <h3 class="cam-titolo-3">Di vetro, sulle foto</h3>
+    <p>La stessa famiglia in riga: una pillola che va a capo, da appoggiare su una foto.</p>
+    <div class="cam-liberi">
+      <div class="cam-ruolo">
+        <strong>Vista</strong>
+        <p>Zoom, un interruttore, un pannello aperto, un modulo.</p>
+        <div class="cam-sopra">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20400'%20width='600'%20height='400'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H600V400H0z'/%3E%3Ccircle%20cx='432'%20cy='120'%20r='40'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20280L180%20168L330%20264L450%20220L600%20288V400H0z'/%3E%3Cpath%20fill='%231d2433'%20d='M0%20344L240%20304L600%20360V400H0z'/%3E%3C/svg%3E" alt="Lago e montagne" width="600" height="400">
+          <div class="comandi vetro" role="group" aria-label="Vista">
+            <button type="button" class="btn ib nudo" aria-label="Riduci"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#minus"/></svg></button>
+            <span>75 %</span>
+            <button type="button" class="btn ib nudo" aria-label="Aumenta"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#plus"/></svg></button>
+            <label class="drow sola"><span class="drow-t">Margini</span><input type="checkbox" role="switch" class="sw" checked></label>
+            <a class="btn" href="#foto" aria-current="true">Dettagli</a>
+            <form method="dialog"><button class="btn">Salva</button></form>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Stati</strong>
+        <p>Acceso, spento, in attesa, e il comando che cancella con la sua conferma.</p>
+        <div class="cam-sopra">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20400'%20width='600'%20height='400'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H600V400H0z'/%3E%3Ccircle%20cx='432'%20cy='120'%20r='40'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20280L180%20168L330%20264L450%20220L600%20288V400H0z'/%3E%3Cpath%20fill='%231d2433'%20d='M0%20344L240%20304L600%20360V400H0z'/%3E%3C/svg%3E" alt="Lago e montagne" width="600" height="400">
+          <div class="comandi vetro" role="group" aria-label="Immagine">
+            <button type="button" class="btn ib" aria-pressed="true" aria-label="Griglia"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#grid-3x3"/></svg></button>
+            <button type="button" class="btn ib" aria-label="Annulla" disabled><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#undo-2"/></svg></button>
+            <button type="button" class="btn" aria-busy="true"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#download"/></svg>Scarica</button>
+            <button type="button" class="btn pericolo" data-conferma="Rimuovere?">Rimuovi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
   </section>
 
   <section class="cam-sez">
@@ -69,11 +103,13 @@
         <li>In un pannello o in una scheda con campi, quando i comandi su una cosa sono tre o più.</li>
         <li>Un solo pulsante pieno per pannello: gli altri qui, i dettagli in una sezione chiusa.</li>
         <li>L’icona c’è sempre: senza, un comando in riga sembra testo semplice.</li>
+        <li>Di vetro per pochi comandi che riguardano ciò che si vede sotto: lo zoom, una vista, un pannello da aprire.</li>
       </ul>
       <h3 class="cam-titolo-3">Quando no</h3>
       <ul class="cam-elenco">
         <li>Dentro una scheda a righe: lì ci sono le righe, o il menu ⋯.</li>
         <li>Per i comandi di tutta la schermata: la barra.</li>
+        <li>La pillola di vetro dentro una barra, un pannello o un riepilogo di vetro: mai vetro dentro vetro.</li>
       </ul>
     </div>
   </section>
@@ -85,6 +121,8 @@
         <div><dt>comandi</dt><dd>un <code>div</code> attorno ai pulsanti; ognuno può stare nel suo <code>form</code></dd></div>
         <div><dt>btn nudo</dt><dd>il pulsante senza fondo, o un collegamento con le stesse classi</dd></div>
         <div><dt>pericolo</dt><dd>l’ultimo, quando cancella</dd></div>
+        <div><dt>comandi vetro</dt><dd>la pillola: <code>btn</code>, anche <code>ib</code>, moduli, <code>drow sola</code> con <code>sw</code> e un testo breve in uno <code>span</code>. Col nome in <code>aria-label</code> e <code>role="group"</code></dd></div>
+        <div><dt>aria-pressed aria-current</dt><dd>il comando acceso: <code>aria-pressed</code> su un pulsante, <code>aria-current</code> su un collegamento col suo pannello aperto</dd></div>
       </dl>
     </div>
   </section>
@@ -105,7 +143,16 @@
     &lt;summary&gt;Posizione e misure &lt;svg class="ic ic-media chev" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#chevron-down"/&gt;&lt;/svg&gt;&lt;/summary&gt;
     &lt;div class="sezione-c"&gt;…&lt;/div&gt;
   &lt;/details&gt;
-&lt;/aside&gt;</code></pre>
+&lt;/aside&gt;
+
+&lt;!-- di vetro, sulle foto: la posizione la decide l'app --&gt;
+&lt;div class="comandi vetro" role="group" aria-label="Vista"&gt;
+  &lt;button type="button" class="btn ib nudo" aria-label="Riduci"&gt;…&lt;/button&gt;
+  &lt;span&gt;75 %&lt;/span&gt;
+  &lt;button type="button" class="btn ib nudo" aria-label="Aumenta"&gt;…&lt;/button&gt;
+  &lt;label class="drow sola"&gt;&lt;span class="drow-t"&gt;Margini&lt;/span&gt;&lt;input type="checkbox" role="switch" class="sw"&gt;&lt;/label&gt;
+  &lt;a class="btn" href="#dettagli" aria-current="true"&gt;Dettagli&lt;/a&gt;
+&lt;/div&gt;</code></pre>
   </section>
 
   <section class="cam-sez">
@@ -115,6 +162,7 @@
         <li>Tab passa per ogni comando, con l’anello attorno alla riga.</li>
         <li>La parola dice che cosa fa il comando; l’icona è nascosta ai lettori di schermo.</li>
         <li>Niente script: sono pulsanti e collegamenti.</li>
+        <li>Nella pillola l’anello sta attorno al comando. Con <code>pindot.js</code> la domanda di conferma compare accanto, come nella barra.</li>
       </ul>
     </div>
   </section>

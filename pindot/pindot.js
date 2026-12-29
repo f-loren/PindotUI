@@ -176,7 +176,7 @@
     var icona = el.matches(".ib") || !el.textContent.trim() && !!el.querySelector("svg");
     var a = armato = { el: el, testo: testo, prima: ATTRIBUTI.map(function (n) { return el.getAttribute(n); }), stile: STILI.map(function (n) { return el.style[n]; }) };
     // accanto: la domanda nell'etichetta, non nel pulsante. Nella barra sempre: una parola più lunga sposterebbe i comandi
-    var prima = riquadro(el), accanto = icona || !!el.closest(".acts");
+    var prima = riquadro(el), accanto = icona || !!el.closest(".acts,.comandi.vetro");
     if (!accanto) {
       // non si restringe: il secondo tocco cade dove è caduto il primo
       el.style.minWidth = el.offsetWidth + "px";
@@ -1155,7 +1155,7 @@
     if (!aperto || aperto.m.dataset.modo === "foglio") return;
     var m = aperto.m, a = aperto.ancora, r = a.nodeType ? a.getBoundingClientRect() : { left: a.x, right: a.x, top: a.y, bottom: a.y }, stacco = a.nodeType ? STACCO : 0;
     // comando nella barra: sopra e sotto si sta fuori dal suo gruppo (dalla barra, se è fissa e piena), per non coprirne il bordo
-    var g = a.nodeType && a.closest(".acts,.bar-stato"), fissa = g && matchMedia("(min-width:760px)").matches && g.closest(".bar.fissa");
+    var g = a.nodeType && a.closest(".acts,.comandi.vetro,.bar-stato"), fissa = g && matchMedia("(min-width:760px)").matches && g.closest(".bar.fissa");
     var v = g ? (fissa || g).getBoundingClientRect() : r;
     m.style.left = m.style.top = "0px"; // si misura da un angolo: vicino a un bordo si stringerebbe
     var w = m.offsetWidth, h = m.offsetHeight, vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;

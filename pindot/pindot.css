@@ -282,8 +282,8 @@ strong,b{font-weight:var(--peso-risalto)}
 .btn.pericolo:where(:not(:disabled,[aria-disabled="true"],[aria-busy="true"])):active,
 .btn.pericolo.conferma,.btn.pericolo.conferma:hover{background:var(--errore);color:var(--superficie)}
 /* acceso (aria-pressed, o role="radio" con aria-checked in un gruppo a scelta unica; li cambia l'app): come le voci scelte. :is pesa come «.acts .btn», così vale anche nella barra */
-:is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):not(.conferma):where(:not(.pericolo:active:not(:disabled,[aria-disabled="true"],[aria-busy="true"]))){background:var(--superficie);box-shadow:inset 0 0 0 2px var(--inchiostro)}
-.btn.nero:is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):not(.conferma){color:var(--inchiostro)} /* il fondo è diventato bianco */
+:is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"],[aria-current]:not([aria-current="false"]):where(.comandi.vetro .btn)):not(.conferma):where(:not(.pericolo:active:not(:disabled,[aria-disabled="true"],[aria-busy="true"]))){background:var(--superficie);box-shadow:inset 0 0 0 2px var(--inchiostro)}
+.btn.nero:is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"],[aria-current]:not([aria-current="false"]):where(.comandi.vetro .btn)):not(.conferma){color:var(--inchiostro)} /* il fondo è diventato bianco */
 .btn:disabled,.btn[aria-disabled="true"]{opacity:var(--spento);cursor:default}
 /* col fuoco si sbiadisce meno: l'opacità vale anche per l'anello, che così (inchiostro al 70%) è quello normale */
 .btn[aria-disabled="true"]:focus-visible{opacity:max(.7,var(--spento));outline-color:var(--inchiostro)}
@@ -319,8 +319,8 @@ strong,b{font-weight:var(--peso-risalto)}
   /* in attesa nella barra «fitta»: col testo ridipinto dal browser la parola resterebbe sotto l'anello */
   .bar.fitta>.acts .btn[data-parola][aria-busy="true"]:not([aria-pressed="true"],:where([role="radio"])[aria-checked="true"]){forced-color-adjust:none;background:ButtonFace;color:ButtonText}
   /* acceso: pieno del colore di selezione, come le voci scelte; spento e acceso insieme, bordo doppio e testo di sempre */
-  :is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):not(.conferma){forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:CanvasText}
-  :is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"]):is(:disabled,[aria-disabled="true"]){background:Canvas;color:GrayText;border:2px solid GrayText}
+  :is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"],[aria-current]:not([aria-current="false"]):where(.comandi.vetro .btn)):not(.conferma){forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:CanvasText}
+  :is(.btn,.acts .btn):is([aria-pressed="true"],[role="radio"][aria-checked="true"],.passo[aria-current="step"],[aria-current]:not([aria-current="false"]):where(.comandi.vetro .btn)):is(:disabled,[aria-disabled="true"]){background:Canvas;color:GrayText;border:2px solid GrayText}
 }
 /* passo: il numero in un tondo, in <b>, concentrico alla punta della pillola. Il passo in corso (aria-current="step") è come acceso, col tondo pieno */
 /* sopra e sotto mai più di quanto lascia il tondo, se no in un pulsante basso lo farebbe crescere */
@@ -367,7 +367,7 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
 .bar::before{content:"";position:absolute;z-index:calc(var(--livello-fisso) * -1);inset:calc(var(--spazio-3) * -1 - env(safe-area-inset-top)) 0 calc(var(--spazio-3) * -1);pointer-events:auto;
   border-image:linear-gradient(var(--tela) calc(100% - var(--spazio-3)),transparent) fill 0/0/0 100vw}
 .bar-nav{display:flex;align-items:center;gap:var(--spazio-2);min-width:0;max-width:100%}
-.bar-l,.bar-home,.acts,.bar-stato{background:var(--velo-barra);-webkit-backdrop-filter:var(--barra-sfocatura);backdrop-filter:var(--barra-sfocatura);box-shadow:var(--barra-ombra)}
+.bar-l,.bar-home,.acts,.bar-stato,.comandi:where(.vetro){background:var(--velo-barra);-webkit-backdrop-filter:var(--barra-sfocatura);backdrop-filter:var(--barra-sfocatura);box-shadow:var(--barra-ombra)}
 .bar-l{display:inline-flex;align-items:center;gap:var(--spazio-1);min-width:0;max-width:100%;height:var(--campo-altezza);padding:0 var(--spazio-4);border-radius:var(--pillola-angolo)}
 .bar-back{padding-left:var(--spazio-3)}
 .bar-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--corpo-titolo-3);line-height:var(--interlinea-titolo-3);font-weight:var(--peso-titolo-3)}
@@ -376,14 +376,14 @@ html:has(.bar .inp:focus){scroll-padding-top:0}
 .bar-back,.bar-home{cursor:pointer;transition:transform var(--durata-rapida) var(--movimento-curva),background-color var(--durata-rapida) ease}
 .bar-back:active{transform:scale(.97)}
 .bar-home:active{transform:scale(.94)}
-.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--spazio-1);min-width:0;max-width:100%;min-height:var(--campo-altezza);margin-left:auto;padding:var(--spazio-1);border-radius:var(--pannello-angolo)}
+:is(.acts,:where(.comandi.vetro)){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--spazio-1);min-width:0;max-width:100%;min-height:var(--campo-altezza);margin-left:auto;padding:var(--spazio-1);border-radius:var(--pannello-angolo)}
 /* «con comandi» = un btn che si vede, anche dentro un form (:empty non basta, e un form vuoto non conta) */
 .acts:not(:has(.btn:not([hidden],[hidden] *))){display:none}
 .acts form{display:contents}
-.acts .btn:where(:not(.pri,.nero,.conferma)){background:transparent}
+:is(.acts,:where(.comandi.vetro)) .btn:where(:not(.pri,.nero,.conferma,:is(.acts,.comandi) :is(dialog,[popover]) *)){background:transparent} /* non in una finestra o in un riquadro scritti qui dentro */
 @media (hover:hover) and (pointer:fine){
   .bar .bar-back:hover,.bar .bar-home:hover,
-  .acts .btn:where(:not(.pri,.nero,.conferma,:active,:disabled,[aria-disabled="true"],[aria-busy="true"])):hover{background:var(--indietro-sopra)}
+  :is(.acts,:where(.comandi.vetro)) .btn:where(:not(.pri,.nero,.conferma,:active,:disabled,[aria-disabled="true"],[aria-busy="true"],:is(.acts,.comandi) :is(dialog,[popover]) *)):hover{background:var(--indietro-sopra)}
 }
 /* informazioni, non comandi. Terza colonna: dove la barra ne ha due, la griglia ne aggiunge una; il nome cede coi puntini,
    e il posto che gli è tenuto scende, se no i comandi vanno a capo */
@@ -1457,21 +1457,30 @@ html:not(:has(.bar)) .pannello{--sopra:var(--spazio-3)} /* senza barra sta in ci
    non ancora arrivate. Il minimo per lato tiene separati spunta, conto ed etichetta, e taglia solo le forme molto allungate */
 .miniature.libere{grid-auto-rows:minmax(var(--mini-lato),auto);align-items:center}
 .libere .miniatura{width:fit-content;max-width:min(100%,var(--mini-lato));justify-self:center}
+/* attorno alla foto e a miniatura-az un filo e non un'ombra sfocata: con migliaia di foto rallentava lo scorrimento senza scheda grafica */
 .libere .miniatura>img{width:auto;height:auto;min-width:calc(var(--casella-altezza) + var(--spazio-12)); /* accanto alla spunta ci sta il conto */
-  min-height:calc(var(--casella-altezza) + var(--interlinea-didascalia) + var(--spazio-3));max-width:100%;max-height:var(--mini-lato);aspect-ratio:auto;object-fit:cover;background:none;box-shadow:var(--ombra-bassa)}
+  min-height:calc(var(--casella-altezza) + var(--interlinea-didascalia) + var(--spazio-3));max-width:100%;max-height:var(--mini-lato);aspect-ratio:auto;object-fit:cover;background:none;box-shadow:0 0 0 1px var(--linea)}
 .libere .miniatura>.miniatura-vuota{width:var(--mini-lato);max-width:100%}
 .libere .miniatura>.miniatura-t{width:0;min-width:100%} /* la didascalia non allarga la foto */
 
 /* miniatura-c: la cella di una miniatura con un secondo comando sopra la foto e, sotto, una didascalia fuori dal pulsante */
 .miniatura-c{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0}
 .miniatura-c>.miniatura,.miniatura-c>.miniatura-az{grid-area:1/1/2/2}
-.miniatura-c>.miniatura-az{justify-self:end;align-self:start;z-index:var(--livello-fisso);margin:var(--spazio-1);box-shadow:var(--ombra-bassa)}
+.miniatura-c>.miniatura-az{justify-self:end;align-self:start;z-index:var(--livello-fisso);margin:var(--spazio-1);box-shadow:0 0 0 1px var(--linea)}
 :where(.miniatura-c)>.miniatura-az{background:var(--superficie)} /* peso di .btn: sopra e premuto restano i suoi */
 .libere .miniatura-c{grid-template-columns:minmax(0,1fr) fit-content(var(--mini-lato)) minmax(0,1fr)} /* la colonna di mezzo è larga quanto la foto */
 .libere .miniatura-c>.miniatura,.libere .miniatura-c>.miniatura-az{grid-area:1/2/2/3}
 .libere .miniatura-c>.miniatura-t{grid-area:2/1/3/4;justify-self:center;text-align:center}
 .libere .miniatura-c>.miniatura>img{min-width:calc(var(--casella-altezza) + var(--pulsante-piccolo-altezza) + var(--spazio-1) * 3);
   min-height:calc(var(--pulsante-piccolo-altezza) + var(--interlinea-didascalia) + var(--spazio-1) * 3)}
+
+/* miniature-gruppo: un titolo e le sue miniature, sulle colonne della griglia (non con in-fila). In libere il minimo di riga passa dalla griglia
+   al gruppo: il titolo è alto quanto il suo testo, anche in un gruppo senza foto */
+.miniature-gruppo{grid-column:1/-1;display:grid;grid-template:auto/subgrid;align-items:inherit;gap:inherit}
+.miniature-gruppo:not([hidden])~.miniature-gruppo{margin-top:var(--spazio-4)} /* il titolo sta con le sue foto, più lontano dal gruppo prima */
+.miniature .miniature-gruppo>:first-child{grid-column:1/-1;min-width:0;margin-block:0;overflow-wrap:anywhere} /* margini a zero anche in card pieno */
+.miniature.libere:has(>.miniature-gruppo){grid-auto-rows:auto}
+.libere>.miniature-gruppo{grid-auto-rows:minmax(var(--mini-lato),auto)}
 
 /* ========== taglio ========== */
 /* .miniature.in-fila: foto di larghezza fissa che vanno a capo. .taglio, dopo una foto, sta nello spazio alla sua destra e non ne occupa:
@@ -1547,12 +1556,21 @@ html:not(:has(.bar)){--riepilogo-sopra:var(--spazio-3)}
 /* ========== comandi in riga ========== */
 /* div.comandi di btn nudo, uno per riga, sul filo dei testi, con o senza icona: il fondo sporge di 8, come nel titolo di una sezione
    «piana». In un pannello o in una card pieno, che hanno il loro spazio ai lati: in una card a righe verrebbe tagliato */
-.comandi{display:flex;flex-direction:column}
+.comandi:where(:not(.vetro)){display:flex;flex-direction:column}
 .comandi>form{display:contents}
-.comandi>.btn,.comandi>form>.btn{--fianco:var(--spazio-2);gap:var(--spazio-2);justify-content:flex-start;max-width:none;margin-inline:calc(var(--spazio-2) * -1);text-align:left}
-.comandi>.btn>.ic,.comandi>form>.btn>.ic,.comandi>.btn::before,.comandi>form>.btn::before{margin-inline:0} /* l'icona non sporge: parte dove parte il testo senza icona */
-.card.pieno>*+.comandi,.card.pieno>form>*+.comandi{margin-top:var(--spazio-3)}
-.comandi .btn:focus-visible{outline-offset:calc(var(--spazio-1) * -1)} /* dentro: il pannello che scorre taglia ciò che esce */
+.comandi:where(:not(.vetro))>.btn,.comandi:where(:not(.vetro))>form>.btn{--fianco:var(--spazio-2);gap:var(--spazio-2);justify-content:flex-start;max-width:none;margin-inline:calc(var(--spazio-2) * -1);text-align:left}
+.comandi:where(:not(.vetro))>.btn>.ic,.comandi:where(:not(.vetro))>form>.btn>.ic,.comandi:where(:not(.vetro))>.btn::before,.comandi:where(:not(.vetro))>form>.btn::before{margin-inline:0} /* l'icona non sporge: parte dove parte il testo senza icona */
+.card.pieno>*+.comandi:where(:not(.vetro)),.card.pieno>form>*+.comandi:where(:not(.vetro)){margin-top:var(--spazio-3)}
+.comandi:where(:not(.vetro)) .btn:focus-visible{outline-offset:calc(var(--spazio-1) * -1)} /* dentro: il pannello che scorre taglia ciò che esce */
+/* «vetro»: pillola di comandi da appoggiare sulle foto, in riga e a capo. Aspetto e pulsanti sono quelli di .acts (sezione barra),
+   il vetro quello della sezione «vetro»; mai vetro dentro vetro. Larga quanto contiene, a sinistra, sopra il contenuto: dove sta lo decide l'app */
+.comandi:where(.vetro){position:relative;z-index:var(--livello-fisso);width:fit-content;margin:0}
+.comandi:where(.vetro):where(.card.pieno>*+*,.card.pieno>form>*+*){margin-top:var(--spazio-3)} /* una classe dell'app lo toglie */
+.comandi:where(.vetro):not(:has(:is(.btn,.sw):not([hidden],[hidden] *))){display:none} /* senza comandi, come .acts; qui conta anche un interruttore */
+.comandi:where(.vetro)>span:not(.btn,.pill){min-width:0;padding-inline:var(--spazio-2);font-size:var(--pulsante-corpo);font-weight:var(--pulsante-peso);line-height:var(--interlinea-secondario);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.comandi:where(.vetro)>.drow.sola,.comandi:where(.vetro)>form>.drow.sola{background:transparent;box-shadow:none} /* il fondo è già quello della pillola; sopra e premuto restano */
+@media print{.comandi:where(.vetro){background:var(--superficie);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (forced-colors:active){.comandi:where(.vetro){border:1px solid CanvasText}}
 
 /* ========== segmenti e legenda ========== */
 /* .chiave è il colore di un segmento e del suo segno in legenda: il pieno della tinta, «scuro» la sua scritta, «righe», «vuoto», e senza
@@ -1640,6 +1658,24 @@ html:not(:has(.bar)){--riepilogo-sopra:var(--spazio-3)}
 .slider::-moz-range-progress{height:var(--barra-altezza);border-radius:var(--pillola-angolo);background:var(--inchiostro)}
 .slider::-moz-range-thumb{width:var(--pomello);height:var(--pomello);border:0;border-radius:50%;background:var(--superficie);box-shadow:var(--ombra-interruttore),0 0 0 1px var(--sw-off)}
 .slider:disabled{opacity:var(--spento);cursor:default}
+/* «fasce»: la corsia dice in che stato è il valore, senza riempimento. Le soglie --fascia-1 e --fascia-2 sono frazioni della corsa (0-1),
+   le scrive l'app. Ogni confine (--c) cade dove sta il centro del pomello a quel valore; a 0 e a 1, o fuori, va al bordo e il suo stacco (--g)
+   sparisce. --f2 non scende sotto --f1. Alta un pallino, come i segmenti: i tre colori si devono leggere */
+:where(.slider.fasce){--fascia-1:1;--fascia-2:1}
+.slider.fasce{--barra-altezza:var(--pallino-altezza);
+  --verde:color-mix(in srgb,var(--tinta-verde-pieno) var(--fasce-tono,100%),var(--inchiostro));
+  --sx:var(--verde);--centro:color-mix(in srgb,var(--tinta-arancio-pieno) var(--fasce-tono,100%),var(--inchiostro));--dx:var(--errore);
+  --f1:clamp(0,var(--fascia-1),1);--f2:clamp(var(--f1),var(--fascia-2),1);
+  --c1:calc(var(--f1) * (100% - var(--pomello)) + var(--pomello) / 2 * (min(1,var(--f1) * 1000) + max(0,var(--f1) * 1000 - 999)));
+  --c2:calc(var(--f2) * (100% - var(--pomello)) + var(--pomello) / 2 * (min(1,var(--f2) * 1000) + max(0,var(--f2) * 1000 - 999)));
+  --g1:calc(1px * min(1,var(--f1) * 1000,(1 - var(--f1)) * 1000));
+  --g2:calc(1px * min(1,var(--f2) * 1000,(1 - var(--f2)) * 1000));
+  --corsia:linear-gradient(90deg,var(--sx) 0 calc(var(--c1) - var(--g1)),var(--stacco,transparent) 0 calc(var(--c1) + var(--g1)),
+    var(--centro) 0 calc(var(--c2) - var(--g2)),var(--stacco,transparent) 0 calc(var(--c2) + var(--g2)),var(--dx) 0)}
+.slider.fasce.al-contrario{--sx:var(--errore);--dx:var(--verde)}
+.slider.fasce::-webkit-slider-runnable-track{background:var(--corsia) border-box}
+.slider.fasce::-moz-range-track{background:var(--corsia) border-box}
+.slider.fasce::-moz-range-progress{background:none}
 .slider-riga{display:flex;align-items:center;gap:var(--spazio-3);min-width:0}
 .slider-riga>.slider{flex:1}
 /* --slider-campo la stringe l'app (per «77 %» o «120 mm»); mai più di 42% della riga, se no allo slider resta un moncone */
@@ -1668,12 +1704,14 @@ html:not(:has(.bar)){--riepilogo-sopra:var(--spazio-3)}
   .slider::-moz-range-track{forced-color-adjust:none;border:1px solid CanvasText;background:Canvas}
   .slider::-moz-range-progress{forced-color-adjust:none;background:CanvasText}
   .slider::-moz-range-thumb{background:CanvasText}
+  /* fasce: tutte del fondo, e gli stacchi diventano tacche */
+  .slider.fasce,.slider.fasce.al-contrario{--sx:Canvas;--centro:Canvas;--dx:Canvas;--stacco:CanvasText}
 }
 
 /* ========== vetro ========== */
-/* .bar, .pannello o .card.riepilogo con «vetro», per dove sotto passano foto. Cambia i valori: ripieghi, barra fissa,
+/* .bar, .pannello, .card.riepilogo o .comandi con «vetro», per dove sotto passano foto. Cambia i valori: ripieghi, barra fissa,
    colori forzati restano quelli dei pezzi. Contorni e corsie scuri quanto serve con una foto nera dietro */
-:is(.bar,.pannello,.riepilogo).vetro{
+:is(.bar,.pannello,.riepilogo,.comandi).vetro{
   --velo-barra:var(--vetro-fondo);--velo-barra-tel:var(--vetro-fondo);
   --barra-sfocatura:blur(var(--vetro-sfocatura)) saturate(var(--vetro-saturazione));
   --barra-ombra:inset 0 0 0 1px var(--vetro-orlo),var(--ombra-vetro);
@@ -1682,14 +1720,15 @@ html:not(:has(.bar)){--riepilogo-sopra:var(--spazio-3)}
   --indietro-sopra:var(--vetro-tasto);--riga-sopra:var(--velo);--riga-menu-sopra:var(--velo);
   --opt-fondo:var(--velo);--opt-sopra:var(--tasto);
   --bordo-controllo:color-mix(in srgb,var(--colore-inchiostro) 58%,transparent);--sw-off:var(--bordo-controllo);
+  --fasce-tono:70%; /* verde e arancio dello slider a fasce più scuri: 3:1 anche con una foto nera dietro */
 }
-:root.compatta:not(.grande) :is(.bar,.pannello,.riepilogo).vetro{--opt-fondo:transparent;--opt-sopra:var(--velo);--riga-menu-fondo:var(--tasto);--riga-menu-sopra:var(--tasto-sopra)}
-:is(.bar,.pannello,.riepilogo).vetro [class*="tinta-"]{--tinta-vetro:var(--tinta-pastello)} /* una tinta trasparente sul vetro non si legge */
+:root.compatta:not(.grande) :is(.bar,.pannello,.riepilogo,.comandi).vetro{--opt-fondo:transparent;--opt-sopra:var(--velo);--riga-menu-fondo:var(--tasto);--riga-menu-sopra:var(--tasto-sopra)}
+:is(.bar,.pannello,.riepilogo,.comandi).vetro [class*="tinta-"]{--tinta-vetro:var(--tinta-pastello)} /* una tinta trasparente sul vetro non si legge */
 /* errore e pericolo sul vetro non arrivano a 4,5:1: l'errore ha il suo fondo pieno, la scritta del pericolo si scurisce.
    Non in ciò che dentro ha già il suo fondo pieno: schede, finestre, riquadri */
-:is(.bar,.pannello,.riepilogo).vetro .err:where(:not(.vetro :is(.card,dialog,[popover]) *)){background:var(--superficie);border-radius:var(--campo-angolo)}
-:is(.bar,.pannello,.riepilogo).vetro .err:where(:not(.vetro :is(.card,dialog,[popover]) *)):not(.blocco){width:fit-content;max-width:100%;padding:var(--spazio-1) var(--spazio-2)}
-:is(.bar,.pannello,.riepilogo).vetro .btn.pericolo:where(:not(.conferma,:active,.vetro :is(.card,dialog,[popover]) *)){color:color-mix(in srgb,var(--errore) 60%,var(--inchiostro))}
+:is(.bar,.pannello,.riepilogo,.comandi).vetro .err:where(:not(.vetro :is(.card,dialog,[popover]) *)){background:var(--superficie);border-radius:var(--campo-angolo)}
+:is(.bar,.pannello,.riepilogo,.comandi).vetro .err:where(:not(.vetro :is(.card,dialog,[popover]) *)):not(.blocco){width:fit-content;max-width:100%;padding:var(--spazio-1) var(--spazio-2)}
+:is(.bar,.pannello,.riepilogo,.comandi).vetro .btn.pericolo:where(:not(.conferma,:active,.vetro :is(.card,dialog,[popover]) *)){color:color-mix(in srgb,var(--errore) 60%,var(--inchiostro))}
 /* la barra: niente veli, le foto passano dietro e si toccano */
 .bar.vetro::before,.bar.vetro:has(>.acts .btn)::after{content:none}
 @media (hover:hover) and (pointer:fine){ /* Indietro e Home: il passaggio si stende sul vetro, da solo lascerebbe la foto */
@@ -1706,9 +1745,9 @@ html:not(:has(.bar)){--riepilogo-sopra:var(--spazio-3)}
 .riepilogo.vetro>:is(.fld,.cerca,.slider-riga){flex:1 1 calc(var(--spazio-12) * 4);min-width:0;margin:0}
 .riepilogo.vetro>.err{flex-basis:100%;margin:0}
 @media (prefers-reduced-transparency:reduce){ /* unset: tornano i valori di fuori */
-  :is(.bar,.pannello,.riepilogo).vetro{--velo-barra:var(--superficie);--velo-barra-tel:var(--superficie);--barra-sfocatura:none;--barra-ombra:unset;
-    --tasto:unset;--velo:unset;--linea:unset;--tasto-sopra:unset;--indietro-sopra:unset;--riga-sopra:unset;--bordo-controllo:unset;--sw-off:unset}
-  :is(.bar,.pannello,.riepilogo).vetro .btn.pericolo:where(:not(.conferma,:active)){color:var(--errore)}
+  :is(.bar,.pannello,.riepilogo,.comandi).vetro{--velo-barra:var(--superficie);--velo-barra-tel:var(--superficie);--barra-sfocatura:none;--barra-ombra:unset;
+    --tasto:unset;--velo:unset;--linea:unset;--tasto-sopra:unset;--indietro-sopra:unset;--riga-sopra:unset;--bordo-controllo:unset;--sw-off:unset;--fasce-tono:unset}
+  :is(.bar,.pannello,.riepilogo,.comandi).vetro .btn.pericolo:where(:not(.conferma,:active)){color:var(--errore)}
 }
 
 /* ========== pannello che galleggia ========== */
