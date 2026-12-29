@@ -295,3 +295,199 @@ test("taglio: in contenitore più stretto di --mini-lato + --spazio-6 segue l'al
   assert.equal(r[0], r[1]);
   await contesto.close();
 });
+
+const monta = (page, html) => page.evaluate((h) => {
+  document.querySelector("main").innerHTML = h;
+  if (!window.gesti) document.addEventListener("scelta", (e) => window.gesti.push(e.detail.scelte.map((x) => x.id).join(" "))); // banco() ascolta già
+  window.gesti = [];
+}, html);
+const foto = (w, h) => `<img alt="Foto" width="${w}" height="${h}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect width='${w}' height='${h}' fill='%231d2433'/%3E%3C/svg%3E">`;
+const caricate = (page) => page.evaluate(() => Promise.all([...document.querySelectorAll("main img")].map((i) => i.complete || new Promise((ok) => { i.onload = i.onerror = ok; }))));
+
+test("⇧clic dopo Esc: niente è scelto, è un clic normale e diventa la nuova partenza", async () => {
+  const { page, contesto } = await banco();
+  await page.locator("#b1").click();
+  await page.keyboard.press("Escape");
+  await page.locator("#b6").click({ modifiers: ["Shift"] });
+  assert.equal(await scelte(page), "b6");
+  await page.locator("#b8").click({ modifiers: ["Shift"] });
+  assert.equal(await scelte(page), "b6 b7 b8");
+  await contesto.close();
+});
+
+test("una miniatura che non si apre e non si sceglie: cursore normale, niente anello né scala, frecce e scelta la saltano", async () => {
+  const { page, contesto, errori } = await banco();
+  await monta(page, `<div class="miniature" data-scelta style="--mini-lato:100px">${voce(40)}${["div", "span", "figure"].map((t, i) => `<${t} class="miniatura" id="d${i}">${IMG}</${t}>`).join("")}${voce(44)}</div>`);
+  for (const i of [0, 1, 2]) {
+    const d = page.locator(`#d${i}`);
+    await d.hover();
+    await page.mouse.down();
+    await page.waitForTimeout(250);
+    assert.deepEqual(await d.evaluate((e) => [getComputedStyle(e).cursor, getComputedStyle(e.firstElementChild).outlineStyle, getComputedStyle(e.firstElementChild).transform]), ["default", "none", "none"], `d${i}`);
+    await page.mouse.up();
+  }
+  assert.deepEqual(await gesti(page), []);
+  await page.locator("#b40").focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await fuoco(page), "b44");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await fuoco(page), "b40");
+  await page.keyboard.press("Control+a");
+  assert.deepEqual(await gesti(page), ["b40 b44"]);
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});
+
+test("il passaggio del mouse si vince con una classe sola dell'app", async () => {
+  const { page, contesto } = await banco();
+  await page.addStyleTag({ content: ".miniatura.mia>img{outline:3px dashed red}" });
+  await page.locator("#b0").evaluate((e) => e.classList.add("mia"));
+  await page.locator("#b0").hover();
+  assert.equal(await page.locator("#b0 img").evaluate((e) => getComputedStyle(e).outlineStyle), "dashed");
+  await page.locator("#b1").hover();
+  assert.equal(await page.locator("#b1 img").evaluate((e) => getComputedStyle(e).outlineStyle), "solid", "senza la classe l'anello di sempre");
+  await contesto.close();
+});
+
+// orizzontale, verticale, quadrata, panoramica, altissima, piccola, senza foto
+const MISTE = [[1500, 1000], [1000, 1500], [800, 800], [2000, 500], [500, 2000], [70, 90]];
+const segni = `<span class="pill">Usata</span><span class="miniatura-n">2×</span>`;
+const libere = () => `<div class="card pieno"><div class="miniature libere" data-scelta id="g">
+  ${MISTE.map(([w, h], i) => `<button type="button" class="miniatura${i % 2 ? " usata" : " esclusa"}" id="m${i}" aria-pressed="true">${foto(w, h)}${i % 2 ? segni : '<span class="pill">Esclusa</span>'}<span class="miniatura-t">IMG_20261224_183455_panorama_notturno.jpg</span></button>`).join("")}
+  <button type="button" class="miniatura" id="m6" aria-pressed="false"><span class="miniatura-vuota">Manca</span></button></div></div>`;
+
+test("libere: proporzioni vere dentro il lato, centrate, e i segni stanno sulla foto e non si toccano", async () => {
+  for (const w of [320, 390, 1440]) {
+    const { page, contesto, errori } = await apri(amb.browser, amb.url(PAGINA), misure(w));
+    await monta(page, libere());
+    await caricate(page);
+    const r = await page.evaluate(() => {
+      const g = document.getElementById("g"), gs = getComputedStyle(g), q = g.getBoundingClientRect();
+      const colonne = gs.gridTemplateColumns.split(" ").map(parseFloat), buco = parseFloat(gs.columnGap);
+      const rett = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, r: r.right, b: r.bottom }; };
+      return { lato: Math.min(160, innerWidth * .34), largo: document.documentElement.scrollWidth,
+        centri: colonne.map((c, i) => q.x + i * (c + buco) + c / 2),
+        voci: [...g.querySelectorAll(".miniatura")].map((m) => {
+          const f = m.firstElementChild.matches("input") ? m.children[1] : m.firstElementChild, b = rett(m), s = getComputedStyle(m, "::after");
+          return { id: m.id, m: b, f: rett(f), fondo: getComputedStyle(f).backgroundColor, ombra: getComputedStyle(f).boxShadow,
+            spunta: s.content === "none" ? null : { x: b.x + parseFloat(s.left), y: b.y + parseFloat(s.top), r: b.x + parseFloat(s.left) + parseFloat(s.width), b: b.y + parseFloat(s.top) + parseFloat(s.height) },
+            pill: m.querySelector(".pill") && rett(m.querySelector(".pill")), n: m.querySelector(".miniatura-n") && rett(m.querySelector(".miniatura-n")) };
+        }) };
+    });
+    assert.equal(r.largo, w);
+    assert.ok(r.centri.length >= 2, `${w}: due per riga`);
+    const dentro = (a, f) => a.x >= f.x - .5 && a.r <= f.r + .5 && a.y >= f.y - .5 && a.b <= f.b + .5;
+    const tocca = (a, b) => a && b && a.x < b.r - .5 && b.x < a.r - .5 && a.y < b.b - .5 && b.y < a.b - .5;
+    r.voci.forEach((v, i) => {
+      const nome = `${w} ${v.id} ${JSON.stringify(v.f)}`;
+      assert.ok(Math.abs(v.m.w - v.f.w) < 1, `${nome}: la miniatura è larga quanto la foto, ${v.m.w}`);
+      assert.ok(Math.abs(v.m.x + v.m.w / 2 - r.centri[i % r.centri.length]) < 1, `${nome}: centrata`);
+      assert.ok(v.f.w <= r.lato + .5 && v.f.h <= r.lato + .5, `${nome}: oltre il lato`);
+      for (const [che, a] of [["spunta", v.spunta], ["pill", v.pill], ["conto", v.n]]) if (a) assert.ok(dentro(a, v.f), `${nome}: ${che} fuori dalla foto`);
+      assert.ok(!tocca(v.spunta, v.pill) && !tocca(v.spunta, v.n) && !tocca(v.pill, v.n), `${nome}: segni che si toccano`);
+      if (i < 3) assert.ok(Math.abs(v.f.w / v.f.h - MISTE[i][0] / MISTE[i][1]) < .02 && Math.abs(Math.max(v.f.w, v.f.h) - r.lato) < 1, `${nome}: proporzioni`);
+      if (i < 5) assert.ok(v.f.w >= 67.5 && v.f.h >= 51.5, `${nome}: troppo sottile per i segni`);
+      if (i === 5) assert.ok(v.f.w <= 70.5 && v.f.h <= 90.5, `${nome}: ingrandita`);
+      if (i < 6) assert.deepEqual([v.fondo, v.ombra !== "none"], ["rgba(0, 0, 0, 0)", true], nome);
+      if (i === 6) assert.ok(Math.abs(v.f.w - r.lato) < 1 && Math.abs(v.f.h - r.lato) < 1 && v.fondo !== "rgba(0, 0, 0, 0)", `${nome}: la vuota resta un riquadro`);
+    });
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  }
+});
+
+test("libere: le righe sono alte almeno il lato anche a foto non ancora arrivate; frecce su e giù per riga vera", async () => {
+  const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(1440));
+  await page.route("**/mai-*", () => {});
+  await monta(page, `<div style="width:460px"><div class="miniature libere" data-scelta style="--mini-lato:100px">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<button type="button" class="miniatura" id="m${i}" aria-pressed="false"><img alt="" loading="lazy" src="mai-${i}.jpg"></button>`).join("")}</div></div>`);
+  const alte = () => page.evaluate(() => [m4.getBoundingClientRect().y + m4.offsetHeight / 2 - m0.getBoundingClientRect().y - m0.offsetHeight / 2, parseFloat(getComputedStyle(m0.parentElement).rowGap)]);
+  const [passo, buco] = await alte();
+  assert.ok(passo >= 100 + buco - .5, `${passo}`);
+  await page.unroute("**/mai-*");
+  // tre forme diverse in ogni riga, con didascalie di una e di più righe
+  await monta(page, `<div style="width:460px"><div class="miniature libere" data-scelta style="--mini-lato:100px">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<button type="button" class="miniatura" id="m${i}" aria-pressed="false">${foto(...[[300, 200], [200, 600], [600, 200]][i % 3])}${i % 4 === 2 ? '<span class="miniatura-t">Una didascalia lunga che va su più righe</span>' : ""}</button>`).join("")}</div></div>`);
+  await caricate(page);
+  await page.locator("#m1").focus();
+  for (const [tasto, qui] of [["ArrowDown", "m5"], ["ArrowUp", "m1"], ["ArrowRight", "m2"], ["ArrowDown", "m6"], ["ArrowRight", "m7"], ["ArrowUp", "m3"]]) {
+    await page.keyboard.press(tasto);
+    assert.equal(await fuoco(page), qui, tasto);
+  }
+  await contesto.close();
+});
+
+const az = (i) => `<button type="button" class="btn ib piccolo miniatura-az" id="az${i}" aria-label="Ingrandisci la foto ${i}"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#eye"/></svg></button>`;
+const cella = (i, w, h) => `<div class="miniatura-c"><button type="button" class="miniatura usata" id="b${i}" aria-pressed="true">${foto(w, h)}<span class="pill">Usata</span></button>${az(i)}<div class="miniatura-t">Foto ${i} <button type="button" class="btn piccolo nudo" id="r${i}">Rimetti</button></div></div>`;
+const celle = (classe, stile = "") => `<div class="card pieno"><div class="miniature ${classe}" data-scelta style="${stile}">${MISTE.map(([w, h], i) => cella(i, w, h)).join("")}</div></div>`;
+
+test("miniatura-c: il secondo comando sta sulla foto in alto a destra, non copre spunta e parola, e non sceglie", async () => {
+  for (const [w, classe, stile] of [[320, "", ""], [320, "libere", ""], [390, "libere", ""], [1440, "libere", ""], [1440, "piena", ""], [390, "", "--mini-lato:80px"], [390, "libere", "--mini-lato:80px"]]) {
+    const { page, contesto, errori } = await apri(amb.browser, amb.url(PAGINA), misure(w));
+    await monta(page, celle(classe, stile));
+    await caricate(page);
+    const nome = `${w} ${classe} ${stile}`;
+    const r = await page.evaluate(() => [...document.querySelectorAll(".miniatura-c")].map((c) => {
+      const m = c.querySelector(".miniatura"), b = m.getBoundingClientRect(), s = getComputedStyle(m, "::after"), a = c.querySelector(".miniatura-az");
+      const rett = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, r: r.right, b: r.bottom }; };
+      return { c: rett(c), t: rett(c.querySelector(".miniatura-t")), f: rett(m.firstElementChild), az: rett(a), pill: rett(m.querySelector(".pill")), fondo: getComputedStyle(a).backgroundColor, ombra: getComputedStyle(a).boxShadow,
+        spunta: { x: b.x + parseFloat(s.left), y: b.y + parseFloat(s.top), r: b.x + parseFloat(s.left) + parseFloat(s.width), b: b.y + parseFloat(s.top) + parseFloat(s.height) } };
+    }));
+    const dentro = (a, f) => a.x >= f.x - .5 && a.r <= f.r + .5 && a.y >= f.y - .5 && a.b <= f.b + .5;
+    const tocca = (a, b) => a.x < b.r - .5 && b.x < a.r - .5 && a.y < b.b - .5 && b.y < a.b - .5;
+    r.forEach((v, i) => {
+      const n = `${nome} ${i} ${JSON.stringify(v)}`;
+      for (const che of ["az", "spunta", "pill"]) assert.ok(dentro(v[che], v.f), `${n}: ${che} fuori dalla foto`);
+      assert.ok(!tocca(v.az, v.spunta) && !tocca(v.az, v.pill) && !tocca(v.spunta, v.pill), `${n}: si toccano`);
+      assert.ok(Math.abs(v.f.r - v.az.r - 4) < 1 && Math.abs(v.az.y - v.f.y - 4) < 1, `${n}: in alto a destra`);
+      if (w < 760) assert.ok(v.az.r - v.az.x >= 43.9 && v.az.b - v.az.y >= 43.9, `${n}: bersaglio`);
+      assert.ok(v.t.y >= v.f.b - .5 && v.t.x >= v.c.x - .5 && v.t.r <= v.c.r + .5, `${n}: didascalia`);
+      assert.ok(v.fondo === "rgb(255, 255, 255)" && v.ombra !== "none", `${n}: fondo pieno`);
+    });
+    const esame = await page.evaluate(esamina, w < 760);
+    assert.deepEqual([esame.piccoli, esame.largo, errori], [[], w, []], nome);
+    await contesto.close();
+  }
+});
+
+test("miniatura-c: il secondo comando non sceglie; frecce, ⌘A, ⇧ ed Esc come sempre", async () => {
+  const { page, contesto } = await apri(amb.browser, amb.url(PAGINA), misure(1440));
+  await monta(page, `<div style="width:460px"><div class="miniature libere" data-scelta style="--mini-lato:100px">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => cella(i, 300, i % 2 ? 450 : 200).replace('aria-pressed="true"', 'aria-pressed="false"')).join("")}</div></div>`);
+  await caricate(page);
+  await page.evaluate(() => { window.premuti = []; document.addEventListener("click", (e) => { const b = e.target.closest(".miniatura-az, .miniatura-t .btn"); if (b) premuti.push(b.id); }); });
+  await page.locator("#az1").click();
+  await page.locator("#r2").click();
+  await page.locator("#az3").click({ modifiers: ["Shift"] });
+  assert.deepEqual([await page.evaluate(() => premuti), await gesti(page), await scelte(page, "main")], [["az1", "r2", "az3"], [], ""]);
+  await page.locator("#b0").click();
+  await page.locator("#b2").click({ modifiers: ["Shift"] });
+  assert.equal(await scelte(page, "main"), "b0 b1 b2");
+  await page.locator("#az5").focus();
+  await page.keyboard.press("Control+a");
+  assert.equal((await scelte(page, "main")).split(" ").length, 8);
+  await page.keyboard.press("Escape");
+  assert.equal(await scelte(page, "main"), "");
+  await page.locator("#b0").focus();
+  for (const [tasto, qui] of [["ArrowDown", "b4"], ["ArrowRight", "b5"], ["ArrowUp", "b1"], ["ArrowLeft", "b0"]]) {
+    await page.keyboard.press(tasto);
+    assert.equal(await fuoco(page), qui, tasto);
+  }
+  await contesto.close();
+});
+
+test("a 75 px il conto da solo si legge intero, sta sulla foto e non tocca la spunta", async () => {
+  for (const [w, hash] of [[390, ""], [390, "#grande"], [1440, "#compatta"]]) {
+    const { page, contesto } = await apri(amb.browser, amb.url(PAGINA + hash), misure(w));
+    const voce = (w, h) => `<button type="button" class="miniatura usata" aria-pressed="true">${foto(w, h)}<span class="miniatura-n">1×</span></button>`;
+    await monta(page, ["", "piena", "libere"].map((c) => `<div class="miniature ${c}" style="--mini-lato:75px;width:75px">${voce(300, 200)}${voce(200, 300)}${voce(100, 600)}</div>`).join(""));
+    await caricate(page);
+    const guasti = await page.evaluate(() => [...document.querySelectorAll(".miniatura")].flatMap((m, i) => {
+      const n = m.querySelector(".miniatura-n"), q = n.getBoundingClientRect(), f = m.firstElementChild.getBoundingClientRect(), b = m.getBoundingClientRect(), s = getComputedStyle(m, "::after");
+      const out = [];
+      if (n.scrollWidth > n.clientWidth) out.push(`${i}: tagliato ${n.scrollWidth} su ${n.clientWidth}`);
+      if (q.left < f.left - .5 || q.right > f.right + .5 || q.top < f.top - .5 || q.bottom > f.bottom + .5) out.push(`${i}: fuori dalla foto`);
+      if (q.left < b.left + parseFloat(s.left) + parseFloat(s.width)) out.push(`${i}: tocca la spunta`);
+      return out;
+    }));
+    assert.deepEqual(guasti, [], `${w}${hash}`);
+    await contesto.close();
+  }
+});

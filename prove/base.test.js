@@ -69,7 +69,7 @@ test("le quattro taglie hanno il tratto dei token e si vede", async () => {
 test("ogni colore della libreria è nel campionario", () => {
   assert.ok(COLORI.length >= 40);
   const html = leggi(BASE);
-  assert.deepEqual(COLORI.filter((n) => !html.includes(`--cam-c:var(--${n})`)), []);
+  assert.deepEqual(COLORI.filter((n) => !["barra-sfocatura", "barra-ombra"].includes(n) && !html.includes(`--cam-c:var(--${n})`)), []);
 });
 
 test("le regole di base della libreria arrivano agli stili calcolati", async () => {

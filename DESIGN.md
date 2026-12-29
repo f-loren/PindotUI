@@ -206,6 +206,8 @@ Tre livelli, sempre ombre morbide con spostamento verso il basso.
 - **Finestra** (`--ombra-foglio`): sopra un velo nero al 18%.
 Con «trasparenza ridotta» le pillole diventano bianche piene.
 
+**Vetro**, facoltativo, solo dove sotto passano foto: barra, pannello e riepilogo al 76% di bianco (gruppo `vetro`), sfocatura 24px e saturazione 1,5, orlo chiaro all'interno e `--ombra-vetro`. Dentro, contorni e corsie dei controlli sono inchiostro al 58%, le tinte opache, gli errori su `superficie`. Mai vetro sopra vetro.
+
 ## Shapes
 Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 26px, comandi e scelte a pillola. Un oggetto dentro un altro ha l'angolo più piccolo del contenitore.
 
@@ -224,7 +226,8 @@ Segno 4px, miniatura 10px, campo e riga 12px, tile 18px, scheda 20px, finestra 2
 - **Menu**: tasto destro o ⋯ al computer (riquadro nel punto del mouse), pressione lunga o ⋯ al tocco (foglio dal basso). Ogni azione sta in un posto solo, nella barra o nel menu. Aperto dalla barra, il riquadro sta fuori dalla pillola (o dalla barra fissa) e non ne copre il bordo.
 - **Messaggio fisso**: i comandi accanto al testo stanno al centro in verticale.
 - **Tabella di cifre**: senza intestazione, nessun filo sopra la prima riga.
-- **Pannello**: colonna di lavoro di lato, alta quanto il contenuto o, a richiesta, quanto lo schermo.
+- **Pannello**: colonna di lavoro di lato, alta quanto il contenuto o, a richiesta, quanto lo schermo. Può galleggiare sopra il contenuto, a destra o a sinistra; al telefono in basso, al più quattro decimi dello schermo.
+- **Miniature senza riquadro**: nelle proporzioni della foto, col lato lungo uguale per tutte, centrate, con l'ombra bassa e nessun fondo. I segni stanno sulla foto. Un secondo comando (la lente) sta in alto a destra, in un tondo bianco pieno.
 - **Riquadro a comparsa**: si apre da un pulsante, accanto, galleggiante come il menu ma con campi e testo; non ferma la pagina.
 - **Linguette**: voci larghe quanto la parola su `velo`, l'aperta in bianco; vanno a capo.
 - **Sezione che si apre**: una riga con la freccia, da sola o dentro una scheda; dentro un pannello è piana, un filo senza superficie.

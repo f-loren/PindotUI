@@ -680,7 +680,7 @@ const SENZA_OVERLAY = () => {
   CSS.supports = (p, v) => p === "overlay" ? false : s(p, v);
   addEventListener("DOMContentLoaded", () => { const st = document.createElement("style"); st.textContent = ".foglio:not([open]){transition:none!important}"; document.head.append(st); });
 };
-const maniglia = (page, sel = "#f .sh-t") => page.locator(sel).evaluate((e) => getComputedStyle(e, "::before").content !== "none");
+const maniglia = (page, sel = "#f") => page.locator(sel).evaluate((e) => getComputedStyle(e, "::before").content !== "none");
 const tira = (page, id = "f") => page.locator(`#${id}`).evaluate((d) => d.hasAttribute("data-tira"));
 const stile = (page, id = "f") => page.locator(`#${id}`).evaluate((d) => d.getAttribute("style") || "");
 const cima = (page, id = "f") => page.locator(`#${id}`).evaluate((d) => d.getBoundingClientRect().top);
@@ -817,7 +817,7 @@ test("la maniglia c'è solo dove il gesto c'è, non alza la finestra, e il conte
       if (opzioni.javaScriptEnabled === false) await page.locator(`#apri-${id}`).tap();
       else await premi(page, `#apri-${id}`);
       await page.waitForTimeout(500);
-      assert.equal(await maniglia(page, `#${id} .sh-t`), c, `${dove} ${id}`);
+      assert.equal(await maniglia(page, `#${id}`), c, `${dove} ${id}`);
       if (c) {
         const alta = () => page.locator(`#${id}`).evaluate((d) => [d.offsetHeight, d.querySelector(".sh-t").offsetHeight]);
         const con = await alta();
@@ -834,7 +834,7 @@ test("la maniglia c'è solo dove il gesto c'è, non alza la finestra, e il conte
     const html = TIRO.replace(/ role="alertdialog"/, ""); // «c» non ha il modulo
     const forzati = await banco(html, misure(390, { forcedColors: "active" }));
     await premi(forzati.page, `#apri-${id}`);
-    assert.deepEqual(await forzati.page.locator(`#${id} .sh-t`).evaluate((t) => [getComputedStyle(t, "::before").backgroundColor]), [await forzati.page.locator(`#${id} .sh-t`).evaluate((t) => getComputedStyle(t).color)], id);
+    assert.equal(await forzati.page.locator(`#${id}`).evaluate((d) => getComputedStyle(d, "::before").backgroundColor), await forzati.page.locator(`#${id} .sh-t`).evaluate((t) => getComputedStyle(t).color), id);
     await forzati.contesto.close();
   }
   // ruotato o allargato a finestra aperta, la maniglia va e viene
@@ -1019,4 +1019,171 @@ test("due dita ingrandiscono anche dal titolo e il foglio torna su; a pagina ing
     await page.waitForFunction(() => f.hasAttribute("data-tira"), null, { timeout: 2000 });
     await contesto.close();
   }
+});
+
+test("sopra il titolo c'è altro: la maniglia sta in cima alla finestra, si trascina da tutta la zona, non dai comandi", async () => {
+  // «su»: una riga con un comando, un campo e del posto vuoto, con un margine sopra
+  const su = '<div id="su" style="margin-top:20px;display:flex;gap:8px;align-items:center;padding:8px 24px"><button type="button" class="btn piccolo nudo" id="torna">Torna</button><input class="inp" id="filtro" aria-label="Filtro" style="width:100px"><span id="vuoto" style="flex:1;align-self:stretch"></span></div>';
+  // la riga anche dentro un modulo suo, figlio della finestra come il titolo
+  for (const [modulo, riga] of [['method="dialog"', su], ["", su], ["", `<form method="dialog">${su}</form>`]]) {
+    const html = bottone("f") + foglio("f", campo("nome"), { modulo }).replace('<h2 class="sh-t"', riga + '<h2 class="sh-t"');
+    const apriF = async () => {
+      const r = await banco(html, misure(390));
+      await r.page.evaluate(() => { window.premuti = 0; torna.addEventListener("click", () => premuti++); });
+      await premi(r.page, "#apri-f");
+      return r;
+    };
+    // dove comincia il dito, e se la finestra si chiude
+    for (const [da, chiude] of [["#vuoto", true], ["#f .sh-t", true], ["margine", true], ["#torna", false], ["#filtro", false], ["#f .sh-body", false]]) {
+      const { page, contesto, errori } = await apriF();
+      const nome = `${modulo} ${riga === su ? "" : "con modulo suo "}${da}`;
+      if (da === "#vuoto") {
+        const q = await page.evaluate(() => {
+          const b = getComputedStyle(f, "::before"), r = f.getBoundingClientRect(), t = torna.getBoundingClientRect();
+          return { in: b.content !== "none", top: parseFloat(b.top), tocchi: b.pointerEvents, titolo: getComputedStyle(f.querySelector(".sh-t"), "::before").content,
+            sotto: document.elementFromPoint(t.x + t.width / 2, t.y + 1).id,
+            stile: [su, f.querySelector(".sh-t")].map((e) => [getComputedStyle(e).touchAction, getComputedStyle(e).userSelect]), campo: getComputedStyle(filtro).userSelect, cima: r.top };
+        });
+        assert.deepEqual([q.in, q.top, q.tocchi, q.titolo, q.sotto], [true, 8, "none", "none", "torna"], nome);
+        if (riga === su) assert.deepEqual(q.stile, [["pan-x pinch-zoom", "none"], ["pinch-zoom", "none"]], nome);
+        assert.notEqual(q.campo, "none", nome);
+      }
+      if (da === "margine") {
+        // il margine sopra la riga, dove sta la maniglia
+        await page.evaluate(() => { const r = f.getBoundingClientRect(); const x = document.createElement("i"); x.id = "punto"; x.style.cssText = `position:fixed;left:${r.left + r.width / 2 - 20}px;top:${r.top + 6}px;width:2px;height:8px;pointer-events:none`; f.append(x); });
+      }
+      const d = await dito(contesto, page, da === "margine" ? "#punto" : da);
+      await d.trascina([30, 100], { orari: true });
+      await assesta(page);
+      assert.equal(await aperta(page), !chiude, nome);
+      assert.deepEqual([await page.evaluate(() => premuti), errori], [0, []], nome);
+      if (chiude) await premi(page, "#apri-f");
+      { // anche il tocco dopo uno strappo vale
+        await page.locator("#torna").tap();
+        assert.equal(await page.evaluate(() => premuti), 1, `${nome}: il comando risponde`);
+      }
+      await contesto.close();
+    }
+  }
+});
+
+// ciò che sta sopra il titolo, dentro una finestra col dito
+const SOPRA = async (riga, { modulo = 'method="dialog"', fuori = (x) => x, altro = "" } = {}) => {
+  const r = await banco(fuori(bottone("f") + foglio("f", campo("nome", altro), { modulo }).replace('<h2 class="sh-t"', riga + '<h2 class="sh-t"')), misure(390));
+  await premi(r.page, "#apri-f");
+  return r;
+};
+// il dito su #s, di (dx, dy) a passi
+const striscia = async (contesto, page, dx, dy, dove = "#s") => {
+  const d = await dito(contesto, page, dove);
+  await d.giu();
+  for (let i = 1; i <= 8; i++) await d.muovi(dy * i / 8, dx * i / 8);
+  await d.su();
+  await assesta(page);
+};
+const VOCI = "<p>avvertenza</p>".repeat(12);
+const SCORRE = `<div id="s" style="max-height:90px;overflow:auto;padding:20px 20px 0">${VOCI}</div>`;
+
+test("sopra il titolo ciò che scorre in giù resta al dito e non trascina la finestra", async () => {
+  const casi = [
+    ["riquadro", SCORRE],
+    ["riquadro dentro un div", `<div style="padding:8px">${SCORRE}</div>`],
+    ["testo dentro il riquadro", SCORRE.replace("<p>", '<p id="p">'), "#p"],
+    ["testo dentro un riquadro dentro due div", `<div style="padding:8px"><div>${SCORRE.replace("<p>", '<p id="p">')}</div></div>`, "#p"],
+    ["campo di testo dentro un div", `<div style="padding:8px"><textarea class="inp" id="s" aria-label="Note" style="height:90px;resize:none">${"riga\n".repeat(20)}</textarea></div>`],
+    ["pulsante di un elenco dentro un div", `<div style="padding:8px"><div id="s" style="max-height:120px;overflow:auto">${'<button type="button" class="btn" style="display:block;width:100%">voce</button>'.repeat(9)}</div></div>`, "#s>:first-child"],
+    ["campo di testo", `<textarea class="inp" id="s" aria-label="Note" style="height:90px;resize:none">${"riga\n".repeat(20)}</textarea>`],
+    ["elenco di pulsanti", `<div id="s" style="max-height:120px;overflow:auto;padding:20px 20px 0">${'<button type="button" class="btn" style="display:block;width:100%">voce</button>'.repeat(9)}</div>`],
+    ["riempito dopo l'apertura", '<div id="s" style="max-height:90px;min-height:60px;overflow:auto;padding:20px 20px 0"></div>', "#s", VOCI],
+  ];
+  for (const modulo of ['method="dialog"', ""]) {
+    for (const [nome, riga, da = "#s", poi] of casi) {
+      const { page, contesto, errori } = await SOPRA(riga, { modulo });
+      if (poi) await page.evaluate((h) => { s.innerHTML = h; }, poi);
+      const riposo = await cima(page);
+      await striscia(contesto, page, 0, -64, da);
+      assert.ok(await page.evaluate(() => s.scrollTop > 0), `${nome} ${modulo}: scorre`);
+      await page.evaluate(() => { s.scrollTop = 0; });
+      await striscia(contesto, page, 0, 320, da);
+      assert.deepEqual([await aperta(page), await cima(page), errori], [true, riposo, []], `${nome} ${modulo}: in giù non trascina`);
+      await contesto.close();
+    }
+  }
+});
+
+test("sopra il titolo di lato scorre anche partendo da testo o foto; in giù il resto trascina ancora", async () => {
+  const foto = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect fill='teal' width='200' height='80'/%3E%3C/svg%3E";
+  const fila = (voce) => `<div style="padding-top:20px"><div id="s" style="display:flex;overflow-x:auto">${voce.repeat(6)}</div></div>`;
+  const casi = [
+    ["testi", fila('<p style="flex:none;width:200px;margin:0;padding:16px 0">voce</p>')],
+    ["foto", fila(`<img style="flex:none;width:200px;height:80px" src="${foto}" alt="Foto">`)],
+    ["pulsanti", fila('<button type="button" class="btn" style="flex:none;width:200px">voce</button>')],
+  ];
+  for (const [nome, riga] of casi) {
+    const { page, contesto, errori } = await SOPRA(riga);
+    const riposo = await cima(page);
+    await striscia(contesto, page, -96, 0);
+    assert.ok(await page.evaluate(() => s.scrollLeft > 0), `${nome}: scorre di lato`);
+    assert.deepEqual([await aperta(page), await cima(page), errori], [true, riposo, []], nome);
+    if (nome !== "pulsanti") {
+      await striscia(contesto, page, 0, 320);
+      assert.equal(await aperta(page), false, `${nome}: in giù chiude`);
+    }
+    await contesto.close();
+  }
+  // testo fermo: di lato non fa niente, il tocco dopo vale, e in giù trascina
+  const { page, contesto, errori } = await SOPRA('<p id="s" style="margin:0;padding:24px">Passo uno di tre</p><button type="button" class="btn" id="torna">Torna</button>', { modulo: "" });
+  await page.evaluate(() => { window.premuti = 0; torna.addEventListener("click", () => premuti++); });
+  await (await dito(contesto, page, "#s")).trascina([0], { ms: 0 });
+  await striscia(contesto, page, -96, 0);
+  await page.locator("#torna").tap();
+  assert.deepEqual([await aperta(page), await page.evaluate(() => premuti)], [true, 1]);
+  await striscia(contesto, page, 0, 320);
+  assert.deepEqual([await aperta(page), errori], [false, []]);
+  await contesto.close();
+});
+
+test("un riquadro scritto in un pezzo sopra il titolo è una superficie a parte: da lì non si trascina", async () => {
+  const { page, contesto, errori } = await SOPRA('<div><button type="button" class="btn" popovertarget="r">Guida</button><div class="riquadro" popover id="r"><p id="s">Testo della guida</p><p>Altro</p></div></div>');
+  await page.locator("[popovertarget]").tap();
+  await assesta(page);
+  const riposo = await cima(page);
+  await striscia(contesto, page, 0, 320);
+  assert.deepEqual([await aperta(page), await cima(page), errori], [true, riposo, []]);
+  await contesto.close();
+});
+
+test("sopra il titolo conta solo ciò che sta nella finestra: un contenitore della pagina col tabindex non è un comando", async () => {
+  // con autofocus la finestra non ha il suo tabindex: salendo si arriverebbe a quello di fuori
+  const { page, contesto, errori } = await SOPRA('<p id="s" style="margin:0;padding:24px">Passo uno di tre</p>', { altro: "autofocus", fuori: (x) => `<main tabindex="-1">${x}</main>` });
+  await striscia(contesto, page, 0, 320);
+  assert.deepEqual([await aperta(page), errori], [false, []]);
+  await contesto.close();
+});
+
+test("ciò che stava sopra il titolo e l'app porta fuori dalla finestra si tocca senza errori", async () => {
+  const { page, contesto, errori } = await SOPRA('<p id="s" style="margin:0;padding:24px">Passo</p>');
+  await page.evaluate(() => { document.body.prepend(s); f.close(); });
+  await assesta(page);
+  await striscia(contesto, page, 0, -64);
+  assert.deepEqual(errori, []);
+  await contesto.close();
+});
+
+test("di lato si annulla come prima dal titolo e nel menu a foglio, non da ciò che sta sopra il titolo", async () => {
+  const voci = '<button type="button" class="menu-v">Voce</button>'.repeat(3);
+  const { page, contesto, errori } = await banco(bottone("f") + foglio("f", campo("nome")).replace('<h2 class="sh-t"', '<p id="s" style="margin:0;padding:24px">Passo</p><h2 class="sh-t"')
+    + `<button type="button" class="btn" id="apri-m" popovertarget="m">Menu</button><dialog class="menu" id="m" popover aria-label="Menu">${voci}</dialog>`, misure(390));
+  await page.evaluate(() => { window.annullati = []; addEventListener("touchmove", (e) => annullati.push(e.defaultPrevented)); });
+  for (const [apri, dove, annullato] of [["#apri-f", "#f .sh-t", true], ["#apri-f", "#s", false], ["#apri-m", "#m .menu-v:first-child", true]]) {
+    if (apri === "#apri-m") { await page.evaluate(() => f.close()); await assesta(page); }
+    if (!(await page.evaluate((d) => document.querySelector(d).checkVisibility(), dove))) await premi(page, apri);
+    await page.evaluate(() => { annullati.length = 0; });
+    await striscia(contesto, page, -96, 0, dove);
+    const visti = await page.evaluate(() => annullati);
+    assert.ok(visti.length, `${dove}: il dito si è mosso`);
+    assert.equal(visti.at(-1), annullato, `${dove}: ${visti}`);
+  }
+  assert.deepEqual(errori, []);
+  await contesto.close();
 });

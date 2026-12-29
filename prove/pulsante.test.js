@@ -984,3 +984,36 @@ test("disarma() non cancella un annuncio aria-live diverso da quello della confe
   assert.equal(await page.locator("[aria-live]").textContent(), "Esportazione finita");
   await contesto.close();
 });
+
+test("nudo a-filo: la parola o l'icona sul filo dalle due parti, anche in un modulo largo quanto il contenuto", async () => {
+  const righe = [["parola", "", "Togli il filtro"], ["prima", "", `${ic("pencil")}Togli il filtro`], ["dopo", "", `Togli il filtro${ic("chevron-right", "piccola")}`], ["piccolo", " piccolo", `${ic("x", "piccola")}Togli il filtro`],
+    ["icona", " ib", ic("pencil")], ["iconaP", " ib piccolo", ic("x", "piccola")]];
+  const html = righe.map(([id, c, dentro]) => `<div style="display:flex;margin:20px 40px" class="riga"><form><button type="button" class="btn nudo a-filo${c}" id="${id}" ${c.includes("ib") ? 'aria-label="Modifica"' : ""}>${dentro}</button></form></div>`).join("")
+    + `<div style="width:220px;margin:20px 40px" class="riga"><button type="button" class="btn nudo a-filo" id="lungo">Prepara la ricevuta per l’iscrizione al coordinamento</button></div>`;
+  for (const [w, hash] of [[1440, ""], [1440, "#compatta"], [390, ""], [320, "#grande"]]) {
+    const { page, contesto, errori } = await banco(misure(w), html, hash);
+    const r = await page.evaluate(() => [...document.querySelectorAll(".riga .btn")].map((b) => {
+      const g = b.closest(".riga").getBoundingClientRect(), q = b.getBoundingClientRect();
+      const pezzi = [...b.childNodes].map((n) => {
+        if (n.nodeType === 1) return [n.getBoundingClientRect()];
+        const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()];
+      }).flat();
+      return { id: b.id, riga: g.width, sinistra: Math.min(...pezzi.map((p) => p.left)) - g.left, destra: Math.max(...pezzi.map((p) => p.right)) - g.left, form: (b.closest("form") || b.parentElement).getBoundingClientRect().width,
+        alto: q.height, minimo: parseFloat(getComputedStyle(b).minHeight), sporge: g.left - q.left, fondo: getComputedStyle(b).backgroundColor };
+    }));
+    for (const b of r) {
+      const n = `${w}${hash} ${JSON.stringify(b)}`;
+      assert.ok(Math.abs(b.sinistra) <= 1, `${n}: a sinistra`);
+      assert.ok(b.sporge > 0 && b.fondo === "rgba(0, 0, 0, 0)", n);
+      if (b.id === "lungo") { assert.ok(b.destra <= b.riga + 1, n); continue; }
+      assert.ok(Math.abs(b.destra - b.form) <= 1, `${n}: a destra`);
+      assert.ok(b.alto <= b.minimo + .5, `${n}: su due righe`);
+    }
+    assert.deepEqual(errori, []);
+    await contesto.close();
+  }
+  // senza a-filo resta com'era
+  const { page, contesto } = await banco(misure(1440), '<p><button type="button" class="btn nudo" id="n">Apri</button></p>');
+  assert.deepEqual(await stile(page, "#n", ["marginLeft", "marginRight", "maxWidth"]), ["0px", "0px", "100%"]);
+  await contesto.close();
+});

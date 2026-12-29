@@ -138,6 +138,17 @@ html{overscroll-behavior-y:auto}
 .cam-finestra-riga{margin:var(--spazio-3) var(--spazio-4);padding:var(--spazio-3) var(--spazio-4);border-radius:var(--riga-angolo);background:var(--superficie);box-shadow:var(--ombra-bassa)}
 /* nel riquadro lo spazio per i comandi in basso, che in una pagina vera dà il body */
 @media (max-width:759.98px){.cam-finestra-scorre{padding-bottom:calc(var(--area-altezza) * 2)}}
+/* vetro: un muro di foto che scorre sotto, in un riquadro più alto */
+.cam-finestra.cam-alta{height:calc(var(--larghezza-pannello) * 2)}
+.cam-foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--miniatura-larghezza) * .75),1fr));gap:var(--spazio-2);padding:var(--spazio-3) var(--spazio-4)}
+.cam-foto>img{display:block;width:100%;height:auto;border-radius:var(--miniatura-angolo)}
+/* nel riquadro il pannello che galleggia si ferma alla sua altezza, e la pagina non gli tiene il posto in fondo */
+.cam-finestra .pannello.galleggia{--massimo:calc(var(--larghezza-pannello) * 2 - var(--cima) - var(--spazio-3))}
+@media (max-width:759.98px){
+  .cam-finestra .pannello.galleggia{max-height:var(--larghezza-pannello)}
+  body:has(.cam-finestra .pannello.galleggia):has(.cam-finestra){padding-bottom:0}
+  html:has(.cam-finestra .pannello.galleggia):has(.cam-finestra){scroll-padding-bottom:0}
+}
 /* pannello: le colonne sono dell'app. Il riquadro è più basso dello schermo, quindi qui il pannello si ferma alla sua altezza */
 .cam-colonne{display:grid;grid-template-columns:minmax(0,var(--larghezza-scheda)) minmax(0,1fr);gap:var(--spazio-3);padding:var(--spazio-3);align-items:start}
 .cam-colonne .cam-finestra-riga{margin-inline:0}
@@ -168,3 +179,6 @@ html{overscroll-behavior-y:auto}
 .cam-finestra-scorre:has(.riepilogo){scroll-padding-top:var(--riepilogo-sotto)}
 .cam-finestra-scorre>.card{margin:var(--spazio-3) var(--spazio-4)}
 .cam-finestra-scorre>.card.riepilogo{margin-block:var(--spazio-3)}
+.cam-fila.cam-riga-su{padding:var(--spazio-5) var(--spazio-6) 0} /* la riga sopra il titolo di una finestra */
+.foglio .cam-riga-su+.sh-t{padding-top:var(--spazio-2)}
+@media (max-width:519.98px){.cam-fila.cam-riga-su{padding-inline:var(--spazio-5)}}

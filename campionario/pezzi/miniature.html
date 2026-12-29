@@ -92,6 +92,58 @@ document.addEventListener("click", (e) => {
         </div>
       </div>
       <div class="cam-ruolo">
+        <strong>Senza riquadro</strong>
+        <span class="cam-nota">Con <code>libere</code> ogni foto ha le sue proporzioni, e i segni stanno su di lei. Una foto più piccola del lato non si ingrandisce.</span>
+        <div class="miniature libere" data-scelta style="margin-top:var(--spazio-2)">
+          <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20400'%20width='600'%20height='400'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H600V400H0z'/%3E%3Ccircle%20cx='432'%20cy='112'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20288L180%20180L330%20264L450%20220L600%20280V400H0z'/%3E%3C/svg%3E" alt="Molo al mattino"><span class="miniatura-t">Molo</span></button>
+          <button type="button" class="miniatura usata" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20600'%20width='400'%20height='600'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H400V600H0z'/%3E%3Ccircle%20cx='288'%20cy='168'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20432L120%20270L220%20396L300%20330L400%20420V600H0z'/%3E%3C/svg%3E" alt="Scale del faro"><span class="pill">Usata</span><span class="miniatura-n">2×</span><span class="miniatura-t">Verticale</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20300'%20width='1200'%20height='300'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H1200V300H0z'/%3E%3Ccircle%20cx='864'%20cy='84'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20216L360%20135L660%20198L900%20165L1200%20210V300H0z'/%3E%3C/svg%3E" alt="Tutta la costa"><span class="pill">Nuova</span><span class="miniatura-t">Panoramica</span></button>
+          <button type="button" class="miniatura usata" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20900'%20width='300'%20height='900'%3E%3Cpath%20fill='%23b7c9c0'%20d='M0%200H300V900H0z'/%3E%3Ccircle%20cx='216'%20cy='252'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%2324382f'%20d='M0%20648L90%20405L165%20594L225%20495L300%20630V900H0z'/%3E%3C/svg%3E" alt="Torre di guardia, usata"><span class="miniatura-n">1×</span><span class="miniatura-t">Molto alta</span></button>
+          <button type="button" class="miniatura esclusa" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20400'%20width='400'%20height='400'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H400V400H0z'/%3E%3Ccircle%20cx='288'%20cy='112'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20288L120%20180L220%20264L300%20220L400%20280V400H0z'/%3E%3C/svg%3E" alt="Tetti rossi"><span class="pill">Esclusa</span><span class="miniatura-t">Quadrata</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2090%2060'%20width='90'%20height='60'%3E%3Cpath%20fill='%23f0d27a'%20d='M0%200H90V60H0z'/%3E%3Ccircle%20cx='65'%20cy='17'%20r='7'%20fill='%23ffffff'/%3E%3Cpath%20fill='%238a5a1c'%20d='M0%2043L27%2027L50%2040L68%2033L90%2042V60H0z'/%3E%3C/svg%3E" alt="Francobollo"><span class="miniatura-t">Piccola</span></button>
+          <button type="button" class="miniatura" aria-pressed="false"><span class="miniatura-vuota">Manca</span></button>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Con un secondo comando</strong>
+        <span class="cam-nota"><code>miniatura-c</code> tiene la miniatura, il comando sopra la foto e una didascalia fuori dal pulsante. Il comando non sceglie la foto.</span>
+        <div class="miniature libere" data-scelta style="margin-top:var(--spazio-2)">
+          <div class="miniatura-c">
+            <button type="button" class="miniatura" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20400'%20width='600'%20height='400'%3E%3Cpath%20fill='%239db8d2'%20d='M0%200H600V400H0z'/%3E%3Ccircle%20cx='432'%20cy='112'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%233f5a48'%20d='M0%20288L180%20180L330%20264L450%20220L600%20280V400H0z'/%3E%3C/svg%3E" alt="Molo al mattino"></button>
+            <button type="button" class="btn ib piccolo miniatura-az" aria-label="Ingrandisci Molo al mattino"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+            <div class="miniatura-t">Molo al mattino</div>
+          </div>
+          <div class="miniatura-c">
+            <button type="button" class="miniatura usata" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20600'%20width='400'%20height='600'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H400V600H0z'/%3E%3Ccircle%20cx='288'%20cy='168'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20432L120%20270L220%20396L300%20330L400%20420V600H0z'/%3E%3C/svg%3E" alt="Scale del faro"><span class="pill">Usata</span></button>
+            <button type="button" class="btn ib piccolo miniatura-az" aria-label="Ingrandisci Scale del faro"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+            <div class="miniatura-t">Scale del faro <button type="button" class="btn piccolo nudo">Rimetti</button></div>
+          </div>
+          <div class="miniatura-c">
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20300'%20width='1200'%20height='300'%3E%3Cpath%20fill='%23c9d4c2'%20d='M0%200H1200V300H0z'/%3E%3Ccircle%20cx='864'%20cy='84'%20r='33'%20fill='%23ffffff'/%3E%3Cpath%20fill='%232f4a5a'%20d='M0%20216L360%20135L660%20198L900%20165L1200%20210V300H0z'/%3E%3C/svg%3E" alt="Tutta la costa"></button>
+            <button type="button" class="btn ib piccolo miniatura-az" aria-label="Ingrandisci Tutta la costa"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+            <div class="miniatura-t">Tutta la costa</div>
+          </div>
+        </div>
+        <div class="miniature" style="margin-top:var(--spazio-4)">
+          <div class="miniatura-c">
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20400'%20width='600'%20height='400'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H600V400H0z'/%3E%3Ccircle%20cx='432'%20cy='112'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20288L180%20180L330%20264L450%20220L600%20280V400H0z'/%3E%3C/svg%3E" alt="Porto di notte"></button>
+            <button type="button" class="btn ib piccolo miniatura-az" aria-label="Ingrandisci Porto di notte"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+          </div>
+          <div class="miniatura-c">
+            <button type="button" class="miniatura" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20400'%20width='400'%20height='400'%3E%3Cpath%20fill='%23d9a7a0'%20d='M0%200H400V400H0z'/%3E%3Ccircle%20cx='288'%20cy='112'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%234a2f3f'%20d='M0%20288L120%20180L220%20264L300%20220L400%20280V400H0z'/%3E%3C/svg%3E" alt="Tetti rossi"></button>
+            <button type="button" class="btn ib piccolo miniatura-az" aria-label="Ingrandisci Tetti rossi"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#search"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ruolo">
+        <strong>Solo da guardare</strong>
+        <span class="cam-nota">Un <code>div</code>: non si apre e non si sceglie, e frecce e scelta lo saltano.</span>
+        <div class="miniature libere" style="margin-top:var(--spazio-2)">
+          <div class="miniatura"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20400'%20width='600'%20height='400'%3E%3Cpath%20fill='%231d2433'%20d='M0%200H600V400H0z'/%3E%3Ccircle%20cx='432'%20cy='112'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%230b0d12'%20d='M0%20288L180%20180L330%20264L450%20220L600%20280V400H0z'/%3E%3C/svg%3E" alt="Porto di notte"><span class="miniatura-t">Porto di notte</span></div>
+          <figure class="miniatura"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20600'%20width='400'%20height='600'%3E%3Cpath%20fill='%23e8c7a0'%20d='M0%200H400V600H0z'/%3E%3Ccircle%20cx='288'%20cy='168'%20r='44'%20fill='%23ffffff'/%3E%3Cpath%20fill='%236b3f2a'%20d='M0%20432L120%20270L220%20396L300%20330L400%20420V600H0z'/%3E%3C/svg%3E" alt="Scale del faro"><figcaption class="miniatura-t">Scale del faro</figcaption></figure>
+        </div>
+      </div>
+      <div class="cam-ruolo">
         <strong>Gli stati</strong>
         <span class="cam-nota">Scelta, spenta, spenta e scelta, senza foto. Poi usata ed esclusa: la foto si attenua, e la parola dice perché.</span>
         <div class="miniature" style="margin-top:var(--spazio-2)">
@@ -187,6 +239,7 @@ document.addEventListener("click", (e) => {
     <div class="cam-scheda">
       <ul class="cam-elenco">
         <li>Per foto da guardare tutte insieme, aprire o scegliere.</li>
+        <li><code>libere</code> quando contano le proporzioni, come in un provino da impaginare.</li>
         <li>Il taglio: per dividere una fila di foto in gruppi, dove l’ordine conta.</li>
       </ul>
       <h3 class="cam-titolo-3">Quando no</h3>
@@ -207,6 +260,8 @@ document.addEventListener("click", (e) => {
         <div><dt><code>miniatura-n</code></dt><dd>Il conto, in alto a destra.</dd></div>
         <div><dt><code>miniatura-t</code></dt><dd>La didascalia sotto.</dd></div>
         <div><dt><code>miniatura-vuota</code></dt><dd>Le parole al posto di una foto che manca.</dd></div>
+        <div><dt><code>libere</code></dt><dd>Foto senza riquadro, nelle loro proporzioni, lato lungo al più <code>--mini-lato</code>. Non va con <code>in-fila</code>.</dd></div>
+        <div><dt><code>miniatura-c</code></dt><dd>La cella con un secondo comando, <code>miniatura-az</code>, sopra la foto in alto a destra: prende il posto del conto.</dd></div>
         <div><dt><code>in-fila, taglio</code></dt><dd>La fila a larghezza fissa e il segno di taglio fra due foto.</dd></div>
       </dl>
     </div>
@@ -231,6 +286,16 @@ document.addEventListener("click", (e) => {
   &lt;/button&gt;
 &lt;/div&gt;
 
+&lt;div class="miniature libere" data-scelta&gt;
+  &lt;div class="miniatura-c"&gt;
+    &lt;button type="button" class="miniatura" aria-pressed="false"&gt;&lt;img src="data:," alt="Molo"&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn ib piccolo miniatura-az" aria-label="Ingrandisci Molo"&gt;
+      &lt;svg class="ic ic-media" aria-hidden="true"&gt;&lt;use href="pindot/icone.svg#search"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="miniatura-t"&gt;Molo&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
 &lt;div class="miniature in-fila piena" style="--mini-lato:104px;--mini-forma:3/2"&gt;
   &lt;button type="button" class="miniatura" aria-pressed="false"&gt;&lt;img src="data:," alt="Foto 1"&gt;&lt;/button&gt;
   &lt;button type="button" class="taglio" aria-pressed="false" aria-label="Taglio dopo la foto 1"&gt;&lt;/button&gt;
@@ -246,6 +311,7 @@ document.addEventListener("click", (e) => {
         <li>Con <code>data-scelta</code>: Spazio e Invio aggiungono o tolgono, le frecce spostano il fuoco, ⌘A o Ctrl+A sceglie tutte, Esc nessuna.</li>
         <li>A ogni cambio si sente quante sono scelte.</li>
         <li>Dentro una finestra Esc la chiude, e la scelta resta.</li>
+        <li>Il secondo comando di una cella ha il suo nome e il suo posto nel Tab, dopo la foto.</li>
         <li>Il taglio è un pulsante premuto o no, col suo nome.</li>
         <li>Senza JavaScript restano caselle, collegamenti e moduli.</li>
       </ul>

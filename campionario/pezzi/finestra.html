@@ -47,6 +47,18 @@
         </dialog>
       </div>
       <div class="cam-ruolo">
+        <strong>Con una riga sopra il titolo</strong>
+        <span class="cam-nota">Sul telefono la maniglia sta in cima alla finestra, e si trascina anche dalla riga, non dal suo comando.</span>
+        <p><button type="button" class="btn" data-foglio="passo" command="show-modal" commandfor="passo">Secondo passo</button></p>
+        <dialog class="foglio" id="passo" aria-labelledby="passo-t">
+    <form method="dialog">
+      <div class="cam-fila cam-riga-su"><button type="button" class="btn nudo a-filo" data-chiudi command="close" commandfor="passo"><svg class="ic ic-media" aria-hidden="true"><use href="../../pindot/icone.svg#chevron-left"/></svg>Indietro</button></div>
+      <h2 class="sh-t" id="passo-t">Quota di iscrizione</h2>
+      <div class="sh-body"><p>La quota vale fino al 31 dicembre.</p></div>
+    </form>
+        </dialog>
+      </div>
+      <div class="cam-ruolo">
         <strong>Più alta dello schermo</strong>
         <span class="cam-nota">Scorre solo la parte centrale. Da qui si apre una seconda finestra.</span>
         <p><button type="button" class="btn" data-foglio="sede" command="show-modal" commandfor="sede">Modifica sede</button></p>

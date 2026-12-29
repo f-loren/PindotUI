@@ -712,3 +712,50 @@ test("data-resta: finché è a schermo gli avvisi nuovi, da script o dal server,
   assert.deepEqual(await testi(), ["Dopo"]);
   await chiudi(r);
 });
+
+test("sotto i 760 l'avviso sta sopra il pannello che galleggia, anche se il pannello compare o cresce dopo", async () => {
+  for (const comandi of [true, false]) {
+    const r = await pagina(390);
+    const { page } = r;
+    await accorcia(page, 60000);
+    await page.evaluate((comandi) => {
+      document.body.innerHTML = `${comandi ? '<header class="bar"><div class="bar-l"><h1 class="bar-title">Foto</h1></div><div class="acts"><button type="button" class="btn pri">Scegli</button></div></header>' : ""}<main><p>Testo</p></main>
+        <aside class="pannello galleggia" hidden><p>Foto scelta</p><button type="button" class="btn" id="ultimo">Elimina</button></aside>`;
+      avviso("Foto tolta", () => {});
+    }, comandi);
+    await aspetta(page, 250);
+    const basso = () => page.locator(VIVO).evaluate((t) => t.getBoundingClientRect().bottom);
+    const cima = () => page.locator(".pannello").evaluate((p) => p.getBoundingClientRect().top);
+    const libero = () => page.evaluate(() => { const q = ultimo.getBoundingClientRect(); return document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.id; });
+    const riposo = await basso();
+    const sopra = async (quando) => {
+      await aspetta(page, 100);
+      const d = await cima() - await basso();
+      assert.ok(d >= 7 && d <= 9, `${comandi} ${quando}: ${d}`);
+      assert.equal(await libero(), "ultimo", quando);
+    };
+    await page.locator(".pannello").evaluate((p) => { p.hidden = false; });
+    await sopra("comparso");
+    await page.locator(".pannello").evaluate((p) => p.insertAdjacentHTML("afterbegin", "<p>Riga</p><p>Riga</p><p>Riga</p>"));
+    await sopra("cresciuto");
+    // una sezione che si apre a poco a poco: conta l'altezza finale
+    await page.locator(".pannello").evaluate((p) => {
+      p.insertAdjacentHTML("afterbegin", '<details class="sezione piana"><summary>Dettagli</summary><p>Riga</p><p>Riga</p></details>');
+    });
+    await sopra("con una sezione");
+    const prima = await cima();
+    await page.locator(".pannello summary").click();
+    await aspetta(page, 600);
+    assert.ok(await cima() < prima - 20, "la sezione alza il pannello");
+    await sopra("sezione aperta");
+    await page.locator(".pannello").evaluate((p) => { p.hidden = true; });
+    await aspetta(page, 100);
+    assert.ok(Math.abs(await basso() - riposo) < 1, "sparito il pannello, torna in basso");
+    // da 760 in su resta in basso
+    await page.setViewportSize({ width: 1000, height: 844 });
+    await page.locator(".pannello").evaluate((p) => { p.hidden = false; });
+    await aspetta(page, 100);
+    assert.ok(844 - await basso() < 100, "largo: in basso");
+    await chiudi(r);
+  }
+});
